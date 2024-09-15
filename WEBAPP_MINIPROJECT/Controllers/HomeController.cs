@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using WEBAPP_MINIPROJECT.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace WEBAPP_MINIPROJECT.Controllers
 {
@@ -27,6 +27,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
         public IActionResult Error()
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            //MINI PROJECT
         }
     }
 }

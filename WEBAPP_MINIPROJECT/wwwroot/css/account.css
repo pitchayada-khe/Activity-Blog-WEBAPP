@@ -1,0 +1,130 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1F4068;
+}
+
+h2 {
+    text-align: center;
+}
+
+.form-container {
+    background: #EBECF1;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 350px;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.input-group {
+    margin-top: 40px;
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+.input-group p {
+    font-weight: bold;
+}
+
+.input-group input[type="text"],
+.input-group input[type="password"] {
+    width: 93%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.button-container {
+    display: flex;
+    justify-content: center; 
+    margin-top: 20px; 
+}
+
+.loginBtn {
+    background-color: #206A5D;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 60%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.regisBtn {
+    background-color: #206A5D;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 60%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.register-link {
+    text-align: center; 
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.register-link a {
+    color: #206A5D; 
+    font-size: 0.8em;
+}
+
+button:hover {
+    background-color: #1b5248;
+}
+
+/* register success modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 10%;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-link {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: #206A5D;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.button-link:hover {
+    background-color: #1b5248;
+}

@@ -1,0 +1,47 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutSimple.cshtml";
+    ViewData["Title"] = "Register";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/account.css">
+</head>
+
+<body>
+    <div class="register-container">
+        <div class="form-container">
+            <h2>REGISTER</h2>
+            <form action="/register" method="POST">
+                <div class="input-group">
+                    <p>Display Name</p>
+                    <input type="text" name="displayname" required>
+                    <p>Username</p>
+                    <input type="text" name="username" required>
+                    <p>Password</p>
+                    <input type="password" name="password" required>
+                    <p>Confirm Password</p>
+                    <input type="password" name="confirm_password" required>
+                </div>
+                <div class="button-container">
+                    <button class="regisBtn" type="submit">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalRegisterSuccess" class="modal">
+        <div class="modal-content">
+            <p>Register Success!</p>
+            <a href="/Account/login" class="button-link">Login</a>
+        </div>
+    </div>
+
+<script src="~/js/register.js"></script>
+
+</body>
+</html>
