@@ -16,12 +16,23 @@
     <div class="login-container">
         <div class="form-container">
             <h2>LOGIN</h2>
-            <form action="/login" method="POST">
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="error-messages">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <form action="/Account/Login" method="POST">
                 <div class="input-group">
                     <p>Username</p>
-                    <input type="text" name="username" required>
+                    <input type="text" name="Username" required>
                     <p>Password</p>
-                    <input type="password" name="password" required>
+                    <input type="password" name="Password" required>
                 </div>
                 <div class="button-container">
                     <button class="loginBtn" type="submit">Login</button>

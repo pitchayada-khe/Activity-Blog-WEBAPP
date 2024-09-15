@@ -15,6 +15,16 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
         public IActionResult Index()
         {
+            var username = HttpContext.Session.GetString("Username");
+            if (!string.IsNullOrEmpty(username))
+            {
+                ViewBag.Username = username;
+            }
+            else
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             return View();
         }
 
