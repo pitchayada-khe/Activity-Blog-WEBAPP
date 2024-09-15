@@ -84,6 +84,19 @@ button:hover {
     background-color: #1b5248;
 }
 
+/* error messages */
+
+.error-messages {
+    color: red; 
+    text-align: center; 
+    margin-bottom: 10px; 
+}
+
+.error-messages p {
+    margin: 0; 
+    font-weight: bold;
+}
+
 /* register success modal */
 
 .modal {
