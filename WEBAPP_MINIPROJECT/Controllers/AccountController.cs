@@ -17,25 +17,26 @@ namespace WEBAPP_MINIPROJECT.Controllers
         }
 
         [HttpPost]
-        public IActionResult Register(string DisplayName, string Username, string Password, string confirmPassword)
+        public IActionResult Register(string Email, string Username, string Password, string confirmPassword)
         {
             if (Password != confirmPassword)
             {
                 ModelState.AddModelError("PasswordMismatch", "Passwords do not match.");
             }
 
-            var existingAccount = accounts.FirstOrDefault(a => a.Username == Username);
-            if (existingAccount != null)
+            var existingUsername = accounts.FirstOrDefault(a => a.Username == Username);
+            if (existingUsername != null)
             {
                 ModelState.AddModelError("UsernameExists", "Username already exists!");
             }
 
-            if (!ModelState.IsValid)
+            var existingEmail = accounts.FirstOrDefault(a => a.Email == Email);
+            if (existingEmail != null)
             {
-                return View();
+                ModelState.AddModelError("EmailExists", "Email already exists!");
             }
 
-            var newAccount = new AccountModel(DisplayName, Username, Password);
+            var newAccount = new AccountModel(Email, Username, Password);
             accounts.Add(newAccount);
             ViewBag.RegisterSuccess = true;
             return View();
