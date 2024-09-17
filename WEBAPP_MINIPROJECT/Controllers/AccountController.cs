@@ -1,14 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using WEBAPP_MINIPROJECT.Database;
 using WEBAPP_MINIPROJECT.Models;
+using System.Linq;
 
 namespace WEBAPP_MINIPROJECT.Controllers
 {
     public class AccountController : Controller
     {
-        public static List<AccountModel> accounts = new List<AccountModel>
+        private readonly DatabaseContext _db;
+
+        public AccountController(DatabaseContext db)
         {
-            new AccountModel("LEVYWANG","levywangx","851997")
-        };
+            _db = db;
+        }
 
         [HttpGet]
         public IActionResult Register()
@@ -17,29 +22,34 @@ namespace WEBAPP_MINIPROJECT.Controllers
         }
 
         [HttpPost]
-        public IActionResult Register(string Email, string Username, string Password, string confirmPassword)
+        [ValidateAntiForgeryToken]
+        public IActionResult Register(AccountModel obj, string confirmPassword)
         {
-            if (Password != confirmPassword)
+            if (obj.Password != confirmPassword)
             {
                 ModelState.AddModelError("PasswordMismatch", "Passwords do not match.");
+                return View();
             }
 
-            var existingUsername = accounts.FirstOrDefault(a => a.Username == Username);
+            var existingUsername = _db.Account.FirstOrDefault(a => a.Username == obj.Username);
             if (existingUsername != null)
             {
                 ModelState.AddModelError("UsernameExists", "Username already exists!");
+                return View();
             }
 
-            var existingEmail = accounts.FirstOrDefault(a => a.Email == Email);
+            var existingEmail = _db.Account.FirstOrDefault(a => a.Email == obj.Email);
             if (existingEmail != null)
             {
                 ModelState.AddModelError("EmailExists", "Email already exists!");
+                return View();
             }
 
-            var newAccount = new AccountModel(Email, Username, Password);
-            accounts.Add(newAccount);
+            _db.Account.Add(obj);
+            _db.SaveChanges();
+
             ViewBag.RegisterSuccess = true;
-            return View();
+            return RedirectToAction("Login", "Account");
         }
 
         [HttpGet]
@@ -57,7 +67,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
-            var account = accounts.FirstOrDefault(a => a.Username == Username && a.Password == Password);
+            var account = _db.Account.FirstOrDefault(a => a.Username == Username && a.Password == Password);
 
             if (account != null)
             {

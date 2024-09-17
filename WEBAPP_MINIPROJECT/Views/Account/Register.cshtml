@@ -1,4 +1,6 @@
-﻿@{
+﻿@model AccountModel;
+
+@{
     Layout = "~/Views/Shared/_LayoutSimple.cshtml";
     ViewData["Title"] = "Register";
 }
@@ -27,7 +29,7 @@
                 </div>
             }
 
-            <form action="/Account/Register" method="POST">
+            <form asp-controller="Account" method="POST" asp-action="Register">
                 <div class="input-group">
                     <p>Email</p>
                     <input type="text" name="Email" required>

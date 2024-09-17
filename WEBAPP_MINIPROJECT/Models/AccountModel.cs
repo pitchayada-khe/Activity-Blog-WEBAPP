@@ -1,10 +1,17 @@
+using System.ComponentModel.DataAnnotations;
 namespace WEBAPP_MINIPROJECT.Models
 {
     public class AccountModel
     {
+        [Key]
+        public int account_id { get; set; }
+
+        [Required]
         public string Email {  get; set; }
         public string Username { get; set; }
         public string Password { get; set; }
+
+        public AccountModel() { }
 
         public AccountModel(string email, string username, string password) 
         {
