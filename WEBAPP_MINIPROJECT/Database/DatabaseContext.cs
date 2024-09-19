@@ -9,7 +9,9 @@ namespace WEBAPP_MINIPROJECT.Database
     {
         public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options)
         {
+
         }
+
         public DbSet<AccountModel> Account { get; set; }
         public DbSet<ActivityModel> Activities { get; set; }
 

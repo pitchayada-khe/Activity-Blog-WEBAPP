@@ -25,21 +25,25 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Register(string Email, string Username, string Password, string confirmPassword)
         {
-            if (Password != confirmPassword)
+            if (obj.Password != confirmPassword)
             {
                 ModelState.AddModelError("PasswordMismatch", "Passwords do not match.");
+                return View();
             }
-
+            
             var existingUsername = _db.Account.FirstOrDefault(a => a.Username == Username);
             if (existingUsername != null)
             {
                 ModelState.AddModelError("UsernameExists", "Username already exists!");
+                return View();
             }
+
 
             var existingEmail = _db.Account.FirstOrDefault(a => a.Email == Email);
             if (existingEmail != null)
             {
                 ModelState.AddModelError("EmailExists", "Email already exists!");
+                return View();
             }
 
             if (ModelState.IsValid)
@@ -61,6 +65,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             }
 
             return View();
+
         }
 
         [HttpGet]

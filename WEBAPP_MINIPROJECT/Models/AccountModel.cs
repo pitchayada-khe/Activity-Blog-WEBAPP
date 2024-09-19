@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-
 namespace WEBAPP_MINIPROJECT.Models
 {
     public class AccountModel
