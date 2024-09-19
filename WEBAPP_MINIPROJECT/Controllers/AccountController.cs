@@ -1,14 +1,19 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System.Reflection;
+using WEBAPP_MINIPROJECT.Database;
 using WEBAPP_MINIPROJECT.Models;
+using System.Linq;
 
 namespace WEBAPP_MINIPROJECT.Controllers
 {
     public class AccountController : Controller
     {
-        public static List<AccountModel> accounts = new List<AccountModel>
+        private readonly DatabaseContext _db;
+
+        public AccountController(DatabaseContext db)
         {
-            new AccountModel("LEVYWANG","levywangx","851997")
-        };
+            _db = db;
+        }
 
         [HttpGet]
         public IActionResult Register()
@@ -17,6 +22,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Register(string Email, string Username, string Password, string confirmPassword)
         {
             if (Password != confirmPassword)
@@ -24,21 +30,36 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 ModelState.AddModelError("PasswordMismatch", "Passwords do not match.");
             }
 
-            var existingUsername = accounts.FirstOrDefault(a => a.Username == Username);
+            var existingUsername = _db.Account.FirstOrDefault(a => a.Username == Username);
             if (existingUsername != null)
             {
                 ModelState.AddModelError("UsernameExists", "Username already exists!");
             }
 
-            var existingEmail = accounts.FirstOrDefault(a => a.Email == Email);
+            var existingEmail = _db.Account.FirstOrDefault(a => a.Email == Email);
             if (existingEmail != null)
             {
                 ModelState.AddModelError("EmailExists", "Email already exists!");
             }
 
-            var newAccount = new AccountModel(Email, Username, Password);
-            accounts.Add(newAccount);
-            ViewBag.RegisterSuccess = true;
+            if (ModelState.IsValid)
+            {
+                var newAccount = new AccountModel(Email, Username, Password);
+
+                _db.Account.Add(newAccount);
+                _db.SaveChanges();
+
+                ViewBag.RegisterSuccess = true;
+            }
+            else
+            {
+                ViewBag.Email = Email;
+                ViewBag.Username = Username;
+                ViewBag.Password = Password;
+                ViewBag.ConfirmPassword = confirmPassword;
+                ViewBag.RegisterSuccess = false;
+            }
+
             return View();
         }
 
@@ -57,18 +78,21 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
-            var account = accounts.FirstOrDefault(a => a.Username == Username && a.Password == Password);
+            if (ModelState.IsValid)
+            {
+                var account = _db.Account.FirstOrDefault(a => a.Username == Username && a.Password == Password);
 
-            if (account != null)
-            {
-                HttpContext.Session.SetString("Username", Username);
-                return RedirectToAction("Index", "Home");
+                if (account != null)
+                {
+                    HttpContext.Session.SetString("Username", Username);
+                    return RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Invalid username or password !");
+                }
             }
-            else
-            {
-                ModelState.AddModelError("", "Invalid username or password !");
-                return View();
-            }
+            return View();
         }
 
         public IActionResult Logout()
