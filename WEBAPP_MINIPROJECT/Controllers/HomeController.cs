@@ -44,10 +44,10 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [Route("Home/Myget")]
         public async Task<IActionResult> MyGetPost()
         {
-            var activities = _db.Activities
+            var activities = _db.Activity
                              .Select(a => new
                              {
-                                 a.ActivityId,
+                                 a.activity_id,
                                  a.account_id,
                                  Username = a.Account.Username, 
                                  a.Title,
