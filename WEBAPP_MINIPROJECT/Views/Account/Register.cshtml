@@ -24,21 +24,21 @@
                 <div class="error-messages">
                     @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
                     {
-                        <p>@error.ErrorMessage</p>
+                        <label>@error.ErrorMessage<br /></label>
                     }
                 </div>
             }
 
             <form asp-controller="Account" method="POST" asp-action="Register">
                 <div class="input-group">
-                    <p>Email</p>
-                    <input type="text" name="Email" required>
-                    <p>Username</p>
-                    <input type="text" name="Username" required>
-                    <p>Password</p>
-                    <input type="password" name="Password" required>
-                    <p>Confirm Password</p>
-                    <input type="password" name="confirmPassword" required>
+                    <label> Email</label>
+                    <input type="text" name="Email" value="@ViewBag.Email" required>
+                    <label>Username</label>
+                    <input type="text" name="Username" value="@ViewBag.Username" required>
+                    <label>Password</label>
+                    <input type="password" name="Password" value="@ViewBag.Password" required>
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirmPassword" value="@ViewBag.ConfirmPassword" required>
                 </div>
                 <div class="button-container">
                     <button class="regisBtn" type="submit">Register</button>
@@ -49,7 +49,7 @@
 
     <div id="modalRegisterSuccess" class="modal">
         <div class="modal-content">
-            <p>Register Success !</p>
+            <label>Register Success !</label>
             <a href="/Account/login" class="button-link">Login</a>
         </div>
     </div>
