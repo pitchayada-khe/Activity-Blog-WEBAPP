@@ -9,17 +9,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat UI</title>
-    <link rel="stylesheet" href="~/css/site.css">
+    <link rel="stylesheet" href="~/css/comment.css">
+
 </head>
 <body>
     <div class="chat-page">
         <div class="container-chat">
             <aside class="sidebar">
-                <div>
-                    <div class="home">
-                        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home" class="icon">
+                <div class="header-container">
+                    <div id="home">
+                        <a href="/Home/Index"><img style="padding-right:10px; height:24px; width:24px " src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home" class="icon"></a>
                         <a href="/Home/Index">Home</a>
                     </div>
+                    <a href="#" id="create-group-btn" class="create-group-btn">Create Group</a>
                 </div>
                 <div class="search-bar">
                     <input type="text" placeholder="Search...">
@@ -81,8 +83,15 @@
 
             <section class="chat">
                 <div class="chat-header">
-                    <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 1" class="group-icon">
-                    <span>กลุ่ม1</span>
+                    <a>
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 1" class="group-icon">
+                        <div class="chat-span">
+                            <span>กลุ่ม1</span>
+                        </div>
+                    </a>
+                    <button class="user-icon-button">
+                        <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="User Icon" class="user-icon">
+                    </button>
                 </div>
                 <div class="chat-body">
                     <div class="receiveMessage">
@@ -124,15 +133,17 @@
                         </div>
                     </div>
                 </div>
-                <div class="comment-input-container">
-                    <input type="text" placeholder="Add a comment..." class="comment-input">
-                    <button class="send-comment-button">
-                        <img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message" width="20px">
-                    </button>
+                <div class="chat-footer">
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/739/739249.png" alt="Send Image"></button>
+                    <input type="text" placeholder="Type a message...">
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="sendmesage"></button>
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/10610/10610622.png" alt="Emoji"></button>
                 </div>
 
             </section>
         </div>
     </div>
+
+    <script src="/js/comment.js"></script>
 </body>
 </html>
