@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using WEBAPP_MINIPROJECT.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Reflection;
@@ -9,6 +9,8 @@ using System.Xml;
 using Microsoft.Extensions.Logging;
 using WEBAPP_MINIPROJECT.Database;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Components.Forms;
+using System;
 
 namespace WEBAPP_MINIPROJECT.Controllers
 {
@@ -38,6 +40,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
+            var img = _db.Account.FirstOrDefault(u => u.Username == username);
+
+            if (img != null)
+            {
+                ViewBag.ProfileImg = "~/img/" + img.ProfileImg;
+            }
             return View();
         }
 
@@ -89,16 +97,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
             {
                 var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
                 return BadRequest(string.Join(", ", errorMessage));
-            }
-
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-            if (!ModelState.IsValid)
-            {
-                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
-                return BadRequest("!ModelState.IsValid");
             }
 
             _db.Activity.Add(req);
