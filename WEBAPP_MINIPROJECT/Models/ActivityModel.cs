@@ -74,7 +74,6 @@ public class ActivityModel
         {
             if (ClosingDate.HasValue && ClosingTime.HasValue)
             {
-                // เนื่องจาก ClosingTime เป็น DateTime แล้ว เราสามารถใช้ค่า TimeOfDay แทน
                 var closingDateTime = new DateTime(
                     ClosingDate.Value.Year,
                     ClosingDate.Value.Month,

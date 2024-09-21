@@ -71,7 +71,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
                                  ClosingTime = a.ClosingTime.Value.ToString("hh:mm:ss"),
                                  a.MemberCount,
                                  a.ActivityType,
-                                 a.MemberJoinedCount,
+                                 MemberJoinedCount = 0,
                                  a.CreateAt
                              })
                              .ToList();
@@ -89,12 +89,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
             {
                 var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
                 return BadRequest(string.Join(", ", errorMessage));
-            }
-
-            if (req == null)
-            {
-                _logger.LogWarning("Received null data");
-                return BadRequest("Data is null");
             }
 
             if (!ModelState.IsValid)
