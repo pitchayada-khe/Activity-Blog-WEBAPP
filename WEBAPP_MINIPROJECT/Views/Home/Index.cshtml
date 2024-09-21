@@ -60,11 +60,11 @@
 
                 <label>Activity Type</label>
                 <div class="activity-select-type">
-                    <select id="activityType" name="activityType">
-                        <option value="type">Study</option>
-                        <option value="type">Sport</option>
-                        <option value="type">HangOut</option>
-                        <option value="type">Game</option>
+                    <select id="ActivityType">
+                        <option>Study</option>
+                        <option>Sport</option>
+                        <option>HangOut</option>
+                        <option>Game</option>
                     </select>
                 </div>
 
@@ -74,7 +74,7 @@
 
         <!-- Right Section: Posts List -->
         <div class="activity-right-section">
-            <div class="activity-filters">
+            <div class="activity-filters" name="ActivityType">
                 <button class="activity-filter-button">All</button>
                 <button class="activity-filter-button">Study</button>
                 <button class="activity-filter-button">Sport</button>
@@ -158,5 +158,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="~/js/comment.js"></script>
     <script src="~/js/showPost.js"></script>
+    <script src="~/js/formPost.js"></script>
+    <script src="path/to/jquery.min.js"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Register(string Email, string Username, string Password, string confirmPassword)
         {
-            if (obj.Password != confirmPassword)
+            if (Password != confirmPassword)
             {
                 ModelState.AddModelError("PasswordMismatch", "Passwords do not match.");
                 return View();
@@ -90,6 +90,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 if (account != null)
                 {
                     HttpContext.Session.SetString("Username", Username);
+                    HttpContext.Session.SetInt32("AccountId",account.account_id);
                     return RedirectToAction("Index", "Home");
                 }
                 else
