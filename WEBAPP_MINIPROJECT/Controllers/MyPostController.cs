@@ -74,5 +74,38 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
             return View(viewModel);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> ClosePost(int id)
+        {
+            var activity = await _db.Activity.FindAsync(id);
+            if (activity == null)
+            {
+                return NotFound();
+            }
+
+            activity.ClosingDate = DateTime.Now;
+            activity.ClosingTime = TimeSpan.FromTicks(DateTime.Now.TimeOfDay.Ticks);
+
+            await _db.SaveChangesAsync();
+
+           
+            return RedirectToAction("MyPostPage", "MyPost");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeletePost(int id)
+        {
+            var activity = await _db.Activity.FindAsync(id);
+            if (activity == null)
+            {
+                return NotFound();
+            }
+
+            _db.Activity.Remove(activity);
+            await _db.SaveChangesAsync();
+
+            return RedirectToAction("MyPostPage");
+        }
     }
 }

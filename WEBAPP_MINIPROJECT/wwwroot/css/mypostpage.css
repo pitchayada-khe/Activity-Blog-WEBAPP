@@ -230,3 +230,9 @@
             color: white;
             transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
         }
+
+.disabled-button {
+    background-color: gray; /* สีเทา */
+    cursor: not-allowed; /* แสดงว่าไม่สามารถกดได้ */
+    color: white; /* สีตัวอักษร */
+}
