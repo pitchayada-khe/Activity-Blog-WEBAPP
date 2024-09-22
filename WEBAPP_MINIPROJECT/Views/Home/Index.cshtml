@@ -18,7 +18,7 @@
             <div class="activity-user-info">
                 <!-- Profile picture and name -->
                 <div class="profile-info">
-                    <div class="activity-avatar"></div>
+                    <img src="@Url.Content(ViewBag.ProfileImg)" alt="Profile Picture" class="activity-avatar">
                     <div class="activity-username" name="Username">@ViewBag.Username</div>
                 </div>
 
@@ -60,11 +60,11 @@
 
                 <label>Activity Type</label>
                 <div class="activity-select-type">
-                    <select id="activityType" name="activityType">
-                        <option value="type">Study</option>
-                        <option value="type">Sport</option>
-                        <option value="type">HangOut</option>
-                        <option value="type">Game</option>
+                    <select id="ActivityType">
+                        <option>Study</option>
+                        <option>Sport</option>
+                        <option>HangOut</option>
+                        <option>Game</option>
                     </select>
                 </div>
 
@@ -74,7 +74,7 @@
 
         <!-- Right Section: Posts List -->
         <div class="activity-right-section">
-            <div class="activity-filters">
+            <div class="activity-filters" name="ActivityType">
                 <button class="activity-filter-button">All</button>
                 <button class="activity-filter-button">Study</button>
                 <button class="activity-filter-button">Sport</button>
@@ -85,78 +85,201 @@
 
             <!-- Ajax post card here -->
             <div id="event-post-card" class="event-post-card"></div>
-
-            <!-- Modal Structure -->
-            <div id="commentModal1" class="modal">
-                <div class="modal-content">
-                    <span class="close-modal"></span>
-                    <h3>Post Voyzaza</h3>
-                    <div class="comment-container">
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="comment-input-container">
-                        <input type="text" placeholder="Add a comment..." class="comment-input">
-                        <div class="send-comment-button">
-                            <img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message" width="20px">
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-
-
         </div>
     </div>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="~/js/comment.js"></script>
     <script src="~/js/showPost.js"></script>
+    <script src="~/js/formPost.js"></script>
+    <script src="path/to/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Handle form submission as before
+            $('#what-the-form').on('submit', function (e) {
+                e.preventDefault();
+
+                var formData = {
+                    MemberCount: parseInt($('#memberCount').val()),
+                    Title: $('#title').val(),
+                    Detail: $('#detail').val(),
+                    ActivityDate: $('#activityDate').val(),
+                    ActivityTime: $('#activityTime').val(),
+                    ClosingDate: $('#closingDate').val(),
+                    ClosingTime: $('#closingTime').val(),
+                    ActivityType: $('#activityType').val()
+                };
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("Myposts", "Home")',
+                    data: JSON.stringify(formData),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    success: function (response) {
+                        fetchEvents();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#event-post-card').html('<p>An error occurred while fetching events.</p>');
+                    }
+                });
+            });
+
+            // Function to fetch events
+            function fetchEvents() {
+                $.ajax({
+                    url: '@Url.Action("Myget", "Home")',
+                    type: 'GET',
+                    contentType: 'application/json',
+                    success: function (response) {
+                        var eventsContainer = $('#event-post-card');
+                        eventsContainer.empty();
+
+                        if (response && Array.isArray(response.events)) {
+                            response.events.forEach(function (event, index) {
+                                var cardHtml = `
+                                                        <div class="activity-post-card">
+                                                            <button class="activity-join-button">Join</button>
+                                                            <div class="activity-post-header">
+                                                                <div class="profile-info">
+                                                                    <div class="activity-avatar" style="background-image: url('~/img/@ViewBag.ProfileImg');"></div>
+                                                                            <div class="activity-username" name="Username">@ViewBag.Username</div>
+                                                                    <div class="activity-post-minute-ago">Post ${event.activityTime || 'No Time'} minute ago</div>
+                                                                </div>
+                                                                <div class="activity-post-info">
+                                                                    <div class="activity-post-header-row">
+                                                                        <div class="activity-post-title">${event.title || 'No Title'}</div>
+                                                                    </div>
+                                                                    <div class="activity-post-details">${event.detail || 'No Details'}</div>
+                                                                </div>
+                                                                <div class="activity-post-date-time">
+                                                                    <div class="activity-post-date">Activity Date : ${event.activityDate || 'No Date'}</div>
+                                                                    <div class="activity-post-time">(${event.activityTime || 'No Time'})</div>
+                                                                </div>
+                                                                <div class="activity-post-date-time">
+                                                                    <div class="activity-post-date">Closing Date : ${event.closingDate || 'No Date'}</div>
+                                                                    <div class="activity-post-time">(${event.closingTime || 'No Time'})</div>
+                                                                </div>
+                                                            </div>
+                                                                <div class="activity-comments">0/${event.memberCount || 'N/A'}</div>
+                                                                    <div class="button-post-card " style="margin-top:40px ;margin-left:64% ">
+                                                                          <button style="margin-right: 10px;  border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Closed Post</button>
+                                                                          <button style="border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Delete Post</button>
+                                                                   </div>
+                                                        </div>
+
+                                                        <div class="activity-comment-section">
+                                                            <label class="open-modal-button" data-modal-id="commentModal${index}">Comment</label>
+                                                        </div>
+
+
+                                                        <!-- Modal Structure -->
+                                                        <div id="commentModal${index}" class="modal">
+                                                            <div class="modal-content">
+                                                                <span class="close-modal">&times;</span>
+                                                                        <h3 class "post-name-modal-comment" >Post ${event.title || 'No Title'}</h3>
+                                                                <div class="comment-container">
+                                                                    <div class="comment">
+                                                                        <div class="comment-avatar">
+                                                                            <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile Picture" class="comment-avatar">
+                                                                        </div>
+                                                                        <div class="comment-details">
+                                                                            <div class="comment-username">Voyzaza</div>
+                                                                            <div class="comment-text">สวัสดีครับ</div>
+                                                                            <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="comment">
+                                                                        <div class="comment-avatar">
+                                                                            <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile Picture" class="comment-avatar">
+                                                                        </div>
+                                                                        <div class="comment-details">
+                                                                            <div class="comment-username">Voyzaza</div>
+                                                                            <div class="comment-text">สวัสดีครับ</div>
+                                                                            <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="comment">
+                                                                        <div class="comment-avatar">
+                                                                            <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile Picture" class="comment-avatar">
+                                                                        </div>
+                                                                        <div class="comment-details">
+                                                                            <div class="comment-username">Voyzaza</div>
+                                                                            <div class="comment-text">สวัสดีครับ</div>
+                                                                            <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="comment">
+                                                                        <div class="comment-avatar">
+                                                                            <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile Picture" class="comment-avatar">
+                                                                        </div>
+                                                                        <div class="comment-details">
+                                                                            <div class="comment-username">Voyzaza</div>
+                                                                            <div class="comment-text">สวัสดีครับ</div>
+                                                                            <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="comment">
+                                                                        <div class="comment-avatar">
+                                                                            <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile Picture" class="comment-avatar">
+                                                                        </div>
+                                                                        <div class="comment-details">
+                                                                            <div class="comment-username">Voyzaza</div>
+                                                                            <div class="comment-text">สวัสดีครับ</div>
+                                                                            <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="comment">
+                                                                        <div class="comment-avatar">
+                                                                            <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile Picture" class="comment-avatar">
+                                                                        </div>
+                                                                        <div class="comment-details">
+                                                                            <div class="comment-username">Voyzaza</div>
+                                                                            <div class="comment-text">สวัสดีครับ</div>
+                                                                            <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="comment-input-container">
+                                                                    <input type="text" placeholder="Add a comment..." class="comment-input">
+                                                                    <div class="send-comment-button">
+                                                                        <img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message" width="20px">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    `;
+                                eventsContainer.append(cardHtml);
+                            });
+
+                            // Attach click event handler for modal opening
+                            $('.open-modal-button').on('click', function () {
+                                var modalId = $(this).data('modal-id');
+                                $('#' + modalId).show();
+                            });
+
+                            // Attach click event handler for modal closing
+                            $('.close-modal').on('click', function () {
+                                $(this).closest('.modal').hide();
+                            });
+
+                            // Close modal if clicked outside
+                            $(window).on('click', function (e) {
+                                if ($(e.target).hasClass('modal')) {
+                                    $(e.target).hide();
+                                }
+                            });
+                        } else {
+                            eventsContainer.html('<p>No events found or invalid response format.</p>');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('#event-post-card').html('<p>An error occurred while fetching events.</p>');
+                    }
+                });
+            }
+
+            fetchEvents();
+        });
+    </script>
 </body>
 </html>

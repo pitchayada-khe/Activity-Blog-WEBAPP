@@ -28,7 +28,7 @@
                                         </div>
                                     </div>
                                     <div class="activity-post-details">${event.Detail || 'No Details'}</div>
-                                    <div class="activity-comments">0/${event.MemberCount || 'N/A'}</div>
+                                    <div class="activity-comments">0/${event.MemberJoinedCount/event.MemberCount || 'N/A'}</div>
                                 </div>
                             </div>
                         </div>

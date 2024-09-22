@@ -28,12 +28,42 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var userPosts = await _db.Activity
                 .Include(a => a.Account)
                 .Where(a => a.account_id == account.account_id)
+                .Select(a => new ActivityViewModel
+                {
+                    ActivityId = a.activity_id,
+                    Title = a.Title,
+                    Detail = a.Detail,
+                    Username = a.Account.Username, 
+                    ProfileImg = a.Account.ProfileImg, 
+                    ActivityDate = a.ActivityDate, 
+                    ActivityTime = a.ActivityTime, 
+                    ClosingDate = a.ClosingDate, 
+                    ClosingTime = a.ClosingTime, 
+                    MemberCount = a.MemberCount, 
+                    ActivityType = a.ActivityType, 
+                    MemberJoinedCount = a.MemberJoinedCount
+                })
                 .ToListAsync();
 
             var joinedActivities = await _db.JoinActivity
                 .Include(j => j.Activity)
+                .ThenInclude(a => a.Account) 
                 .Where(j => j.account_id == account.account_id)
-                .Select(j => j.Activity)
+                .Select(j => new ActivityViewModel
+                {
+                    ActivityId = j.Activity.activity_id,
+                    Title = j.Activity.Title,
+                    Detail = j.Activity.Detail,
+                    Username = j.Activity.Account.Username,
+                    ProfileImg = j.Activity.Account.ProfileImg,
+                    ActivityDate = j.Activity.ActivityDate,
+                    ActivityTime = j.Activity.ActivityTime,
+                    ClosingDate = j.Activity.ClosingDate,
+                    ClosingTime = j.Activity.ClosingTime,
+                    MemberCount = j.Activity.MemberCount,
+                    ActivityType = j.Activity.ActivityType,
+                    MemberJoinedCount = j.Activity.MemberJoinedCount
+                })
                 .ToListAsync();
 
             var viewModel = new MyPostViewModel
