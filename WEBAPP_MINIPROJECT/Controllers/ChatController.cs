@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WEBAPP_MINIPROJECT.Database;
 
@@ -7,10 +7,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
     public class ChatController : Controller
     {
         private readonly DatabaseContext _db;
+
         public ChatController(DatabaseContext db)
         {
             _db = db;
         }
+
         public IActionResult ChatPage()
         {
             return View();
@@ -21,10 +23,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
         //    //var chatGroups = await _db.ChatGroup.ToListAsync();
         //    //return View(chatGroups);
         //}
+
         //public IActionResult Create()
         //{
         //    return View();
         //}
+
         //[HttpPost]
         //[ValidateAntiForgeryToken]
         //public async Task<IActionResult> Create(ChatGroupModel chatGroup)
@@ -37,6 +41,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
         //    }
         //    return View(chatGroup);
         //}
+
         //public async Task<IActionResult> Details(int id)
         //{
         //    //var chatGroup = await _db.ChatGroup.FindAsync(id);
@@ -46,5 +51,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
         //    //}
         //    //return View(chatGroup);
         //}
+
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using WEBAPP_MINIPROJECT.Models;
 
@@ -28,13 +28,13 @@ public class ActivityModel
 
     [Required]
     [Column("activity_time")]
-    public DateTime ActivityTime { get; set; }
+    public TimeSpan ActivityTime { get; set; }
 
     [Column("closing_date")]
     public DateTime? ClosingDate { get; set; } // Nullable DateTime
 
     [Column("closing_time")]
-    public DateTime? ClosingTime { get; set; } // Nullable DateTime
+    public TimeSpan? ClosingTime { get; set; } // Nullable DateTime
 
     [Required]
     [Column("member_count")]
@@ -53,7 +53,7 @@ public class ActivityModel
 
     public ActivityModel() { }
 
-    public ActivityModel(string title, string detail, DateTime activityDate, DateTime activityTime, DateTime? closingDate, DateTime? closingTime, int memberCount, string activityType, int memberJoinedCount, DateTime createAt)
+    public ActivityModel(string title, string detail, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount, DateTime createAt)
     {
         Title = title;
         Detail = detail;
@@ -73,18 +73,11 @@ public class ActivityModel
         {
             if (ClosingDate.HasValue && ClosingTime.HasValue)
             {
-                var closingDateTime = new DateTime(
-                    ClosingDate.Value.Year,
-                    ClosingDate.Value.Month,
-                    ClosingDate.Value.Day,
-                    ClosingTime.Value.Hour,
-                    ClosingTime.Value.Minute,
-                    ClosingTime.Value.Second
-                );
+                var closingDateTime = ClosingDate.Value.Add(ClosingTime.Value);
 
                 var timeDiff = closingDateTime - DateTime.Now;
-                if (timeDiff.TotalMinutes < 1)
-                    return "กำลังจะเริ่ม";
+                if (timeDiff.TotalMinutes <= 0)
+                    return "ปิดรับสมัคร";
                 else if (timeDiff.TotalMinutes < 60)
                     return $"{Math.Floor(timeDiff.TotalMinutes)} นาทีที่เหลือ";
                 else if (timeDiff.TotalHours < 24)

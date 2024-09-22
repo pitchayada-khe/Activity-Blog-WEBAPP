@@ -1,6 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using System.Collections.Generic;
 using System.Reflection.Emit;
+using WEBAPP_MINIPROJECT.Migrations;
 using WEBAPP_MINIPROJECT.Models;
 
 namespace WEBAPP_MINIPROJECT.Database
@@ -29,25 +31,25 @@ namespace WEBAPP_MINIPROJECT.Database
             //    .HasForeignKey("account_id");
 
             modelBuilder.Entity<ActivityModel>()
-                .Property(a => a.activity_id).HasColumnName("activity_id");
+                .Property(a => a.activity_id).HasColumnName("activity_id"); 
 
             modelBuilder.Entity<ActivityModel>()
                 .HasOne(a => a.Account)
                 .WithMany(b => b.Activity)
-                .HasForeignKey(a => a.account_id)
-                .OnDelete(DeleteBehavior.Cascade);
+                .HasForeignKey(a => a.account_id);
 
             //modelBuilder.Entity<ChatGroupModel>()
             //    .HasKey(c => c.group_id);
+
             //modelBuilder.Entity<ChatGroupMemberModel>()
             //    .HasKey(c => c.id);
+
             //modelBuilder.Entity<ChatGroupMemberModel>()
             //    .HasOne(c => c.Account)
             //    .WithMany()
             //    .HasForeignKey(c => c.account_id);
 
             base.OnModelCreating(modelBuilder);
-
         }
     }
 }
