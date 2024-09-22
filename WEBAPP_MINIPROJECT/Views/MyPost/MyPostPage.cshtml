@@ -44,7 +44,7 @@
                                     </div>
                             </div>
                             <div class="chat-post-date-time">
-                                <div class="chat-post-date">
+                                <div class="chat-post-date" style="margin-bottom: 10px;">
                                     Closing Date: @post.ClosingDate.ToString("dd-MM-yyyy") (@($"{post.ClosingTime?.Hours:D2}:{post.ClosingTime?.Minutes:D2}"))
                                 </div>
                             </div>
@@ -78,17 +78,18 @@
                             </div>
                             <div class="user-details">
                                 <span class="user-name">@activity.Username</span>
-                                <div class="status-label">
-                                    <span class="active-status">@activity.MemberJoinedCount/@activity.MemberCount</span>
+                                <div class="status-info">
+                                    <span class="membercount-status-label">@activity.MemberJoinedCount/@activity.MemberCount</span>
+                                    <span class="time-stamp">@activity.TimeUntilActivity</span>
                                 </div>
-                                <span class="time-stamp">@activity.TimeUntilActivity</span>
                             </div>
+
                         </div>
                         <div class="post-content">
                             <div class="chat-post-title">@activity.Title</div>
                             <p class="chat-post-detail">@activity.Detail</p>
                             <div class="chat-post-date-time">
-                                <div class="chat-post-date">
+                                <div class="chat-post-date" style="margin-bottom: 10px;">
                                     Activity Date: @activity.ActivityDate.ToString("dd-MM-yyyy") (@($"{activity.ActivityTime.Hours:D2}:{activity.ActivityTime.Minutes:D2}"))
                                 </div>
                             </div>

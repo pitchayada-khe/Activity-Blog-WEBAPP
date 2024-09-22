@@ -1,5 +1,8 @@
-﻿﻿
+﻿
+
 /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/
+
+
 .page-body {
     font-family: Arial, sans-serif;
     padding: 20px;
@@ -191,11 +194,12 @@
     font-weight: bold; /* ทำให้ฟอนต์หนา */
     margin-bottom: 10px; /* เพิ่มระยะห่างด้านล่างถ้าต้องการ */
     color: #333; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
+    padding: 10px;
 }
 
 .chat-post-detail {
     font-size: 16px;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
     padding: 10px; /* à¾ÔèÁ padding à¾×èÍãËé¢éÍ¤ÇÒÁÍÂÙèËèÒ§¨Ò¡¢Íº */
     border: 1px solid #ccc; /* à¾ÔèÁ¡ÃÍº¢ÍºÊÕà·ÒÍèÍ¹ */
     border-radius: 5px; /* à¾ÔèÁ¤ÇÒÁâ¤é§Á¹ãËé¢Íº */
@@ -203,7 +207,7 @@
 }
 
 .chat-post-date-time {
-    margin-bottom: 10px; /* เพิ่มระยะห่างระหว่างวันที่ */
+    margin-bottom: 20px; /* เพิ่มระยะห่างระหว่างวันที่ */
 }
 
 
@@ -231,8 +235,5 @@
             transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
         }
 
-.disabled-button {
-    background-color: gray; /* สีเทา */
-    cursor: not-allowed; /* แสดงว่าไม่สามารถกดได้ */
-    color: white; /* สีตัวอักษร */
+.button-post-card-join {
 }
