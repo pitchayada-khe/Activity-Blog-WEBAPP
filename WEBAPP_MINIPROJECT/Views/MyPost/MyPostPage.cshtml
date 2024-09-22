@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "MyPostPage";
 }
 
@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Post and Activities</title>
-    <link rel="stylesheet" href="~/css/comment.css">
+    <link rel="stylesheet" href="~/css/mypostpage.css">
 </head>
 <body>
     <div class="page-body">
@@ -27,15 +27,32 @@
                             </div>
                             <div class="user-details">
                                 <span class="user-name">@post.Username</span>
-                                <div class="status-label">
-                                    <span class="active-status">@post.MemberCount</span>
+                                <div class="status-info">
+                                    <span class="membercount-status-label">0/@post.MemberCount</span>
+                                    <span class="time-stamp">@post.TimeUntilActivity</span>
+
                                 </div>
-                                <span class="time-stamp">@post.TimeUntilActivity</span>
                             </div>
                         </div>
+
                         <div class="post-content">
-                            <p>@post.Title</p>
-                            <p>@post.Detail</p>
+                            <div class="chat-post-title">@post.Title</div>
+                                <p class="chat-post-detail">@post.Detail</p>
+                                <div class="chat-post-date-time">
+                                    <div class="chat-post-date">
+                                    Activity Date: @post.ActivityDate.ToString("dd-MM-yyyy") (@post.ActivityTime)
+                                    </div>
+                            </div>
+                            <div class="chat-post-date-time">
+                                <div class="chat-post-date">
+                                    Closing Date: @post.ClosingDate.ToString("dd-MM-yyyy") (@post.ClosingTime)
+                                </div>
+                            </div>
+                            <div class="button-post-card " style="margin-top:40px ;margin-left:64% ">
+                                <button style="margin-right: 10px;  border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Closed Post</button>
+                                <button style="border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Delete Post</button>
+                            </div>
+
                         </div>
                     </div>
                 }
@@ -56,14 +73,24 @@
                             <div class="user-details">
                                 <span class="user-name">@activity.Username</span>
                                 <div class="status-label">
-                                    <span class="active-status">@activity.MemberCount</span>
+                                    <span class="active-status">0/@activity.MemberCount</span>
                                 </div>
                                 <span class="time-stamp">@activity.TimeUntilActivity</span>
                             </div>
                         </div>
-                        <div class="activity-content">
-                            <p>@activity.Title</p>
-                            <p>@activity.Detail</p>
+                        <div class="post-content">
+                            <div class="chat-post-title">@activity.Title</div>
+                            <p class="chat-post-detail">@activity.Detail</p>
+                            <div class="chat-post-date-time">
+                                <div class="chat-post-date">
+                                    Activity Date: @activity.ActivityDate.ToString("dd-MM-yyyy") (@activity.ActivityTime)
+                                </div>
+                            </div>
+                            <div class="chat-post-date-time">
+                                <div class="chat-post-date">
+                                    Closing Date: @activity.ClosingDate.ToString("dd-MM-yyyy") (@activity.ClosingTime)
+                                </div>
+                            </div>
                         </div>
                     </div>
                 } 

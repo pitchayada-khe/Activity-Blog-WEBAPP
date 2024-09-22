@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using System.Collections.Generic;
 using System.Reflection.Emit;
@@ -35,7 +35,7 @@ namespace WEBAPP_MINIPROJECT.Database
 
             modelBuilder.Entity<ActivityModel>()
                 .HasOne(a => a.Account)
-                .WithMany(b => b.Activities)
+                .WithMany(b => b.Activity)
                 .HasForeignKey(a => a.account_id);
 
             //modelBuilder.Entity<ChatGroupModel>()

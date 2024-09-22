@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using WEBAPP_MINIPROJECT.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Reflection;
@@ -8,6 +8,9 @@ using Microsoft.AspNetCore.Hosting;
 using System.Xml;
 using Microsoft.Extensions.Logging;
 using WEBAPP_MINIPROJECT.Database;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Components.Forms;
+using System;
 
 namespace WEBAPP_MINIPROJECT.Controllers
 {
@@ -37,7 +40,26 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
+            var img = _db.Account.FirstOrDefault(u => u.Username == username);
+
+            if (img != null)
+            {
+                ViewBag.ProfileImg = "~/img/" + img.ProfileImg;
+            }
             return View();
+        }
+
+        [HttpGet]
+        [Route("Home/GetAccountId")]
+        public IActionResult GetAccountId()
+        {
+            var accountId = HttpContext.Session.GetInt32("AccountId");
+            if (accountId.HasValue)
+            {
+                return Json(new { accountId = accountId.Value });
+            }
+
+            return NotFound();
         }
 
         [HttpGet]
@@ -49,15 +71,16 @@ namespace WEBAPP_MINIPROJECT.Controllers
                              {
                                  a.activity_id,
                                  a.account_id,
-                                 Username = a.Account.Username, 
                                  a.Title,
                                  a.Detail,
                                  ActivityDate = a.ActivityDate.ToString("yyyy-MM-dd"),
-                                 ActivityTime = a.ActivityTime.ToString("HH:mm:ss"),
-                                 ClosingDate = a.ClosingDate.HasValue ? a.ClosingDate.Value.ToString("yyyy-MM-dd") : null,
-                                 ClosingTime = a.ClosingTime.HasValue ? a.ClosingTime.Value.ToString("HH:mm:ss") : null,
+                                 ActivityTime = a.ActivityTime.ToString("yyyy-MM-ddTHH:mm:ss"),
+                                 ClosingDate = a.ClosingDate.Value.ToString("yyyy-MM-dd"),
+                                 ClosingTime = a.ClosingTime.Value.ToString("hh:mm:ss"),
                                  a.MemberCount,
-                                 a.ActivityType
+                                 a.ActivityType,
+                                 MemberJoinedCount = 0,
+                                 a.CreateAt
                              })
                              .ToList();
 
@@ -68,47 +91,18 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [Route("Home/Myposts")]
         public async Task<IActionResult> MyPost([FromBody] ActivityModel req)
         {
-            // Get the path to the JSON file
-            string filePath = Path.Combine(_env.WebRootPath, "json", "mypost.json");
+            _logger.LogInformation("Received data: {@RequestData}", req);
 
-            // Ensure the directory exists
-            Directory.CreateDirectory(Path.GetDirectoryName(filePath));
-
-            ActivityWrapper activityWrapper;
-
-            // Check if the file exists
-            if (System.IO.File.Exists(filePath))
+            if (!ModelState.IsValid)
             {
-                // Read and deserialize existing JSON file content
-                string jsonString = await System.IO.File.ReadAllTextAsync(filePath);
-                activityWrapper = JsonSerializer.Deserialize<ActivityWrapper>(jsonString);
-
-                // Initialize Activities list if it is null
-                if (activityWrapper?.Activities == null)
-                {
-                    activityWrapper.Activities = new List<ActivityModel>();
-                }
-            }
-            else
-            {
-                // Initialize a new ActivityWrapper if the file doesn't exist
-                activityWrapper = new ActivityWrapper
-                {
-                    Activities = new List<ActivityModel>()
-                };
+                var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+                return BadRequest(string.Join(", ", errorMessage));
             }
 
-            // Add the new event to the list
-            activityWrapper.Activities.Add(req);
-
-            // Serialize the updated list back to JSON
-            string updatedJsonString = JsonSerializer.Serialize(activityWrapper, new JsonSerializerOptions { WriteIndented = true });
-
-            // Write the updated JSON data to the file asynchronously
-            await System.IO.File.WriteAllTextAsync(filePath, updatedJsonString);
-
-            // Return the updated JSON as a response
-            return Json(activityWrapper);
+            _db.Activity.Add(req);
+            await _db.SaveChangesAsync();
+            _logger.LogInformation("Data saved successfully");
+            return Json(req);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
