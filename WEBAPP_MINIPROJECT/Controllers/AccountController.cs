@@ -41,18 +41,22 @@ namespace WEBAPP_MINIPROJECT.Controllers
             if (Password != confirmPassword)
             {
                 ModelState.AddModelError("PasswordMismatch", "Passwords do not match.");
+                return View();
             }
-            
+
             var existingUsername = _db.Account.FirstOrDefault(a => a.Username == Username);
             if (existingUsername != null)
             {
                 ModelState.AddModelError("UsernameExists", "Username already exists!");
+                return View();
             }
+
 
             var existingEmail = _db.Account.FirstOrDefault(a => a.Email == Email);
             if (existingEmail != null)
             {
                 ModelState.AddModelError("EmailExists", "Email already exists!");
+                return View();
             }
 
             if (ModelState.IsValid)
@@ -100,7 +104,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 if (account != null)
                 {
                     HttpContext.Session.SetString("Username", Username);
-                    HttpContext.Session.SetInt32("AccountId",account.account_id);
+                    HttpContext.Session.SetInt32("AccountId", account.account_id);
                     return RedirectToAction("Index", "Home");
                 }
                 else

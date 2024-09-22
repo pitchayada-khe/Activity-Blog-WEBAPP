@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics;
 namespace WEBAPP_MINIPROJECT.Models
 {
     public class AccountModel
@@ -16,7 +17,8 @@ namespace WEBAPP_MINIPROJECT.Models
         [Column("profile_img")]
         public string ProfileImg { get; set; }
 
-        public ICollection<ActivityModel> Activity { get; set; } = new List<ActivityModel>();
+
+        public virtual ICollection<ActivityModel> Activity { get; set; } = new List<ActivityModel>();
 
         public AccountModel() { }
 

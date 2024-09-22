@@ -13,7 +13,9 @@ public class ActivityModel
     [ForeignKey("Account")]
     [Column("account_id")]
     public int account_id { get; set; }
-    public AccountModel? Account { get; set; }
+    public string Username { get; set; }
+    public string ProfileImg { get; set; }
+    public virtual AccountModel Account { get; set; }
 
     [Required]
     [Column("title")]
@@ -47,24 +49,21 @@ public class ActivityModel
     [Column("member_joined_count")]
     public int? MemberJoinedCount { get; set; }
 
-    [Required]
-    [Column("create_at")]
-    public DateTime CreateAt { get; set; } = DateTime.Now;
-
     public ActivityModel() { }
 
-    public ActivityModel(string title, string detail, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount, DateTime createAt)
+    public ActivityModel(string title, string detail, string username, string profileImg, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount)
     {
         Title = title;
         Detail = detail;
+        Username = username;
+        ProfileImg = profileImg;
         ActivityDate = activityDate;
         ActivityTime = activityTime;
         ClosingDate = closingDate;
         ClosingTime = closingTime;
         MemberCount = memberCount;
-        ActivityType = activityType;
         MemberJoinedCount = memberJoinedCount;
-        CreateAt = createAt;
+        ActivityType = activityType;
     }
 
     public string TimeUntilActivity

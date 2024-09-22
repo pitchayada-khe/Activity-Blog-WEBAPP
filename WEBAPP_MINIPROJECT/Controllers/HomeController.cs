@@ -27,24 +27,30 @@ namespace WEBAPP_MINIPROJECT.Controllers
             _db = db;
         }
 
+        private string GetProfileImgByUsername(string username)
+        {
+            var account = _db.Account.FirstOrDefault(u => u.Username == username);
+            return "~/img/" + account.ProfileImg;
+        }
+
         [HttpGet]
         public IActionResult Index()
         {
+            var accountId = HttpContext.Session.GetInt32("AccountId");
+            if (accountId.HasValue)
+            {
+                return Json(new { accountId = accountId.Value });
+            }
+
             var username = HttpContext.Session.GetString("Username");
             if (!string.IsNullOrEmpty(username))
             {
                 ViewBag.Username = username;
+                ViewBag.ProfileImg = GetProfileImgByUsername(username);
             }
             else
             {
                 return RedirectToAction("Login", "Account");
-            }
-
-            var img = _db.Account.FirstOrDefault(u => u.Username == username);
-
-            if (img != null)
-            {
-                ViewBag.ProfileImg = "~/img/" + img.ProfileImg;
             }
             return View();
         }
@@ -66,33 +72,41 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [Route("Home/Myget")]
         public async Task<IActionResult> MyGetPost()
         {
-            var activities = _db.Activity
-                             .Select(a => new
-                             {
-                                 a.activity_id,
-                                 a.account_id,
-                                 a.Title,
-                                 a.Detail,
-                                 ActivityDate = a.ActivityDate.ToString("yyyy-MM-dd"),
-                                 ActivityTime = a.ActivityTime.ToString("yyyy-MM-ddTHH:mm:ss"),
-                                 ClosingDate = a.ClosingDate.Value.ToString("yyyy-MM-dd"),
-                                 ClosingTime = a.ClosingTime.Value.ToString("hh:mm:ss"),
-                                 a.MemberCount,
-                                 a.ActivityType,
-                                 MemberJoinedCount = 0,
-                                 a.CreateAt
-                             })
-                             .ToList();
+            try
+            {
+                var activities = await _db.Activity
+                    .Include(a => a.Account)
+                    .Select(a => new ActivityViewModel
+                    {
+                        ActivityId = a.activity_id,
+                        Title = a.Title,
+                        Detail = a.Detail,
+                        Username = a.Account.Username,
+                        ProfileImg = a.Account.ProfileImg,
+                        ActivityDate = a.ActivityDate,
+                        ActivityTime = a.ActivityTime,
+                        ClosingDate = a.ClosingDate,
+                        ClosingTime = a.ClosingTime,
+                        MemberCount = a.MemberCount,
+                        ActivityType = a.ActivityType,
+                        MemberJoinedCount = a.MemberJoinedCount
+                    })
+                    .ToListAsync();
 
-            return Json(new { activities });
+                Console.WriteLine(activities);
+                return Json(new { activities });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while fetching activities.");
+                return StatusCode(500, "Internal server error");
+            }
         }
 
         [HttpPost]
         [Route("Home/Myposts")]
         public async Task<IActionResult> MyPost([FromBody] ActivityModel req)
         {
-            _logger.LogInformation("Received data: {@RequestData}", req);
-
             if (!ModelState.IsValid)
             {
                 var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
@@ -101,7 +115,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
             _db.Activity.Add(req);
             await _db.SaveChangesAsync();
-            _logger.LogInformation("Data saved successfully");
             return Json(req);
         }
 
