@@ -96,16 +96,29 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [HttpPost]
         public async Task<IActionResult> DeletePost(int id)
         {
-            var activity = await _db.Activity.FindAsync(id);
-            if (activity == null)
+            var post = await _db.Activity.FindAsync(id);
+            if (post == null)
             {
                 return NotFound();
             }
+            var joinActivities = await _db.JoinActivity
+                .Where(j => j.activity_id == id)
+                .ToListAsync();
 
-            _db.Activity.Remove(activity);
-            await _db.SaveChangesAsync();
+            _db.JoinActivity.RemoveRange(joinActivities);
+            _db.Activity.Remove(post);
 
-            return RedirectToAction("MyPostPage");
+            try
+            {
+                await _db.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex.Message);
+                return StatusCode(500, "Internal server error");
+            }
+
+            return RedirectToAction("MyPostPage", "MyPost");
         }
     }
 }

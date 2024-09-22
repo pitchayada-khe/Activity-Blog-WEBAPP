@@ -18,9 +18,6 @@ namespace WEBAPP_MINIPROJECT.Models
         [ForeignKey("Account")]
         public int account_id { get; set; }
 
-        [Required]
-        public DateTime JoinDate { get; set; }
-
         // Navigation properties
         public virtual ActivityModel Activity { get; set; }
         public virtual AccountModel Account { get; set; }
