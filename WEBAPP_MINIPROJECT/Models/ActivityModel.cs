@@ -49,9 +49,12 @@ public class ActivityModel
     [Column("member_joined_count")]
     public int? MemberJoinedCount { get; set; }
 
+    [Column("status_closing")]
+    public bool StatusClosing { get; set; }
+
     public ActivityModel() { }
 
-    public ActivityModel(string title, string detail, string username, string profileImg, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount)
+    public ActivityModel(string title, string detail, string username, string profileImg, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount, bool statusClosing)
     {
         Title = title;
         Detail = detail;
@@ -62,6 +65,7 @@ public class ActivityModel
         MemberCount = memberCount;
         MemberJoinedCount = memberJoinedCount;
         ActivityType = activityType;
+        StatusClosing = statusClosing;
     }
 
     public string TimeUntilActivity

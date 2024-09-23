@@ -14,6 +14,7 @@
         public int MemberCount { get; set; }
         public string ActivityType { get; set; }
         public int? MemberJoinedCount { get; set; }
+        public bool StatusClosing { get; set; }
 
         public class TimelinePostModel() { }
 

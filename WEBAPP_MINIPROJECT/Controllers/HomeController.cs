@@ -82,7 +82,8 @@ namespace WEBAPP_MINIPROJECT.Controllers
                     ClosingTime = a.ClosingTime,
                     MemberCount = a.MemberCount,
                     ActivityType = a.ActivityType,
-                    MemberJoinedCount = a.MemberJoinedCount
+                    MemberJoinedCount = a.MemberJoinedCount,
+                    StatusClosing = a.StatusClosing
                 })
                 .ToListAsync();
 
