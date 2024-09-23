@@ -20,3 +20,14 @@ window.onclick = function (event) {
         modal.style.display = "none";
     }
 };
+document.getElementById('profile').addEventListener('click', function () {
+    var dropdown = document.getElementById('dropdown');
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+});
+
+document.addEventListener('click', function (event) {
+    var isClickInside = document.getElementById('profile').contains(event.target);
+    if (!isClickInside) {
+        document.getElementById('dropdown').style.display = 'none';
+    }
+});

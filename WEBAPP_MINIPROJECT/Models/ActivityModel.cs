@@ -13,7 +13,9 @@ public class ActivityModel
     [ForeignKey("Account")]
     [Column("account_id")]
     public int account_id { get; set; }
-    public AccountModel? Account { get; set; }
+    public string Username { get; set; }
+    public string ProfileImg { get; set; }
+    public virtual AccountModel Account { get; set; }
 
     [Required]
     [Column("title")]
@@ -49,7 +51,7 @@ public class ActivityModel
 
     public ActivityModel() { }
 
-    public ActivityModel(string title, string detail, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount)
+    public ActivityModel(string title, string detail, string username, string profileImg, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount)
     {
         Title = title;
         Detail = detail;
@@ -58,10 +60,34 @@ public class ActivityModel
         ClosingDate = closingDate;
         ClosingTime = closingTime;
         MemberCount = memberCount;
-        ActivityType = activityType;
         MemberJoinedCount = memberJoinedCount;
+        ActivityType = activityType;
     }
 
+    public string TimeUntilActivity
+    {
+        get
+        {
+            if (ClosingDate.HasValue && ClosingTime.HasValue)
+            {
+                var closingDateTime = ClosingDate.Value.Add(ClosingTime.Value);
+
+                var timeDiff = closingDateTime - DateTime.Now;
+                if (timeDiff.TotalMinutes <= 0)
+                    return "ปิดรับสมัคร";
+                else if (timeDiff.TotalMinutes < 60)
+                    return $"{Math.Floor(timeDiff.TotalMinutes)} นาทีที่เหลือ";
+                else if (timeDiff.TotalHours < 24)
+                    return $"{Math.Floor(timeDiff.TotalHours)} ชั่วโมงที่เหลือ";
+                else
+                    return $"{Math.Floor(timeDiff.TotalDays)} วันที่เหลือ";
+            }
+            else
+            {
+                return "ข้อมูลปิดกิจกรรมไม่ครบถ้วน";
+            }
+        }
+    }
 
     public class ActivityWrapper
     {

@@ -1,7 +1,9 @@
 ﻿
 
 /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/
-
+body, html {
+    overflow: hidden;
+}
 
 .page-body {
     font-family: Arial, sans-serif;

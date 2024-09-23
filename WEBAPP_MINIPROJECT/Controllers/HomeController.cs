@@ -11,6 +11,7 @@ using WEBAPP_MINIPROJECT.Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Components.Forms;
 using System;
+using WEBAPP_MINIPROJECT.Migrations;
 
 namespace WEBAPP_MINIPROJECT.Controllers
 {
@@ -67,19 +68,21 @@ namespace WEBAPP_MINIPROJECT.Controllers
         public async Task<IActionResult> MyGetPost()
         {
             var activities = await _db.Activity
-                .Select(a => new
+                .Include(a => a.Account)
+                .Select(a => new ActivityViewModel
                 {
-                    a.activity_id,
-                    a.account_id,
-                    a.Title,
-                    a.Detail,
-                    ActivityDate = a.ActivityDate.ToString("yyyy-MM-dd"),
-                    ActivityTime = a.ActivityTime.ToString(@"hh\:mm"),
-                    ClosingDate = a.ClosingDate.HasValue ? a.ClosingDate.Value.ToString("yyyy-MM-dd") : null,
-                    ClosingTime = a.ClosingTime.HasValue ? a.ClosingTime.Value.ToString(@"hh\:mm") : null,
-                    a.MemberCount,
-                    a.ActivityType,
-                    a.MemberJoinedCount
+                    ActivityId = a.activity_id,
+                    Title = a.Title,
+                    Detail = a.Detail,
+                    Username = a.Account.Username,
+                    ProfileImg = a.Account.ProfileImg,
+                    ActivityDate = a.ActivityDate,
+                    ActivityTime = a.ActivityTime,
+                    ClosingDate = a.ClosingDate,
+                    ClosingTime = a.ClosingTime,
+                    MemberCount = a.MemberCount,
+                    ActivityType = a.ActivityType,
+                    MemberJoinedCount = a.MemberJoinedCount
                 })
                 .ToListAsync();
 
