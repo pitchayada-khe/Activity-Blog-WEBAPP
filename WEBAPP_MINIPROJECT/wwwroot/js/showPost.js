@@ -1,5 +1,6 @@
 ﻿$(document).ready(function () {
-    function fetchEvents() {        
+
+    async function fetchEvents() {
         $.ajax({
             url: '/Home/Myget',
             type: 'GET',
@@ -10,16 +11,18 @@
 
                 if (response && Array.isArray(response.activities)) {
                     console.log(response.activities);
+
                     response.activities.forEach(function (eventData, index) {
-                        console.log("Creating card for:", eventData);
-                        console.log("Event Data:", eventData.Username, eventData.ProfileImg, eventData.Title);
+                        console.log(eventData.ProfileImg);
 
                         var cardHtml = `
                             <div class="activity-post-card">
                                 <button class="activity-join-button">Join</button>
                                 <div class="activity-post-header">
                                     <div class="profile-info">
-                                        <div class="activity-avatar" style="background-image: url('/img/${eventData.ProfileImg || ''}');"></div>
+                                        <div class="activity-avatar">
+                                        <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar"> </div>
+
                                         <div class="activity-username">${eventData.Username || 'No Username'}</div>
                                     </div>
                                     <div class="activity-post-info">
@@ -49,37 +52,36 @@
             error: function (xhr, status, error) {
                 alert('Error: ' + xhr.responseText);
                 console.error('An error occurred:', error);
-                console.log("Response:", response);
                 $('#event-post-card').html('<p>An error occurred while fetching events.</p>');
             }
         });
     }
 
-    //function getAccountId() {
-    //    return new Promise((resolve, reject) => {
-    //        $.ajax({
-    //            url: '/Home/GetAccountId',
-    //            type: 'GET',
-    //            success: function (response) {
-    //                console.log('Received Account ID:', response.accountId);
-    //                resolve(response.accountId);
-    //            },
-    //            error: function (xhr, status, error) {
-    //                console.error('Unable to get Account ID:', error);
-    //                reject(error);
-    //            }
-    //        });
-    //    });
-    //}
+    function getAccountId() {
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                url: '/Home/GetAccountId',
+                type: 'GET',
+                success: function (response) {
+                    console.log('Received Account ID:', response.accountId);
+                    resolve(response.accountId);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Unable to get Account ID:', error);
+                    reject(error);
+                }
+            });
+        });
+    }
 
-    $('#what-the-form').on('submit', function (e) {
-        e.preventDefault();
-
+    async function submitForm() {
         getAccountId().then(accountId => {
             const formData = {
                 account_id: accountId || null,
                 Title: $('#title').val(),
                 Detail: $('#detail').val(),
+                Username: '' || null,
+                ProfileImg: '' || null,
                 ActivityDate: $('#activityDate').val(),
                 ActivityTime: $('#activityTime').val() + ':00',
                 ClosingDate: $('#closingDate').val(),
@@ -106,7 +108,11 @@
         }).catch(error => {
             console.error('Unable to get Account ID:', error);
         });
-    });
+    }
 
+    $('#what-the-form').on('submit', function (e) {
+        e.preventDefault();
+        submitForm();
+    });
     fetchEvents();
 });

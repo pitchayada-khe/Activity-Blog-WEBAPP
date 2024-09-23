@@ -11,11 +11,11 @@ namespace WEBAPP_MINIPROJECT.Models
 
         [Required]
         public string Email {  get; set; }
-        public string Username { get; set; }
+        public string? Username { get; set; }
         public string Password { get; set; }
 
         [Column("profile_img")]
-        public string ProfileImg { get; set; }
+        public string? ProfileImg { get; set; }
 
 
         public virtual ICollection<ActivityModel> Activity { get; set; } = new List<ActivityModel>();

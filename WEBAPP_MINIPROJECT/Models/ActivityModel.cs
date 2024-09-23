@@ -55,8 +55,6 @@ public class ActivityModel
     {
         Title = title;
         Detail = detail;
-        Username = username;
-        ProfileImg = profileImg;
         ActivityDate = activityDate;
         ActivityTime = activityTime;
         ClosingDate = closingDate;

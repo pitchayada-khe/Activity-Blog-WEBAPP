@@ -5,8 +5,8 @@
         public int ActivityId { get; set; }
         public string Title { get; set; }
         public string Detail { get; set; }
-        public string Username { get; set; }
-        public string ProfileImg { get; set; }
+        public string? Username { get; set; }
+        public string? ProfileImg { get; set; }
         public DateTime ActivityDate { get; set; }
         public TimeSpan ActivityTime { get; set; }
         public DateTime? ClosingDate { get; set; }
