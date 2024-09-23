@@ -97,7 +97,8 @@
                 ClosingTime: $('#closingTime').val() + ':00',
                 MemberCount: parseInt($('#memberCount').val(), 10),
                 MemberJoinedCount: 0,
-                ActivityType: $('#ActivityType').val()
+                ActivityType: $('#ActivityType').val(),
+                StatusCLosing: false
             };
 
             $.ajax({
