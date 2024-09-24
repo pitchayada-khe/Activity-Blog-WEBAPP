@@ -3,63 +3,137 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WEBAPP_MINIPROJECT</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/WEBAPP_MINIPROJECT.styles.css" asp-append-version="true" />
+    <title>WEBAPP_MINIPROJECT</title>
+    <link rel="stylesheet" href="~/css/navbar.css" />
+    <link rel="stylesheet" href="~/css/modal.css?t=<%= DateTime.Now.Ticks %>" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Activity_WEP_APP</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <!-- Centered Links -->
-                    <ul class="navbar-nav mx-auto">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Notifications">Notifications</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Chat">Chat</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="MyPost">My Post</a>
-                        </li>
-                    </ul>
-                    <!-- Right-aligned Links -->
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Login</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">Register</a>
-                        </li>
-                    </ul>
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="@Url.Action("Index", "Home")">
+                <img src="https://cdn-icons-png.flaticon.com/512/263/263115.png" alt="Home" width="20">Home
+            </a>
+            <a href="#" id="notification-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/1827/1827422.png" alt="Notifications" width="20">
+                Notifications
+            </a>
+            <a href="@Url.Action("ChatPage", "Chat")">
+                <img src="https://cdn-icons-png.flaticon.com/512/134/134808.png" alt="Chat" width="20">Chat
+            </a>
+            <a href="@Url.Action("MyPostPage", "MyPost")">
+                <img src="https://cdn-icons-png.flaticon.com/512/10473/10473279.png" alt="My Post" width="20">My Post
+            </a>
+        </div>
+        <div class="navbar-right">
+
+            <div class="profile-container">
+                <div class="profile" id="profile">
+                    <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile" class="profile-pic">
+                    <div class="dropdown" id="dropdown">
+                        <ul>
+                            <label style="display: flex; justify-content: center; align-items: center; height: 100%;"><strong>@ViewBag.Username</strong></label>
+                            <li><a href="@Url.Action("Logout", "Account")" style="display: flex; justify-content: center; align-items: center; height: 100%;">LOGOUT</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </nav>
-    </header>
+
+        </div>
+    </div>
+
+
+    <!-- Modal -->
+    <div id="notification-modal" class="notification-modal">
+        <div class="notification-modal-content">
+            <div class="notification-header">
+                <span class="notification-close">&times;</span>
+
+                <h2 class="notification-title">Notifications</h2>
+            </div>
+            <div class="notification-box">
+                <ul class="notification-list">
+                    <li class="notification-list-item">
+                        <div class="notification-avatar">
+                            <img src="https://img5.pic.in.th/file/secure-sv1/c17db8fa4816da0499.png" alt="Profile Picture" class="activity-avatar">
+                        </div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    <li class="notification-list-item">
+                        <div class="notification-avatar"></div>
+                        <div class="notification-text">
+                            <p><strong>Voyzaza</strong> ได้แชร์โพสต์ให้กับคุณ</p>
+                            <span class="notification-time">เมื่อ 1 ชั่วโมงที่แล้ว</span>
+                        </div>
+                    </li>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2024 - WEBAPP_MINIPROJECT - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/modal.js"></script>
 </body>
 </html>

@@ -22,16 +22,16 @@
                 <div class="error-messages">
                     @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
                     {
-                        <p>@error.ErrorMessage</p>
+                        <label>@error.ErrorMessage<br /></label>
                     }
                 </div>
             }
 
             <form action="/Account/Login" method="POST">
                 <div class="input-group">
-                    <p>Username</p>
+                    <label>Username</label>
                     <input type="text" name="Username" required>
-                    <p>Password</p>
+                    <label>Password</label>
                     <input type="password" name="Password" required>
                 </div>
                 <div class="button-container">

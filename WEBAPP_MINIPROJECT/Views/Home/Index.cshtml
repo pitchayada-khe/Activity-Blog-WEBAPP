@@ -1,4 +1,4 @@
-﻿@{
+﻿﻿@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -7,41 +7,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="~/css/site.css">
+    <link rel="stylesheet" href="~/css/comment.css">
     <link rel="stylesheet" href="~/css/modal.css">
     <title>Home Page</title>
 </head>
-<body>
+<body onload="fetchEvents()">
     <div class="activity-container">
         <!-- Left Section: Post Creation Form -->
         <div class="activity-left-section">
             <div class="activity-user-info">
                 <!-- Profile picture and name -->
                 <div class="profile-info">
-                    <div class="activity-avatar"></div>
-                    <div class="activity-username">Voyzaza</div>
+                    <img src="@Url.Content(ViewBag.ProfileImg)" alt="Profile Picture" class="activity-avatar">
+                    <div class="activity-username" name="Username">@ViewBag.Username</div>
                 </div>
 
                 <!-- Member count in the top right corner -->
-                <div class="activity-member-dropdown">
-                    <label for="Member">Member</label>
-                    <input type="number" id="Member" name="Member" class="number-input" min="1" max="100" step="1" value="1">
-                
-                </div>
+
             </div>
 
-            <div class="activity-form">
+            <form class="activity-form" id="what-the-form">
+
+                <!-- Member Count Field -->
+                <div class="activity-member-dropdown">
+                    <label for="Member">Member</label>
+                    <input type="number" id="memberCount" name="memberCount" class="number-input" min="1" max="100" step="1" value="1">
+                </div>
+
                 <div class="activity-post-title">Title</div>
-                <input type="text" placeholder="Title" class="activity-input-title">
+                <input type="text" id="title" name="title" placeholder="Title" class="activity-input-title">
+
                 <div class="activity-post-title">Detail</div>
-                <textarea placeholder="Detail" class="activity-input-detail"></textarea>
+                <textarea id="detail" name="detail" placeholder="Detail" class="activity-input-detail"></textarea>
 
                 <!-- Activity Day section -->
                 <label for="activity-date">Activity Day</label>
                 <div class="activity-date-time-row">
                     <div class="activity-date-container">
-                        <input type="date" id="activity-date" class="activity-input-date">
-                        <input type="time" class="activity-input-time">
+                        <input type="date" id="activityDate" name="activityDate" class="activity-input-date">
+                        <input type="time" id="activityTime" name="activityTime" class="activity-input-time">
                     </div>
                 </div>
 
@@ -49,144 +53,41 @@
                 <label for="closing-date">Closing Date</label>
                 <div class="activity-date-time-row">
                     <div class="closing-date-container">
-                        <input type="date" id="closing-date" class="activity-input-date">
-                        <input type="time" class="activity-input-time">
+                        <input type="date" id="closingDate" name="closingDate" class="activity-input-date">
+                        <input type="time" id="closingTime" name="closingTime" class="activity-input-time">
                     </div>
                 </div>
 
                 <label>Activity Type</label>
                 <div class="activity-select-type">
-                    <select>
-                        <option value="type">type</option>
-                        
+                    <select id="ActivityType">
+                        <option>Study</option>
+                        <option>Sport</option>
+                        <option>HangOut</option>
+                        <option>Game</option>
                     </select>
                 </div>
 
-                <button class="activity-button">Post</button>
-            </div>
+                <button type="submit" class="activity-button" onclick="fetchEvents()">Post</button>
+            </form>
         </div>
 
         <!-- Right Section: Posts List -->
         <div class="activity-right-section">
-            <div class="activity-filters">
+            <div class="activity-filters" name="ActivityType">
                 <button class="activity-filter-button">All</button>
+                <button class="activity-filter-button">Study</button>
                 <button class="activity-filter-button">Sport</button>
                 <button class="activity-filter-button">Hangout</button>
                 <button class="activity-filter-button">Game</button>
             </div>
 
-            <!-- Example Post Card 1 -->
-            <div class="activity-post-card">
-                <button class="activity-join-button">Join</button>
-                <div class="activity-post-header">
-                    <div class="profile-info">
-                        <div class="activity-avatar"></div>
-                        <div class="activity-username">Voyzaza</div>
-                    </div>
-                    <div class="activity-post-info">
-                        <div class="activity-post-header-row">
-                            <div class="activity-post-title">Title</div>
-                            <div class="activity-post-date-time">
-                                <div class="activity-post-date">Date</div>
-                                <div class="activity-post-time">Time</div>
-                            </div>
-                        </div>
-                        <div class="activity-post-details">Detail</div>
-                        <div class="activity-comments">0/2</div>
-                    </div>
-                </div>
-            </div>
-            <div class="activity-comment-section">
-                <label class="open-modal-button">comment</label>
-            </div>
-
-            <!-- Modal Structure -->
-            <div id="commentModal" class="modal">
-                <div class="modal-content">
-                    <span class="close-modal">&times;</span>
-                    <h3>Post Voyzaza</h3>
-                    <div class="comment-container">
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                        <div class="comment">
-                            <div class="comment-avatar"></div>
-                            <div class="comment-details">
-                                <div class="comment-username">Voyzaza</div>
-                                <div class="comment-text">สวัสดีครับ</div>
-                                <div class="comment-time">เมื่อ 1 ชั่วโมงที่แล้ว</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="comment-input-container">
-                        <input type="text" placeholder="Add a comment..." class="comment-input">
-                        <button class="send-comment-button">Send</button>
-                    </div>
-                </div>
-            </div>
-
-        
-
-
-            <!-- Example Post Card 2 -->
-            <div class="activity-post-card">
-                <button class="activity-join-button">Joined</button>
-                <div class="activity-post-header">
-                    <div class="profile-info">
-                        <div class="activity-avatar"></div>
-                        <div class="activity-username">Voyzaza</div>
-                    </div>
-                    <div class="activity-post-info">
-                        <div class="activity-post-header-row">
-                            <div class="activity-post-title">Title</div>
-                            <div class="activity-post-date-time">
-                                <div class="activity-post-date">Date</div>
-                                <div class="activity-post-time">Time</div>
-                            </div>
-                        </div>
-                        <div class="activity-post-details">Detail</div>
-                        <div class="activity-comments full">2/2</div>
-                    </div>
-                </div>
-            </div>
-            <div class="activity-comment-section">comment</div>
-            <!-- Example Post Card 3 -->
-            <div class="activity-post-card">
-                <button class="activity-join-button">Joined</button>
-                <div class="activity-post-header">
-                    <div class="profile-info">
-                        <div class="activity-avatar"></div>
-                        <div class="activity-username">Voyzaza</div>
-                    </div>
-                    <div class="activity-post-info">
-                        <div class="activity-post-header-row">
-                            <div class="activity-post-title">Title</div>
-                            <div class="activity-post-date-time">
-                                <div class="activity-post-date">Date</div>
-                                <div class="activity-post-time">Time</div>
-                            </div>
-                        </div>
-                        <div class="activity-post-details">Detail</div>
-                        <div class="activity-comments full">2/2</div>
-                    </div>
-                </div>
-            </div>
-            <div class="activity-comment-section">comment</div>
+            <!-- Ajax post card here -->
+            <div id="event-post-card" class="event-post-card"></div>
         </div>
     </div>
-    <script src="~/js/index.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="~/js/showPost.js"></script>
+    <script src="path/to/jquery.min.js"></script>
 </body>
 </html>

@@ -1,0 +1,149 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutSimple.cshtml";
+    ViewData["Title"] = "ChatPage";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat UI</title>
+    <link rel="stylesheet" href="~/css/chat.css">
+
+</head>
+<body>
+    <div class="chat-page">
+        <div class="container-chat">
+            <aside class="sidebar">
+                <div class="header-container">
+                    <div id="home">
+                        <a href="/Home/Index"><img style="padding-right:10px; height:24px; width:24px " src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home" class="icon"></a>
+                        <a href="/Home/Index">Home</a>
+                    </div>
+                    <a href="#" id="create-group-btn" class="create-group-btn">Create Group</a>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/3031/3031293.png" alt="Search" class="icon"></button>
+                </div>
+                <div class="group-list-container">
+                    <ul class="group-list">
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 1" class="group-icon">
+                            <span>กลุ่ม1</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 2" class="group-icon">
+                            <span>กลุ่ม2</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                        <li class="group-item">
+                            <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                            <span>กลุ่ม3</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="chat">
+                <div class="chat-header">
+                    <a>
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 1" class="group-icon">
+                        <div class="chat-span">
+                            <span>กลุ่ม1</span>
+                        </div>
+                    </a>
+                    <button class="user-icon-button">
+                        <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="User Icon" class="user-icon">
+                    </button>
+                </div>
+                <div class="chat-body">
+                    <div class="receiveMessage">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
+                        <span>สวัสดีฮะ</span>
+                    </div>
+                    <div class="sendMessage">
+                        <span>สวัสดีจ้า</span>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
+                    </div>
+                    <div class="receiveMessage">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
+                        <div class="receiveMessage2">
+                            <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
+                        </div>
+                    </div>
+                    <div class="sendMessage">
+                        <span>สวัสดีจ้า</span>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
+                    </div>
+                    <div class="sendMessage">
+                        <span>สวัสดีจ้า</span>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
+                    </div>
+                    <div class="sendMessage">
+                        <span>สวัสดีจ้า</span>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
+                    </div>
+                    <div class="receiveMessage">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
+                        <div class="receiveMessage2">
+                            <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
+                        </div>
+                    </div>
+                    <div class="receiveMessage">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
+                        <div class="receiveMessage2">
+                            <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-footer">
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/739/739249.png" alt="Send Image"></button>
+                    <input type="text" placeholder="Type a message...">
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="sendmesage"></button>
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/10610/10610622.png" alt="Emoji"></button>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/comment.js"></script>
+</body>
+</html>

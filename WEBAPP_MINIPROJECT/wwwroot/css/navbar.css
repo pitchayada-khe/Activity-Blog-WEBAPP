@@ -1,0 +1,106 @@
+﻿.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f6fa;
+    padding: 15px 20px;
+    border-radius: 10px;
+}
+
+.navbar-left {
+    display: flex;
+    justify-content: center; /* ยังคงให้อยู่กลาง */
+    flex: 1;
+    padding-left: 130px; /* ขยับเนื้อหาทางขวาเล็กน้อย */
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-left a {
+    text-decoration: none;
+    color: black;
+    margin: 0 20px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-left img {
+    margin-right: 10px;
+}
+
+.login-btn, .register-btn {
+    display: inline-block; /* ให้แน่ใจว่ามีความสูงและความกว้างที่ถูกต้อง */
+    padding: 10px 20px;
+    background-color: #287b66;
+    color: white;
+    text-decoration: none !important;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+    .login-btn:hover, .register-btn:hover {
+        background-color: #216d58;
+    }
+
+.profile-container {
+    position: relative;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.username {
+    font-size: 18px;
+    color: #333;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+}
+
+    .dropdown ul {
+        list-style-type: none;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+        .dropdown ul li {
+            margin: 10px 0;
+        }
+
+            .dropdown ul li a {
+                text-decoration: none;
+                color: #333;
+                font-size: 14px;
+                padding: 5px 10px;
+                display: block;
+            }
+
+                .dropdown ul li a:hover {
+                    background-color: #287b66;
+                    color: #fff;
+                    border-radius: 5px;
+                }

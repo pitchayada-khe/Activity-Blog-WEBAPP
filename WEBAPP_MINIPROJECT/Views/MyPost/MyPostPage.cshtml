@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "MyPostPage";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post and Activities</title>
+    <link rel="stylesheet" href="~/css/mypostpage.css">
+</head>
+<body>
+    <div class="page-body">
+        <div class="layout-container">
+
+            <!-- My Post -->
+            <div class="post-column">
+                <div class="section-header">My Post</div>
+
+                @foreach (var post in Model.CreatedPosts)
+                {
+                    <div class="post-card">
+                        <div class="user-info">
+                            <div class="avatar-img">
+                                <img src="~/img/@post.ProfileImg" alt="Avatar">
+                            </div>
+                            <div class="user-details">
+                                <span class="user-name">@post.Username</span>
+                                <div class="status-info">
+                                    <span class="membercount-status-label">@post.MemberJoinedCount/@post.MemberCount</span>
+                                    <span class="time-stamp">@post.TimeUntilActivity</span>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="post-content">
+                            <div class="chat-post-title">@post.Title</div>
+                                <p class="chat-post-detail">@post.Detail</p>
+                                <div class="chat-post-date-time">
+                                    <div class="chat-post-date">
+                                    Activity Date: @post.ActivityDate.ToString("dd-MM-yyyy") (@($"{post .ActivityTime.Hours:D2}:{post.ActivityTime.Minutes:D2}"))
+                                    </div>
+                            </div>
+                            <div class="chat-post-date-time">
+                                <div class="chat-post-date" style="margin-bottom: 10px;">
+                                    Closing Date: @post.ClosingDate.ToString("dd-MM-yyyy") (@($"{post.ClosingTime?.Hours:D2}:{post.ClosingTime?.Minutes:D2}"))
+                                </div>
+                            </div>
+                            <div class="button-post-card " style="margin-top:40px ;margin-left:64% ">
+                                <form method="post" action="@Url.Action("ClosePost", "MyPost")" onsubmit="disableButton(this)">
+                                    <input type="hidden" name="id" value="@post.ActivityId" />
+                                    <button type="submit" class="closePostButton" style="margin-right: 10px; border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Close Post</button>
+                                </form>
+                                <form method="post" action="@Url.Action("DeletePost", "MyPost")" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                    <input type="hidden" name="id" value="@post.ActivityId" />
+                                    <button type="submit" style="border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Delete Post</button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+                
+            </div>
+
+            <!-- Activity Joined -->
+            <div class="activity-column">
+                <div class="section-header">Activities</div>
+                
+                @foreach (var activity in Model.JoinedActivities)
+                {
+                    <div class="activity-card">
+                        <div class="user-info">
+                            <div class="avatar-img">
+                                <img src="~/img/@activity.ProfileImg" alt="Avatar">
+                            </div>
+                            <div class="user-details">
+                                <span class="user-name">@activity.Username</span>
+                                <div class="status-info">
+                                    <span class="membercount-status-label">@activity.MemberJoinedCount/@activity.MemberCount</span>
+                                    <span class="time-stamp">@activity.TimeUntilActivity</span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="post-content">
+                            <div class="chat-post-title">@activity.Title</div>
+                            <p class="chat-post-detail">@activity.Detail</p>
+                            <div class="chat-post-date-time">
+                                <div class="chat-post-date" style="margin-bottom: 10px;">
+                                    Activity Date: @activity.ActivityDate.ToString("dd-MM-yyyy") (@($"{activity.ActivityTime.Hours:D2}:{activity.ActivityTime.Minutes:D2}"))
+                                </div>
+                            </div>
+                            <div class="chat-post-date-time">
+                                <div class="chat-post-date">
+                                    Closing Date: @activity.ClosingDate.ToString("dd-MM-yyyy") (@($"{activity.ClosingTime?.Hours:D2}:{activity.ClosingTime?.Minutes:D2}"))
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                } 
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/checkButton.js"></script>
+
+</body>
+</html>
