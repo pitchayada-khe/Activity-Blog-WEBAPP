@@ -1,4 +1,4 @@
-﻿namespace WEBAPP_MINIPROJECT.Models
+namespace WEBAPP_MINIPROJECT.Models
 {
     public class ActivityViewModel
     {

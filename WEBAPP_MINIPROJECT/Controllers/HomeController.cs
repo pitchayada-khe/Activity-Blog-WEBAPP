@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using WEBAPP_MINIPROJECT.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Reflection;
