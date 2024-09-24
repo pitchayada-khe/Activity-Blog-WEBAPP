@@ -99,4 +99,20 @@ namespace WEBAPP_MINIPROJECT.Models
             public List<ActivityModel> Activity { get; set; }
         }
     }
+
+    public class ActivityRequest
+    {
+        public string Title { get; set; }
+        public string Detail { get; set; }
+        public DateTime ActivityDate { get; set; }
+        public TimeSpan ActivityTime { get; set; }
+        public DateTime? ClosingDate { get; set; }
+        public TimeSpan? ClosingTime { get; set; }
+        public int MemberCount { get; set; }
+        public int? MemberJoinedCount { get; set; }
+        public bool StatusClosing { get; set; }
+        public int account_id { get; set; }
+        public string ActivityType { get; set; }
+    }
+
 }

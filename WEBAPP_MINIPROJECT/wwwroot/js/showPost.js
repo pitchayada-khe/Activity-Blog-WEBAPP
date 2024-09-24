@@ -237,7 +237,7 @@
                 MemberCount: parseInt($('#memberCount').val(), 10),
                 MemberJoinedCount: 0,
                 ActivityType: $('#ActivityType').val(),
-                StatusCLosing: false
+                StatusClosing: false
             };
 
             $.ajax({
