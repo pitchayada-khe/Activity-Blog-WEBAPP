@@ -69,31 +69,6 @@ namespace WEBAPP_MINIPROJECT.Models
             StatusClosing = statusClosing;
         }
 
-        public string TimeUntilActivity
-        {
-            get
-            {
-                if (ClosingDate.HasValue && ClosingTime.HasValue)
-                {
-                    var closingDateTime = ClosingDate.Value.Add(ClosingTime.Value);
-
-                    var timeDiff = closingDateTime - DateTime.Now;
-                    if (timeDiff.TotalMinutes <= 0)
-                        return "ปิดรับสมัคร";
-                    else if (timeDiff.TotalMinutes < 60)
-                        return $"{Math.Floor(timeDiff.TotalMinutes)} นาทีที่เหลือ";
-                    else if (timeDiff.TotalHours < 24)
-                        return $"{Math.Floor(timeDiff.TotalHours)} ชั่วโมงที่เหลือ";
-                    else
-                        return $"{Math.Floor(timeDiff.TotalDays)} วันที่เหลือ";
-                }
-                else
-                {
-                    return "ข้อมูลปิดกิจกรรมไม่ครบถ้วน";
-                }
-            }
-        }
-
         public class ActivityWrapper
         {
             public List<ActivityModel> Activity { get; set; }

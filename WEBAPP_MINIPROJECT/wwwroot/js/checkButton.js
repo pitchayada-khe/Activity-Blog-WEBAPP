@@ -1,12 +1,4 @@
 ﻿
-// check closed post
-function disableButton(form) {
-    const button = form.querySelector('.closePostButton');
-    button.disabled = true;
-    button.innerText = 'Closed Post';
-    button.classList.add('disabled-button'); // เพิ่มคลาสที่ทำให้ปุ่มสีเทา
-}
-
 document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         const posts = document.querySelectorAll('.post-card');
@@ -35,4 +27,6 @@ function confirmDelete(event) {
     }
     return true; // อนุญาตให้ส่งฟอร์ม
 }
+
+
 
