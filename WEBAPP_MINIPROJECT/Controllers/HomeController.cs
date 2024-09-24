@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using WEBAPP_MINIPROJECT.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Reflection;
@@ -89,6 +89,45 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
             return Json(new { activities });
         }
+
+        [HttpGet]
+        public IActionResult GetComments(int activity_id)
+        {
+            var comments = _db.Comment
+                .Where(c => c.activity_id == activity_id)
+                .Select(c => new {
+                    c.comment_txt,
+                    c.create_at,
+                    c.Account.Username,
+                    c.Account.ProfileImg
+                }).ToList();
+
+            return Json(new { comments });
+        }
+
+        [HttpPost]
+        public IActionResult AddComment([FromBody] CommentRequest request)
+        {
+            if (!string.IsNullOrWhiteSpace(request.commentText))
+            {
+                var comment = new CommentModel
+                {
+                    activity_id = request.activityId,
+                    comment_txt = request.commentText,
+                    create_at = DateTime.Now,
+                    commenter_id = request.commenterId,
+                };
+
+                _db.Comment.Add(comment);
+                _db.SaveChanges();
+
+                return Ok(comment); 
+            }
+
+            var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+            return BadRequest(string.Join(", ", errorMessage));
+        }
+
 
         [HttpPost]
         [Route("Home/Myposts")]

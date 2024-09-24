@@ -17,37 +17,33 @@ namespace WEBAPP_MINIPROJECT.Database
         public DbSet<AccountModel> Account { get; set; }
         public DbSet<ActivityModel> Activity { get; set; }
         public DbSet<JoinActivityModel> JoinActivity { get; set; }
-        //public DbSet<ChatGroupModel> ChatGroup { get; set; }
-        //public DbSet<ChatGroupMemberModel> ChatGroupMember { get; set; }
+        public DbSet<CommentModel> Comment { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<AccountModel>()
                 .HasKey(a => a.account_id);
 
-            //modelBuilder.Entity<Account>()
-            //    .HasMany(a => a.DownOperations)
-            //    .WithOne()
-            //    .HasForeignKey("account_id");
-
             modelBuilder.Entity<ActivityModel>()
-                .Property(a => a.activity_id).HasColumnName("activity_id"); 
+                .HasKey(a => a.activity_id);
 
             modelBuilder.Entity<ActivityModel>()
                 .HasOne(a => a.Account)
                 .WithMany(b => b.Activity)
                 .HasForeignKey(a => a.account_id);
 
-            //modelBuilder.Entity<ChatGroupModel>()
-            //    .HasKey(c => c.group_id);
+            modelBuilder.Entity<CommentModel>()
+                .HasKey(c => c.comment_id);
 
-            //modelBuilder.Entity<ChatGroupMemberModel>()
-            //    .HasKey(c => c.id);
+            modelBuilder.Entity<CommentModel>()
+                .HasOne(c => c.Activity)
+                .WithMany(a => a.Comment)
+                .HasForeignKey(c => c.activity_id);
 
-            //modelBuilder.Entity<ChatGroupMemberModel>()
-            //    .HasOne(c => c.Account)
-            //    .WithMany()
-            //    .HasForeignKey(c => c.account_id);
+            modelBuilder.Entity<CommentModel>()
+                .HasOne(c => c.Account)
+                .WithMany(a => a.Comment)
+                .HasForeignKey(c => c.commenter_id);
 
             base.OnModelCreating(modelBuilder);
         }

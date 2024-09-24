@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics;
+
 namespace WEBAPP_MINIPROJECT.Models
 {
     public class AccountModel
@@ -11,6 +12,7 @@ namespace WEBAPP_MINIPROJECT.Models
 
         [Required]
         public string Email { get; set; }
+        [Column("username")]
         public string Username { get; set; }
         public string Password { get; set; }
 
@@ -19,6 +21,8 @@ namespace WEBAPP_MINIPROJECT.Models
 
 
         public virtual ICollection<ActivityModel> Activity { get; set; } = new List<ActivityModel>();
+        public virtual ICollection<CommentModel> Comment { get; set; }
+
 
         public AccountModel() { }
 
