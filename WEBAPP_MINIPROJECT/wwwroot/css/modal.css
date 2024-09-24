@@ -1,0 +1,198 @@
+﻿/* Modal comment */
+/* Modal styling */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with transparency */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    position: absolute;
+    top: 20%; /* Adjust top to move upwards */
+    left: 50%;
+    transform: translateX(-50%); /* Center horizontally */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 40%;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.close-modal {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+    .close-modal:hover,
+    .close-modal:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+.comment {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.comment-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: lightgray;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.comment-details {
+    flex-grow: 1;
+}
+
+.comment-username {
+    font-weight: bold;
+}
+
+.comment-time {
+    font-size: 0.8em;
+    color: gray;
+}
+
+.comment-input-container {
+    display: flex;
+    margin-top: 20px;
+}
+
+.comment-input {
+    flex-grow: 1;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid lightgray;
+}
+
+.send-comment-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+    .send-comment-button:hover {
+        background-color: #0056b3;
+    }
+
+.comment-container {
+    overflow-y: scroll;
+    max-height: 45vh;
+}
+
+
+
+
+
+
+/* Modal notification */ /* Modal notification */ /* Modal notification */ /* Modal notification */
+/* Button Styles for Notification */
+/* Modal Styles */
+/* Modal Background */
+.notification-modal {
+    display: none; /* ซ่อน modal โดย default */
+    position: fixed; /* ให้ modal คงที่ไม่เลื่อน */
+    top: 0;
+    left: 0;
+    width: 100%; /* กินความกว้างเต็มจอ */
+    height: 100%; /* กินความสูงเต็มจอ */
+    background-color: rgba(0, 0, 0, 0.5); /* พื้นหลังโปร่งใส */
+    justify-content: center;
+    align-items: center;
+    z-index: 1050; /* อยู่บนสุด */
+}
+
+
+.notification-box {
+    overflow-y: scroll;
+    max-height: 45vh;
+}
+
+/* Modal Content */
+.notification-modal-content {
+    background-color: white;
+    border-radius: 10px;
+    width: 400px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+
+
+
+
+/* Close Button */
+.notification-close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Modal Title */
+.notification-title {
+    margin-top: 0;
+    max-height: 50vh; /* กำหนดความสูงของ modal content */
+    /* ให้เลื่อนเมื่อเนื้อหายาวเกิน */
+}
+
+
+    /* Customizing the scrollbar */
+    .notification-title::-webkit-scrollbar {
+        width: 8px; /* กำหนดความกว้างของ scrollbar */
+    }
+
+    .notification-title::-webkit-scrollbar-thumb {
+        background-color: #ccc; /* กำหนดสีของ scrollbar */
+        border-radius: 10px; /* ทำให้ scrollbar มีขอบโค้งมน */
+    }
+
+        .notification-title::-webkit-scrollbar-thumb:hover {
+            background-color: #aaa; /* สีเข้มขึ้นเมื่อ hover */
+        }
+
+/* Notification List */
+.notification-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.notification-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.notification-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #ddd;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.notification-text p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.notification-time {
+    color: #888;
+    font-size: 12px;
+}

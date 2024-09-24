@@ -1,0 +1,424 @@
+﻿
+/*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/
+
+body, html {
+    overflow: hidden;
+}
+
+.activity-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+/* Left Section (Form) */
+.activity-left-section {
+    width: 48%;
+    border: 1px solid #ddd; /* ¡ÃÍº¢Íº¢Í§´éÒ¹¢ÇÒ */
+    background-color: #f0f0f5;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative; /* For the member dropdown to be positioned at the top right */
+    overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
+    height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+}
+    /* Customizing the scrollbar */
+    .activity-left-section::-webkit-scrollbar {
+        width: 8px; /* Width of the scrollbar */
+    }
+
+    .activity-left-section::-webkit-scrollbar-thumb {
+        background-color: #ccc; /* Color of the scrollbar */
+        border-radius: 10px; /* Rounded corners */
+    }
+
+        .activity-left-section::-webkit-scrollbar-thumb:hover {
+            background-color: #ccc; /* Darker color when hovered */
+        }
+
+/* Right Section (Posts) */
+.activity-right-section {
+    width: 48%;
+    border: 1px solid #ddd; /* ¡ÃÍº¢Íº¢Í§´éÒ¹¢ÇÒ */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: #f0f0f5;
+    overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
+    height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+}
+    /* Customizing the scrollbar */
+    .activity-right-section::-webkit-scrollbar {
+        width: 8px; /* Width of the scrollbar */
+    }
+
+    .activity-right-section::-webkit-scrollbar-thumb {
+        background-color: #ccc; /* Color of the scrollbar */
+        border-radius: 10px; /* Rounded corners */
+    }
+
+        .activity-right-section::-webkit-scrollbar-thumb:hover {
+            background-color: #ccc; /* Darker color when hovered */
+        }
+
+
+/* Adjust the space between the sections */
+.activity-container > .activity-left-section {
+    margin-right: 20px; /* Add some space between the left and right section */
+}
+
+/* User Info Styling */
+.activity-user-info {
+    display: flex;
+    justify-content: space-between; /* Align profile and member count */
+    margin-bottom: 20px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+}
+
+.activity-post-minute-ago {
+    margin-left: auto; /* ดันให้ไปอยู่ขวาสุด */
+    font-size: 14px;
+    color: gray;
+}
+
+.activity-avatar {
+    background-color: lightgray;
+    width: 100px;
+    height: 100px;
+    object-fit: cover; /* ·ÓãËéÃÙ»äÁèºÔ´àºÕéÂÇ */
+    border-radius: 50%; /* ¶éÒµéÍ§¡ÒÃãËéà»ç¹Ç§¡ÅÁ */
+}
+
+
+.activity-username {
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.activity-member-dropdown {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    border-radius: 5px;
+}
+
+
+/* Form Input Styling */
+.activity-form {
+    display: flex;
+    flex-direction: column; /* Arrange items vertically */
+}
+
+    .activity-form input,
+    .activity-form textarea,
+    .activity-form select {
+        width: 95%;
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+/* Activity Day and Closing Date Section */
+.activity-date-time-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0px;
+}
+
+.activity-date-container,
+.closing-date-container {
+    display: flex;
+    align-items: center;
+    margin-right: 20px; /* Add margin to separate sections */
+}
+
+    .activity-date-container label,
+    .closing-date-container label {
+        margin-right: 10px;
+        font-weight: bold;
+    }
+
+.activity-input-date {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    margin-right: 10px; /* Adds space between the date and time inputs */
+}
+
+.activity-input-time {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: 150px;
+}
+
+.activity-select-type {
+    width: 52%; /* ËÃ×Í¤ÇÒÁ¡ÇéÒ§·ÕèµéÍ§¡ÒÃ */
+    margin-bottom: 15px;
+    margin-top: 10px
+}
+
+
+/* Button Styling */
+.activity-button {
+    background-color: #32624f;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100px;
+    margin-left: auto; /* Push the button to the right */
+    transition: background-color 0.3s, transform 0.3s; /* à¾ÔèÁ¡ÒÃà»ÅÕèÂ¹á»Å§ãËéÃÒºÃ×è¹ */
+}
+
+    .activity-button:hover {
+        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
+        transform: scale(1.05); /* ¢ÂÒÂ¢¹Ò´àÅç¡¹éÍÂà¾×èÍãËé´Ùà´è¹ */
+    }
+
+/* Filters and Post Card */
+.activity-filters {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.activity-filter-button {
+    background-color: #32624f;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100px;
+    transition: background-color 0.3s, transform 0.3s; /* à¾ÔèÁ¡ÒÃà»ÅÕèÂ¹á»Å§ãËéÃÒºÃ×è¹ */
+}
+
+    .activity-filter-button:hover {
+        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
+        transform: scale(1.05); /* ¢ÂÒÂ¢¹Ò´àÅç¡¹éÍÂà¾×èÍãËé´Ùà´è¹ */
+    }
+
+    .activity-filter-button:hover {
+        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍªÕé»ØèÁ */
+    }
+
+.activity-post-card {
+    background-color: white;
+    padding: 40px; /* เพิ่ม padding */
+    margin-top: 50px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* Post Header Styling */
+
+.activity-post-header-row {
+    display: flex;
+    justify-content: space-between; /* ¨Ñ´ title ãËéÍÂÙè«éÒÂ áÅÐ date/time ÍÂÙè¢ÇÒ */
+    align-items: center; /* ¨Ñ´ãËéÍÂÙèµÃ§¡ÅÒ§ã¹á¹Çá¡¹ Y */
+    margin-bottom: 10px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px; /* à¾ÔèÁÃÐÂÐËèÒ§ÃÐËÇèÒ§â»Ãä¿ÅìáÅÐ¢éÍÁÙÅâ¾Êµì */
+}
+
+.activity-avatar {
+    background-color: lightgray;
+    border-radius: 50%;
+    width: 40px; /* »ÃÑº¢¹Ò´ãËéàËÁÒÐÊÁ */
+    height: 40px; /* »ÃÑº¢¹Ò´ãËéàËÁÒÐÊÁ */
+}
+
+.activity-username {
+    font-size: 16px; /* »ÃÑº¢¹Ò´¿Í¹µì */
+    font-weight: bold;
+    margin-left: 10px; /* àÇé¹ÃÐÂÐËèÒ§ÃÐËÇèÒ§ÃÙ»â»Ãä¿ÅìáÅÐª×èÍ */
+}
+
+.activity-post-info {
+    display: flex;
+    flex-direction: column; /* ¨Ñ´àÃÕÂ§¢éÍÁÙÅâ¾Êµìã¹á¹ÇµÑé§ */
+}
+
+.activity-post-title {
+    font-size: 18px; /* ¢¹Ò´¿Í¹µì¢Í§ª×èÍâ¾Êµì */
+    font-weight: bold;
+    /* margin-bottom: 5px; àÇé¹ÃÐÂÐËèÒ§ÃÐËÇèÒ§ª×èÍâ¾ÊµìáÅÐÃÒÂÅÐàÍÕÂ´ */
+}
+
+.activity-post-details {
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding: 10px; /* à¾ÔèÁ padding à¾×èÍãËé¢éÍ¤ÇÒÁÍÂÙèËèÒ§¨Ò¡¢Íº */
+    border: 1px solid #ccc; /* à¾ÔèÁ¡ÃÍº¢ÍºÊÕà·ÒÍèÍ¹ */
+    border-radius: 5px; /* à¾ÔèÁ¤ÇÒÁâ¤é§Á¹ãËé¢Íº */
+    background-color: #ffffff; /* ·ÓãËéÁÕ¾×é¹ËÅÑ§ÊÕ¢ÒÇ */
+}
+
+.activity-post-date-time {
+    display: flex;
+    gap: 30px; /* à¾ÔèÁªèÍ§ÇèÒ§ÃÐËÇèÒ§ date áÅÐ time */
+    padding: 3px;
+}
+
+.activity-join-button {
+    background-color: #32624f;
+    color: white;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100px;
+    position: absolute; /* Position the button absolutely within the card */
+    top: -20px; /* ·ÓãËé»ØèÁÂ×è¹ÍÍ¡ä»´éÒ¹º¹¢Í§¡ÃÍºâ¾Êµì */
+    right: 52px; /* ·ÓãËé»ØèÁÂ×è¹ÍÍ¡ä»´éÒ¹¢ÇÒ¢Í§¡ÃÍºâ¾Êµì */
+    transform: translate(50%, -50%); /* ÂéÒÂ»ØèÁä»·ÕèÁØÁ¢ÇÒº¹ */
+    z-index: 10;
+}
+
+    .activity-join-button:hover {
+        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
+    }
+
+.activity-post-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.activity-comments {
+    display: inline-block; /* ãËé¡ÅèÍ§¾Í´Õ¡Ñº¢éÍ¤ÇÒÁ */
+    width: max-content; /* ·ÓãËé¤ÇÒÁ¡ÇéÒ§¢Í§¡ÅèÍ§¾Í´Õ¡Ñº¢éÍ¤ÇÒÁ */
+    font-size: 14px;
+    color: gray;
+    padding: 2px 15px; /* à¾ÔèÁ padding à¾×èÍãËé¢éÍ¤ÇÒÁÍÂÙèËèÒ§¨Ò¡¢Íº */
+    border: 1px solid #ccc; /* à¾ÔèÁ¡ÃÍº¢ÍºÊÕà·ÒÍèÍ¹ */
+    border-radius: 8px; /* à¾ÔèÁ¤ÇÒÁâ¤é§Á¹ãËé¢Íº */
+    background-color: #ffffff; /* ·ÓãËéÁÕ¾×é¹ËÅÑ§ÊÕ¢ÒÇ */
+    box-sizing: border-box;
+    float: right; /* ทำให้ชิดขวา */
+}
+    /* Style when the condition is 2/2 */
+    .activity-comments.full {
+        border-color: gray; /* Border color remains the same */
+        color: white; /* Text color when full */
+        background-color: #1F4068 /* Background color when full */
+    }
+
+
+.activity-comment-section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: visible;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+}
+    /* Hover effect for comment button */
+    .activity-comment-section:hover {
+        text-decoration: underline; /* Underline text on hover */
+    }
+
+.number-input {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: max-content;
+}
+
+
+/*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/
+/* Show the dropdown toggle only on smaller screens */
+@media only screen and (max-width: 820px) {
+    .dropdown-toggle {
+        display: block; /* Show on small screens */
+    }
+}
+
+@media only screen and (min-width: 821px) {
+    .dropdown-toggle {
+        display: none; /* Hide on larger screens */
+    }
+}
+/* Media query for iPad Air size (820x1180) */
+@media only screen and (max-width: 820px) {
+    /* Stack the sections vertically */
+    .activity-container {
+        flex-direction: column;
+        align-items: center; /* Center the content horizontally */
+    }
+
+    /* When the activity-left-section is inactive (default) */
+    .activity-left-section {
+        visibility: hidden;
+        opacity: 0;
+        max-height: 0;
+        width: 48%;
+        transition: max-height 0.5s ease, opacity 0.5s ease, visibility 0.5s ease, width 0.5s ease, margin-top 0.5s ease; /* Smooth transition */
+    }
+
+        /* When the activity-left-section becomes active (dropdown expands) */
+        .activity-left-section.active {
+            visibility: visible;
+            opacity: 1;
+            max-height: 600px;
+            width: 96%;
+            margin: 0 auto; /* จัดกลางในแนวตั้ง */
+            margin-bottom: 10px;
+        }
+
+
+
+    .activity-right-section {
+        width: 100%; /* ยังคงเต็มที่ */
+        flex-grow: 1; /* ยังคงให้ขยายเต็มที่ */
+        overflow-y: auto; /* ให้มีการเลื่อนเมื่อเนื้อหาเกิน */
+        padding: 20px; /* เพิ่ม padding ให้น้อยลง */
+        box-sizing: border-box; /* ทำให้ padding ไม่ส่งผลต่อความกว้าง */
+    }
+
+
+    /* Style for the dropdown toggle button */
+    .dropdown-toggle {
+        background-color: #32624f;
+        color: white;
+        padding: 20px 20px;
+        cursor: pointer;
+        border-radius: 20px;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+        .dropdown-toggle:hover {
+            background-color: #1F4068;
+        }
+}
