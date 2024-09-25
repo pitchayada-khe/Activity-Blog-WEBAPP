@@ -302,13 +302,6 @@ body, html {
     .activity-join-button:hover {
         background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
     }
-    .activity-join-button:disabled {
-        background-color: red;
-        color: white;
-        cursor: not-allowed;
-        opacity: 0.6;
-        border: none;
-    }
 
 .activity-post-footer {
     display: flex;
