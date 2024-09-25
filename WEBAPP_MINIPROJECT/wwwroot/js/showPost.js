@@ -1,4 +1,4 @@
-$(document).ready(function () {
+﻿$(document).ready(function () {
 
     async function fetchEvents() {
         $.ajax({
@@ -17,7 +17,7 @@ $(document).ready(function () {
                         
                         var cardHtml = `
                             <div class="activity-post-card">
-                                <button class="activity-join-button" id="joinButton${index}">Join</button>
+                                <button class="activity-join-button" id="joinButton${index}" >Join</button>
                                 <div class="activity-post-header">
                                     <div class="profile-info">
                                         <div class="activity-avatar">
