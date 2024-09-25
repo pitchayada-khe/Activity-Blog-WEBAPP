@@ -1,52 +1,91 @@
-﻿.navbar {
+﻿/* Navbar หลัก */
+.navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #f5f6fa;
-    padding: 15px 20px;
-    border-radius: 10px;
+    padding: 20px 40px; /* เพิ่ม padding เพื่อสร้างพื้นที่ระหว่างเนื้อหา */
+    border-radius: 15px; /* มุมโค้งมนมากขึ้น */
+    font-family: 'Poppins', sans-serif; /* ใช้ฟอนต์ Poppins เพื่อความทันสมัยและดูสะอาด */
+    background: linear-gradient(135deg, #206A5D 0%, #1F4068 100%);
+    animation: animatedGradient 8s ease infinite; /* ใช้แอนิเมชันที่ทำให้สีเคลื่อนไหว */
+    background-size: 400% 400%; /* ทำให้การเปลี่ยนสีแสดงผลชัดขึ้น */
+}
+
+/* คีย์เฟรมสำหรับการเคลื่อนไหวของพื้นหลัง */
+@keyframes animatedGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .navbar-left {
     display: flex;
-    justify-content: center; /* ยังคงให้อยู่กลาง */
+    justify-content: center;
     flex: 1;
-    padding-left: 130px; /* ขยับเนื้อหาทางขวาเล็กน้อย */
 }
+
+    .navbar-left img {
+        margin-right: 10px;
+    }
 
 .navbar-right {
     display: flex;
     align-items: center;
 }
 
+/* ลิงก์ใน navbar-left */
 .navbar-left a {
     text-decoration: none;
-    color: black;
+    color: white; /* ใช้สีขาวเพื่อให้ตัดกับพื้นหลัง */
     margin: 0 20px;
     display: flex;
     align-items: center;
+    justify-content: center;
+    width: 130px; /* กำหนดขนาดคงที่ */
+    height: 45px;
+    background-color: rgba(255, 255, 255, 0.2); /* ใช้สีขาวโปร่งแสง */
+    border-radius: 12px;
+    transition: all 0.3s ease; /* เพิ่มเอฟเฟกต์การเคลื่อนไหว */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-.navbar-left img {
-    margin-right: 10px;
-}
+    /* เอฟเฟกต์ hover */
+    .navbar-left a:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        color: #fff;
+        transform: scale(1.05); /* ขยายขนาดเล็กน้อยเมื่อ hover */
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* เพิ่มเงาให้ชัดเจนขึ้นเมื่อ hover */
+    }
 
+/* ปุ่ม login และ register */
 .login-btn, .register-btn {
-    display: inline-block; /* ให้แน่ใจว่ามีความสูงและความกว้างที่ถูกต้อง */
-    padding: 10px 20px;
+    padding: 12px 30px;
     background-color: #287b66;
     color: white;
-    text-decoration: none !important;
+    text-decoration: none;
     border: none;
-    border-radius: 5px;
+    border-radius: 25px; /* ปรับให้ปุ่มมีความกลมมากขึ้น */
     cursor: pointer;
-    margin-right: 15px;
+    margin-right: 20px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* เพิ่มเงาลึกสำหรับปุ่ม */
 }
 
     .login-btn:hover, .register-btn:hover {
         background-color: #216d58;
+        transform: translateY(-5px); /* ทำให้ปุ่มลอยขึ้นเล็กน้อย */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* เพิ่มเงาลึกเมื่อ hover */
     }
 
+/* โปรไฟล์ผู้ใช้ */
 .profile-container {
     position: relative;
 }
@@ -62,12 +101,17 @@
     height: 50px;
     border-radius: 50%;
     margin-right: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.7); /* ขอบโปร่งแสง */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); /* เพิ่มเงาให้โปรไฟล์ */
 }
 
 .username {
     font-size: 18px;
-    color: #333;
+    color: white;
+    font-weight: 600; /* เน้นน้ำหนักฟอนต์ให้ดูเด่น */
 }
+
+
 
 .dropdown {
     display: none;

@@ -1,26 +1,15 @@
-/*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/
-/* Prevent scrolling only on chat page */
-html, body {
-    overflow: hidden; /* Hides both vertical and horizontal scrollbars */
-    margin: 0; /* Removes default margin */
-    padding: 0; /* Removes default padding */
-    height: 100%; /* Ensure height is 100% to cover the viewport */
-}
-
-/* Optional: If you only want to hide the horizontal scrollbar */
-html {
-    overflow-x: hidden; /* Hides horizontal scrollbar */
-}
-
 /* Optional: If you only want to hide the vertical scrollbar */
 body {
     overflow-y: hidden; /* Hides vertical scrollbar */
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font globally */
 }
 
 /* Container for Layout */
 .container-chat {
     display: flex;
-    height: 100vh;
+    height: 85vh;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to container */
+    padding: 10px;
 }
 
 /* Sidebar Styling */
@@ -28,7 +17,7 @@ body {
     width: 25%;
     background-color: #ffffff;
     border-right: 1px solid #ddd;
-    padding: 10px;
+    padding-right: 10px;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
@@ -40,28 +29,13 @@ body {
     display: flex;
     justify-content: space-between; /* Space out items */
     align-items: center; /* Center items vertically */
-    padding: 8px;
+    padding: 5px;
+    margin-top: 5px;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to header */
 }
 
-/* Home Section Styling */
-.sidebar #home {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-}
-
-    .sidebar #home .icon {
-        width: 24px;
-        height: 24px;
-    }
-
-        .sidebar #home .icon img {
-            padding-right: 10px;
-        }
-
-    .sidebar #home a {
-        color: black; /* Set the color of the text to black */
-        text-decoration: none; /* Remove underline from the link */
+    .header-container a {
+        font-size: 36px;
     }
 
 /* Create Group Button Styling */
@@ -73,6 +47,7 @@ body {
     border-radius: 10px;
     cursor: pointer;
     text-decoration: none;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to buttons */
 }
 
     .create-group-btn:hover {
@@ -84,14 +59,31 @@ body {
     display: flex;
     align-items: center;
     margin: 20px 0;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to search bar */
+    background: linear-gradient(135deg, #206A5D 0%, #1F4068 100%); /* Gradient similar to navbar */
+    padding: 10px;
+    border-radius: 25px; /* Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
 }
 
     .sidebar .search-bar input {
         flex-grow: 1;
         padding: 10px;
         border-radius: 20px;
-        border: 1px solid #ddd;
+        border: none; /* Remove border for a cleaner look */
+        outline: none; /* Remove outline */
+        background-color: rgba(255, 255, 255, 0.2); /* Light transparent background */
+        color: white; /* Text color */
+        transition: background-color 0.3s ease; /* Transition effect */
     }
+
+        .sidebar .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7); /* Placeholder color */
+        }
+
+        .sidebar .search-bar input:focus {
+            background-color: rgba(255, 255, 255, 0.3); /* Darker on focus */
+        }
 
     .sidebar .search-bar button {
         background-color: transparent;
@@ -138,9 +130,20 @@ body {
     padding: 10px;
     border-radius: 10px;
     margin-bottom: 10px;
-    background-color: #f1f1f1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+    background-color: #ffffff; /* Use white background for group items */
     cursor: pointer;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to group items */
+    transition: background-color 0.3s ease; /* Transition effect for hover */
 }
+
+    .sidebar .group-item:hover {
+        background-color: #9CDBA6; /* Use a single lighter color on hover */
+    }
+
+    .sidebar .group-item.active {
+        background-color: #4CAF50; /* Change to a single green color when active */
+    }
 
     .sidebar .group-item img {
         width: 36px;
@@ -148,14 +151,16 @@ body {
         margin-right: 10px;
     }
 
+
 /* Chat Section Styling */
 .chat {
     width: 75%;
     display: flex;
     flex-direction: column;
     border-radius: 10px; /* Optional: Add rounded corners to the chat section */
-    background-color: #ffffff; /* Optional: Background color for the chat section */
+    background-color: #E8F5E9; /* Light teal to match navbar */
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better separation */
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to chat section */
 }
 
     /* Chat Header Styling */
@@ -163,16 +168,17 @@ body {
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: #ffffff;
+        background-color: #206A5D; /* Same color as navbar for consistency */
+        color: white; /* White text for contrast */
         border-bottom: 1px solid #ddd;
-        border-radius: 10px;
+        border-radius: 10px 10px 0 0; /* Rounded corners at the top */
     }
 
         .chat .chat-header a {
             display: flex;
             align-items: center;
             text-decoration: none; /* Remove underline from link */
-            color: black; /* Set text color */
+            color: white; /* Set text color */
             flex-grow: 1; /* Ensure the text container grows to fill available space */
         }
 
@@ -209,7 +215,7 @@ body {
     .chat .chat-body {
         flex-grow: 1;
         padding: 20px;
-        background-color: #f1f1f1;
+        background-color: #F1F8E9; /* Very light shade to provide contrast */
         max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
         overflow-y: auto; /* Add vertical scrollbar if content overflows */
     }
@@ -233,6 +239,7 @@ body {
     display: flex;
     align-items: flex-end;
     margin-bottom: 20px;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to received messages */
 }
 
     .chat .receiveMessage img {
@@ -251,6 +258,8 @@ body {
     width: 1000px;
     height: auto;
     border-radius: 10px;
+    background-color: #E0F7FA; /* Light teal color for received messages */
+    padding: 10px;
 }
 
 /* Sent Message Styling */
@@ -258,6 +267,7 @@ body {
     display: flex;
     justify-content: flex-end;
     margin-bottom: 20px;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to sent messages */
 }
 
     .chat .sendMessage img {
@@ -266,10 +276,9 @@ body {
         margin-left: 10px;
     }
 
-.chat .image-sendMessage img.chat-image {
-    width: 100px;
-    height: auto;
+.chat .sendMessage {
     border-radius: 10px;
+    padding: 10px;
 }
 
 /* Chat Footer Styling */
@@ -277,9 +286,10 @@ body {
     display: flex;
     align-items: center;
     padding: 10px;
-    background-color: #ffffff;
+    background-color: #206A5D; /* Same as the chat header */
+    color: white; /* Text color for the footer */
     border-top: 1px solid #ddd;
-    border-radius: 10px;
+    border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
 }
 
     .chat .chat-footer button {
@@ -294,6 +304,7 @@ body {
         padding: 10px;
         border-radius: 20px;
         border: 1px solid #ddd;
+        background-color: #ffffff; /* Keep input background white for readability */
     }
 
     .chat .chat-footer img {
@@ -302,23 +313,26 @@ body {
         margin-right: 10px;
         cursor: pointer;
     }
-/*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/ /*chat*/
+
+/* Chat Placeholder */
 #chatSection {
     width: 100%; /* Adjust based on your layout */
     height: 100%;
     display: flex;
     flex-direction: column;
-    border-radius: 10px;
     background-color: #ffffff;
 }
 
+/* Placeholder Styling */
 .placeholder {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start; /* Align items towards the top */
     height: 100%;
     text-align: center;
+    padding-top: 15%;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to placeholder */
 }
 
 .placeholder-image {
@@ -329,6 +343,55 @@ body {
 .placeholder-text {
     font-size: 1rem;
     color: #1c1b1b;
-    margin-top: 10px;
+    margin-top: 5px;
     margin-bottom: 0px;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to placeholder text */
+}
+
+/* Modal Structure */
+.modal-group {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to modals */
+}
+
+.modal-group-content {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 300px; /* Adjust as needed */
+}
+
+.modal-group-user-list {
+    list-style-type: none;
+    padding: 0; /* Remove default padding */
+    margin: 0; /* Remove default margin */
+}
+
+    .modal-group-user-list li {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px; /* Space between items */
+        cursor: pointer;
+    }
+
+        .modal-group-user-list li:hover {
+            background-color: #f0f0f0; /* Highlight on hover */
+        }
+
+.modal-group-footer {
+    display: flex;
+    justify-content: flex-end;
 }
