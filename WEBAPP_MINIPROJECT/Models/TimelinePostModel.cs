@@ -1,4 +1,4 @@
-﻿namespace WEBAPP_MINIPROJECT.Models
+namespace WEBAPP_MINIPROJECT.Models
 {
     public class ActivityViewModel
     {
@@ -28,17 +28,17 @@
 
                     var timeDiff = closingDateTime - DateTime.Now;
                     if (timeDiff.TotalMinutes <= 0)
-                        return "ปิดรับสมัคร";
+                        return "closed activity";
                     else if (timeDiff.TotalMinutes < 60)
-                        return $"{Math.Floor(timeDiff.TotalMinutes)} นาทีที่เหลือ";
+                        return $"{Math.Floor(timeDiff.TotalMinutes)} minutes left";
                     else if (timeDiff.TotalHours < 24)
-                        return $"{Math.Floor(timeDiff.TotalHours)} ชั่วโมงที่เหลือ";
+                        return $"{Math.Floor(timeDiff.TotalHours)} hours left";
                     else
-                        return $"{Math.Floor(timeDiff.TotalDays)} วันที่เหลือ";
+                        return $"{Math.Floor(timeDiff.TotalDays)} days left";
                 }
                 else
                 {
-                    return "ข้อมูลปิดกิจกรรมไม่ครบถ้วน";
+                    return "Incomplete activity closure information";
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using WEBAPP_MINIPROJECT.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Reflection;
@@ -131,21 +131,35 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
         [HttpPost]
         [Route("Home/Myposts")]
-        public async Task<IActionResult> MyPost([FromBody] ActivityModel req)
+        public async Task<IActionResult> MyPost([FromBody] ActivityRequest request)
         {
-            _logger.LogInformation("Received data: {@RequestData}", req);
-
-            if (!ModelState.IsValid)
+            if (request == null || !ModelState.IsValid)
             {
                 var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
                 return BadRequest(string.Join(", ", errorMessage));
             }
 
-            _db.Activity.Add(req);
+            var activity = new ActivityModel
+            {
+                Title = request.Title,
+                Detail = request.Detail,
+                ActivityDate = request.ActivityDate,
+                ActivityTime = request.ActivityTime,
+                ClosingDate = request.ClosingDate,
+                ClosingTime = request.ClosingTime,
+                MemberCount = request.MemberCount,
+                MemberJoinedCount = request.MemberJoinedCount,
+                ActivityType = request.ActivityType,
+                StatusClosing = request.StatusClosing,
+                account_id = request.account_id
+            };
+
+            _db.Activity.Add(activity);
             await _db.SaveChangesAsync();
-            _logger.LogInformation("Data saved successfully");
-            return Json(req);
+
+            return Ok(activity);
         }
+
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

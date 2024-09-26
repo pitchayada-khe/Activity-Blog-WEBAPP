@@ -1,12 +1,4 @@
 ﻿
-// check closed post
-function disableButton(form) {
-    const button = form.querySelector('.closePostButton');
-    button.disabled = true;
-    button.innerText = 'Closed Post';
-    button.classList.add('disabled-button'); // เพิ่มคลาสที่ทำให้ปุ่มสีเทา
-}
-
 document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         const posts = document.querySelectorAll('.post-card');
@@ -31,8 +23,17 @@ document.addEventListener("DOMContentLoaded", function () {
 function confirmDelete(event) {
     if (!confirm("Are you sure you want to delete this post?")) {
         event.preventDefault();
-        return false; // ยกเลิกการส่งฟอร์ม
+        return false;
     }
-    return true; // อนุญาตให้ส่งฟอร์ม
+    return true;
+}
+
+// check unjoin activity
+function confirmUnjoin(event) {
+    if (!confirm("Are you sure you want to unjoin this activity?")) {
+        event.preventDefault();
+        return false;
+    }
+    return true;
 }
 

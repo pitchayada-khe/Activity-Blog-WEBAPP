@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "MyPostPage";
 }
 
@@ -20,6 +20,9 @@
 
                 @foreach (var post in Model.CreatedPosts)
                 {
+                    var isPostClosed = post.ClosingDate < DateTime.Now.Date || (post.ClosingDate == DateTime.Now.Date && post.ClosingTime <= DateTime.Now.TimeOfDay);
+                    var isPostDisabled = isPostClosed || (post.MemberJoinedCount >= post.MemberCount);
+
                     <div class="post-card">
                         <div class="user-info">
                             <div class="avatar-img">
@@ -49,10 +52,23 @@
                                 </div>
                             </div>
                             <div class="button-post-card " style="margin-top:40px ;margin-left:64% ">
-                                <form method="post" action="@Url.Action("ClosePost", "MyPost")" onsubmit="disableButton(this)">
-                                    <input type="hidden" name="id" value="@post.ActivityId" />
-                                    <button type="submit" class="closePostButton" style="margin-right: 10px; border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Close Post</button>
-                                </form>
+                                @if (isPostDisabled)
+                                {
+                                    <button type="button" class="closePostButton" 
+                                                            style="margin-right: 10px; cursor: not-allowed; pointer-events: none; border-radius: 8px; padding: 8px 8px; font-size: 12px; background-color: gray; color: white; border: none;" disabled>
+                                        Post Closed
+                                    </button>
+                                }
+                                else
+                                {
+                                    <form method="post" action="@Url.Action("ClosePost", "MyPost")" onsubmit="disableButton(this)">
+                                        <input type="hidden" name="id" value="@post.ActivityId" />
+                                        <button type="submit" class="closePostButton" 
+                                                style="margin-right: 10px; border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">
+                                            Close Post
+                                        </button>
+                                    </form>
+                                }
                                 <form method="post" action="@Url.Action("DeletePost", "MyPost")" onsubmit="return confirm('Are you sure you want to delete this post?');">
                                     <input type="hidden" name="id" value="@post.ActivityId" />
                                     <button type="submit" style="border-radius: 8px; padding: 8px 8px; font-size: 12px; border: none;">Delete Post</button>
@@ -80,7 +96,7 @@
                                 <span class="user-name">@activity.Username</span>
                                 <div class="status-info">
                                     <span class="membercount-status-label">@activity.MemberJoinedCount/@activity.MemberCount</span>
-                                    <span class="time-stamp">@activity.TimeUntilActivity</span>
+                                    <span class="time-stamp">@activity.TimeUntilStartActivity</span>
                                 </div>
                             </div>
 
@@ -97,6 +113,12 @@
                                 <div class="chat-post-date">
                                     Closing Date: @activity.ClosingDate.ToString("dd-MM-yyyy") (@($"{activity.ClosingTime?.Hours:D2}:{activity.ClosingTime?.Minutes:D2}"))
                                 </div>
+                            </div>
+                            <div class="button-post-card-join" style="position: relative; margin-top: 40px; margin-left: 64%; display: flex; gap: 10px; justify-content: flex-end;">
+                                <form method="post" action="@Url.Action("UnJoin", "MyPost")" onsubmit="return confirm('Are you sure you want to unjoin this activity?');">
+                                    <input type="hidden" name="activityId" value="@activity.ActivityId" />
+                                    <button type="submit" class="un-joined-button">UnJoin</button>
+                                </form>
                             </div>
                         </div>
                     </div>

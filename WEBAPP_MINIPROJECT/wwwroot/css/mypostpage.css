@@ -237,5 +237,23 @@ body, html {
             transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
         }
 
-.button-post-card-join {
+.un-joined-button {
+    background-color: #294c80;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
+}
+
+    .un-joined-button:hover {
+        background-color: #CD1818;
+        color: white;
+        transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
+    }
+
+/* You can add more custom styling here if needed */
+.un-joined-button {
+    color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
 }
