@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using System.Security.Claims;
@@ -67,12 +67,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
                     if (a.ClosingDate.HasValue && a.ClosingTime.HasValue)
                     {
                         var closingDateTime = a.ClosingDate.Value.Date + a.ClosingTime.Value;
-                        return closingDateTime - DateTime.Now; 
+                        return closingDateTime - DateTime.Now;
                     }
-                    return TimeSpan.MaxValue; 
+                    return TimeSpan.MaxValue;
                 })
                 .ToList();
-            
+
             var joinedActivities = await _db.JoinActivity
                 .Include(j => j.Activity)
                 .ThenInclude(a => a.Account)
@@ -92,12 +92,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
                     ActivityType = j.Activity.ActivityType,
                     MemberJoinedCount = j.Activity.MemberJoinedCount
                 })
-                .ToListAsync(); 
-            
+                .ToListAsync();
+
             var sortedJoinedActivities = joinedActivities
                 .OrderBy(a =>
                 {
-                    var activityStart = a.ActivityDate.Date + a.ActivityTime; 
+                    var activityStart = a.ActivityDate.Date + a.ActivityTime;
                     return activityStart - DateTime.Now;
                 })
                 .ToList();
@@ -117,7 +117,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var activity = await _db.Activity
                             .Include(a => a.Account)
                             .FirstOrDefaultAsync(a => a.activity_id == id);
-            
+
             if (activity == null)
             {
                 return NotFound();
@@ -200,13 +200,36 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 _db.NotiRecipient.Add(notiRecipient);
             }
 
+            var notifications = await _db.Notification
+                .Where(n => n.ActivityId == activity.activity_id)
+                .ToListAsync();
+
+            if (notifications.Any())
+            {
+                foreach (var noti in notifications)
+                {
+                    noti.ActivityId = null;
+                }
+            }
+
+            var comments = await _db.Comment
+                .Where(c => c.activity_id == id)
+                .ToListAsync();
+
+            if (comments.Any())
+            {
+                _db.Comment.RemoveRange(comments); // ลบ Comments
+            }
+
             var joinActivities = await _db.JoinActivity
                 .Where(j => j.activity_id == id)
                 .ToListAsync();
 
-            await _db.SaveChangesAsync();
+            if (joinActivities.Any())
+            {
+                _db.JoinActivity.RemoveRange(joinActivities);
+            }
 
-            _db.JoinActivity.RemoveRange(joinActivities);
             _db.Activity.Remove(activity);
 
             try
@@ -215,7 +238,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             }
             catch (DbUpdateException ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine($"Error deleting: {ex.InnerException?.Message ?? ex.Message}");
                 return StatusCode(500, "Internal server error");
             }
 
