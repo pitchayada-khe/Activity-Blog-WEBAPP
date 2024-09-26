@@ -1,4 +1,4 @@
-﻿
+
 document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         const posts = document.querySelectorAll('.post-card');
@@ -23,9 +23,9 @@ document.addEventListener("DOMContentLoaded", function () {
 function confirmDelete(event) {
     if (!confirm("Are you sure you want to delete this post?")) {
         event.preventDefault();
-        return false;
+        return false; 
     }
-    return true;
+    return true; 
 }
 
 // check unjoin activity

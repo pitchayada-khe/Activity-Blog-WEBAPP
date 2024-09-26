@@ -1,58 +1,75 @@
-﻿
-
 /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/
 body, html {
     overflow: hidden;
+    background-color: #E0F2F1;
 }
 
 .page-body {
     font-family: Arial, sans-serif;
-    padding: 20px;
-    margin-top: 10px;
+    margin-top: 5px;
 }
 
 
 .layout-container {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
 }
 
 .post-column, .activity-column {
-    width: 48%;
-    border: 1px solid #ccc; /* Add a border */
-    border-radius: 10px; /* Optional: rounded corners for the border */
-    padding: 0;
-    background-color: #fff; /* Make sure the background is white */
-    max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
-    overflow-y: auto; /* Add vertical scrollbar if content overflows */
+    width: 51%;
+    border: 1px solid #ddd; /* ¡ÃÍº¢Íº¢Í§´éÒ¹¢ÇÒ */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative; /* For the member dropdown to be positioned at the top right */
+    margin: 10px;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font globally */
 }
 
-    /* Customizing the scrollbar for both columns */
-    .post-column::-webkit-scrollbar, .activity-column::-webkit-scrollbar {
+.event-post-card-box {
+    overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
+    height: 75vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+}
+    /* Customizing the scrollbar */
+    .event-post-card-box::-webkit-scrollbar {
         width: 8px; /* Width of the scrollbar */
     }
 
-    .post-column::-webkit-scrollbar-thumb, .activity-column::-webkit-scrollbar-thumb {
+    .event-post-card-box::-webkit-scrollbar-thumb {
         background-color: #ccc; /* Color of the scrollbar */
         border-radius: 10px; /* Rounded corners */
     }
 
-        .post-column::-webkit-scrollbar-thumb:hover, .activity-column::-webkit-scrollbar-thumb:hover {
-            background-color: #aaa; /* Darker color when hovered */
+        .event-post-card-box::-webkit-scrollbar-thumb:hover {
+            background-color: #ccc; /* Darker color when hovered */
+        }
+
+.activity-card-box {
+    overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
+    height: 75vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+}
+    /* Customizing the scrollbar */
+    .activity-card-box::-webkit-scrollbar {
+        width: 8px; /* Width of the scrollbar */
+    }
+
+    .activity-card-box::-webkit-scrollbar-thumb {
+        background-color: #ccc; /* Color of the scrollbar */
+        border-radius: 10px; /* Rounded corners */
+    }
+
+        .activity-card-box::-webkit-scrollbar-thumb:hover {
+            background-color: #ccc; /* Darker color when hovered */
         }
 
 
 .section-header {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Ensure it doesn't overlap content */
-    padding: 10px;
-    z-index: 10;
-    border-bottom: 1px solid #ccc;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add shadow at the bottom */
-    margin: 0; /* Remove any default margin */
+    margin-top: 0;
+    max-height: 50vh;
     font-size: 24px; /* Increase font size */
     font-weight: bold; /* Optional: make text bold */
+    margin-bottom: 20px;
 }
 
 /* Add padding only to the content inside the columns */
@@ -63,7 +80,8 @@ body, html {
 .post-card, .activity-card {
     background-color: #fff;
     border-radius: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     padding: 15px;
     margin-bottom: 20px;
     position: relative;
@@ -93,8 +111,10 @@ body, html {
 
 /* Style for user details */
 .user-details {
-    flex-grow: 1;
-    padding-left: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
 }
 
 .user-name {
@@ -106,29 +126,29 @@ body, html {
 
 /* Time stamp and status are positioned at the top-right */
 .status-info {
-    position: absolute;
-    top: 0;
-    right: 0;
-    text-align: right; /* Align text to the right */
+    text-align: right;
     display: flex;
-    flex-direction: column; /* Stack time-stamp and status-label vertically */
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
 }
 
+
 .membercount-status-label {
-    font-size: 12px;
+    display: inline-block;
+    width: 60px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background-color: #32624f;
     color: white;
-    margin: 5px 0;
-    padding: 5px 5px;
-    border: 1px solid #ccc; /* กรอบ */
-    border-radius: 20px; /* ทำมุมโค้ง */
-    background-color: #32624f; /* สีพื้นหลัง */
-    text-align: center; /* จัดตำแหน่งข้อความไปที่กลาง */
 }
 
 .time-stamp {
     font-size: 12px; /* Smaller font size for both */
     color: gray;
-    margin: 5px 0;
+    display: inline-block;
+    margin-top: 5px;
 }
 
 .time-stamp {
@@ -179,25 +199,37 @@ body, html {
         object-fit: cover; /* Ensures the image fits within the div without distortion */
     }
 
-.joined-button {
+
+.un-joined-button {
     background-color: #294c80;
     color: white;
     border: none;
-    padding: 8px 15px;
-    border-radius: 20px;
+    padding: 8px 8px;
+    border-radius: 8px;
     cursor: pointer;
-    position: absolute;
-    bottom: 10px; /* Position from the bottom */
-    right: 10px;
+    transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
+    font-size: 12px;
 }
 
-.chat-post-title {
-    font-size: 20px; /* กำหนดขนาดฟอนต์ให้ใหญ่ขึ้น */
-    font-weight: bold; /* ทำให้ฟอนต์หนา */
-    margin-bottom: 10px; /* เพิ่มระยะห่างด้านล่างถ้าต้องการ */
-    color: #333; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
-    padding: 10px;
+.un-joined-button:hover {
+        background-color: #CD1818;
+        color: white;
+        transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
+    }
+/* You can add more custom styling here if needed */
+.un-joined-button {
+    color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
 }
+
+/* You can add more custom styling here if needed */
+.chat-post-title {
+    color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
+}
+
+
+
+
+
 
 .chat-post-detail {
     font-size: 16px;
@@ -213,47 +245,128 @@ body, html {
 }
 
 
-.button-post-card {
+.flex {
     display: flex;
     border-radius: 10px;
     justify-content: flex-end;
 }
 
-    .button-post-card button {
-        background-color: #32624f;
+.closePostButton {
+    background-color: #6EC207; /* Green */
+    color: white;
+    padding: 8px 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    width: 100px;
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transitions */
+}
+
+    .closePostButton:hover {
+        background-color: #32624f; /* Darker green on hover */
         color: white;
-        padding: 10px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 16px;
-        width: 100px;
-        transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
+        transform: scale(1.05); /* Slightly scale button on hover */
     }
 
-        .button-post-card button:hover {
-            background-color: #1F4068;
-            color: white;
-            transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
-        }
+    /* Style for the closed state */
+    .closePostButton.closed {
+        background-color: #A9A9A9; /* Gray */
+        cursor: not-allowed; /* Change cursor to indicate disabled state */
+    }
 
-.un-joined-button {
-    background-color: #294c80;
+
+.button-delete {
+    background-color: red;
     color: white;
+    padding: 8px 8px;
     border: none;
-    padding: 8px 15px;
-    border-radius: 20px;
+    border-radius: 8px;
     cursor: pointer;
+    font-size: 12px;
+    width: 100px;
     transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
 }
 
-    .un-joined-button:hover {
+    .button-delete:hover {
         background-color: #CD1818;
         color: white;
         transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
     }
 
-/* You can add more custom styling here if needed */
-.un-joined-button {
-    color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
+.button-container {
+    display: none; /* Hide by default */
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+/* Media Query for responsive design for 820x1180 */
+@media (max-width: 820px) and (max-height: 1180px) {
+    .button-container {
+        display: flex; /* Show buttons when screen is 820x1180 */
+        justify-content: flex-start;
+    }
+
+        .button-container button {
+            margin-right: 5px; /* Add some space between buttons */
+            border-radius: 8px; /* Make buttons rounded */
+            padding: 10px;
+            border: none; /* Add padding for button */
+            font-size: 12px; /* Font size for buttons */
+            background-color: #32624f;
+            color: white;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+            .button-container button:hover {
+                background-color: #1F4068;
+                transform: scale(1.05);
+            }
+
+    .layout-container {
+        flex-direction: column; /* Change layout to column */
+        align-items: center; /* Center the columns */
+    }
+
+    .post-column, .activity-column {
+        width: 100%;
+        max-height: 85vh; /* Set a height limit for the responsive layout */
+        overflow-y: auto; /* Enable vertical scrolling */
+        overflow-x: hidden; /* Prevent horizontal scrolling */
+    }
+
+        .post-column.active, .activity-column.active {
+            display: block; /* Display when button clicked */
+        }
+
+        .post-column.inactive, .activity-column.inactive {
+            display: none; /* Hide when inactive */
+        }
+
+    .section-header {
+        display: none; /* Hide the section headers */
+    }
+
+    .button-post-card {
+        display: flex;
+        justify-content: center; /* Center buttons */
+        margin-top: 20px; /* Add space above buttons */
+    }
+
+        .button-post-card button {
+            margin: 5px; /* Add space between buttons */
+        }
+
+    .button-container button.active {
+        background-color: #1F4068; /* Color when active */
+    }
+
+    .event-post-card-box {
+        overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
+        height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+    }
+
+    .activity-card-box {
+        overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
+        height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+    }
 }

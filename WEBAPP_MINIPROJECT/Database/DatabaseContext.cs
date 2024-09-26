@@ -18,12 +18,16 @@ namespace WEBAPP_MINIPROJECT.Database
         public DbSet<ActivityModel> Activity { get; set; }
         public DbSet<JoinActivityModel> JoinActivity { get; set; }
         public DbSet<CommentModel> Comment { get; set; }
+        public DbSet<NotificationModel> Notification { get; set; }
+        public DbSet<NotiRecipientModel> NotiRecipient { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // config account
             modelBuilder.Entity<AccountModel>()
                 .HasKey(a => a.account_id);
 
+            // config activity
             modelBuilder.Entity<ActivityModel>()
                 .HasKey(a => a.activity_id);
 
@@ -32,6 +36,7 @@ namespace WEBAPP_MINIPROJECT.Database
                 .WithMany(b => b.Activity)
                 .HasForeignKey(a => a.account_id);
 
+            // config comment
             modelBuilder.Entity<CommentModel>()
                 .HasKey(c => c.comment_id);
 
@@ -44,6 +49,32 @@ namespace WEBAPP_MINIPROJECT.Database
                 .HasOne(c => c.Account)
                 .WithMany(a => a.Comment)
                 .HasForeignKey(c => c.commenter_id);
+
+            // config notification
+            modelBuilder.Entity<NotificationModel>()
+                .HasKey(n => n.NotiId);
+
+            modelBuilder.Entity<NotificationModel>()
+                .HasOne(n => n.Activity)
+                .WithMany()
+                .HasForeignKey(n => n.ActivityId)
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if Activity is deleted
+
+            // config notirecipient
+            modelBuilder.Entity<NotiRecipientModel>()
+               .HasKey(nr => nr.NotiReciptId);
+
+            modelBuilder.Entity<NotiRecipientModel>()
+                .HasOne(nr => nr.Notification)
+                .WithMany()
+                .HasForeignKey(nr => nr.NotiId)
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if Notification is deleted
+
+            modelBuilder.Entity<NotiRecipientModel>()
+                .HasOne(nr => nr.Account)
+                .WithMany() // Assuming no navigation property back to NotiRecipientModel in AccountModel
+                .HasForeignKey(nr => nr.AccountId)
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if Account is deleted
 
             base.OnModelCreating(modelBuilder);
         }

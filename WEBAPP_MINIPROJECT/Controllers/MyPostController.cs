@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using WEBAPP_MINIPROJECT.Database;
@@ -163,7 +163,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var currentUsername = HttpContext.Session.GetString("Username");
             var account = await _db.Account.FirstOrDefaultAsync(a => a.Username == currentUsername);
 
-            // ค้นหา JoinActivity ที่ต้องการลบ
             var joinActivity = await _db.JoinActivity
                 .FirstOrDefaultAsync(j => j.activity_id == activityId && j.account_id == account.account_id);
 

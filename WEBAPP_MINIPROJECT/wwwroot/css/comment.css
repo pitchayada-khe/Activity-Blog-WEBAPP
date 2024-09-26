@@ -1,14 +1,52 @@
-﻿
-/*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/
+﻿/*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/
 
 body, html {
     overflow: hidden;
+    background-color: #E0F2F1;
+    font-family: 'Kanit', sans-serif; /* Change the default font for the whole page */
 }
+
+.activity-left-section,
+.activity-right-section,
+.activity-post-card,
+.activity-comment-section,
+.activity-button,
+.activity-filter-button {
+    font-family: 'Kanit', sans-serif; /* Apply the font to specific sections */
+}
+
+/* Add font-family to other text elements */
+.activity-username,
+.activity-post-title,
+.activity-post-details,
+.activity-member-dropdown,
+.activity-comments {
+    font-family: 'Kanit', sans-serif;
+}
+
+/* Specific font sizes can still be customized */
+.activity-username {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.activity-post-title {
+    font-size: 20px; /* Example of changing size */
+    font-weight: bold;
+}
+
+/* You can also set different fonts for specific elements */
+.activity-button {
+    font-family: 'Kanit', sans-serif; /* Ensure buttons have the same font */
+}
+
+
+
 
 .activity-container {
     display: flex;
     justify-content: space-between;
-    padding: 20px;
+    padding: 5px;
     width: 100%;
     box-sizing: border-box;
     margin-top: 10px;
@@ -17,13 +55,14 @@ body, html {
 
 /* Left Section (Form) */
 .activity-left-section {
-    width: 48%;
+    width: 50%;
     border: 1px solid #ddd; /* ¡ÃÍº¢Íº¢Í§´éÒ¹¢ÇÒ */
-    background-color: #f0f0f5;
-    padding: 10px;
+    background-color: #fff;
+    padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: relative; /* For the member dropdown to be positioned at the top right */
+    margin-left: 5px;
     overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
     height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
 }
@@ -43,13 +82,14 @@ body, html {
 
 /* Right Section (Posts) */
 .activity-right-section {
-    width: 48%;
+    width: 50%;
     border: 1px solid #ddd; /* ¡ÃÍº¢Íº¢Í§´éÒ¹¢ÇÒ */
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    background-color: #f0f0f5;
+    background-color: #fff;
     overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
+    margin-right: 5px;
     height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
 }
     /* Customizing the scrollbar */
@@ -172,7 +212,6 @@ body, html {
     margin-top: 10px
 }
 
-
 /* Button Styling */
 .activity-button {
     background-color: #32624f;
@@ -184,12 +223,12 @@ body, html {
     font-size: 16px;
     width: 100px;
     margin-left: auto; /* Push the button to the right */
-    transition: background-color 0.3s, transform 0.3s; /* à¾ÔèÁ¡ÒÃà»ÅÕèÂ¹á»Å§ãËéÃÒºÃ×è¹ */
+    transition: background-color 0.3s, transform 0.3s;
 }
 
     .activity-button:hover {
-        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
-        transform: scale(1.05); /* ¢ÂÒÂ¢¹Ò´àÅç¡¹éÍÂà¾×èÍãËé´Ùà´è¹ */
+        background-color: #1F4068;
+        transform: scale(1.05);
     }
 
 /* Filters and Post Card */
@@ -253,7 +292,7 @@ body, html {
 }
 
 .activity-username {
-    font-size: 16px; /* »ÃÑº¢¹Ò´¿Í¹µì */
+    font-size: 18px; /* »ÃÑº¢¹Ò´¿Í¹µì */
     font-weight: bold;
     margin-left: 10px; /* àÇé¹ÃÐÂÐËèÒ§ÃÐËÇèÒ§ÃÙ»â»Ãä¿ÅìáÅÐª×èÍ */
 }
@@ -264,8 +303,8 @@ body, html {
 }
 
 .activity-post-title {
-    font-size: 18px; /* ¢¹Ò´¿Í¹µì¢Í§ª×èÍâ¾Êµì */
-    font-weight: bold;
+    font-size: 16px; /* ¢¹Ò´¿Í¹µì¢Í§ª×èÍâ¾Êµì */
+    font-weight: normal;
     /* margin-bottom: 5px; àÇé¹ÃÐÂÐËèÒ§ÃÐËÇèÒ§ª×èÍâ¾ÊµìáÅÐÃÒÂÅÐàÍÕÂ´ */
 }
 
@@ -303,13 +342,18 @@ body, html {
         background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
     }
 
+    .activity-join-button:disabled {
+        background-color: red;
+        color: white;
+        cursor: not-allowed;
+        opacity: 0.6;
+        border: none;
+    }
+
 .activity-post-footer {
     display: flex;
-    justify-content: space-between;
-    margin-top: 50px;
 }
-
-.activity-comments {
+    .activity-comments {
     display: inline-block; /* ãËé¡ÅèÍ§¾Í´Õ¡Ñº¢éÍ¤ÇÒÁ */
     width: max-content; /* ·ÓãËé¤ÇÒÁ¡ÇéÒ§¢Í§¡ÅèÍ§¾Í´Õ¡Ñº¢éÍ¤ÇÒÁ */
     font-size: 14px;
@@ -414,8 +458,8 @@ body, html {
         cursor: pointer;
         border-radius: 20px;
         text-align: center;
-        margin-bottom: 10px;
         font-size: 16px;
+        margin-top: 10px;
     }
 
         .dropdown-toggle:hover {
