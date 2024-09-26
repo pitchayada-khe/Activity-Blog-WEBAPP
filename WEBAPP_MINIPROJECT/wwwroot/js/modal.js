@@ -22,7 +22,7 @@ btn.onclick = function (event) {
                     li.classList.add('notification-list-item');
                     li.innerHTML = `
                         <div class="notification-avatar">
-                            <img src="/img/${notification.ReImg}" alt="Profile Picture" class="notification-avatar">
+                            <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
                         </div>
                         <div class="notification-text">
                             <p><strong>${notification.Message}</strong></p>

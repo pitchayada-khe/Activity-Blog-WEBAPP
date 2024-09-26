@@ -58,7 +58,7 @@ namespace WEBAPP_MINIPROJECT.Database
                 .HasOne(n => n.Activity)
                 .WithMany()
                 .HasForeignKey(n => n.ActivityId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if Activity is deleted
+                .OnDelete(DeleteBehavior.SetNull);
 
             // config notirecipient
             modelBuilder.Entity<NotiRecipientModel>()

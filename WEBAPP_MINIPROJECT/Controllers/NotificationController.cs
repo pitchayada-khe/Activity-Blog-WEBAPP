@@ -44,22 +44,41 @@ namespace WEBAPP_MINIPROJECT.Controllers
             }
 
             var notifications = await _db.NotiRecipient
-                .Where(nr => nr.AccountId == account.account_id)
-                .Include(nr => nr.Notification)
-                .Select(nr => new
+                    .Where(nr => nr.AccountId == account.account_id)
+                    .Include(nr => nr.Notification)
+                    .Include(nr => nr.Notification.Activity)
+                    .Include(nr => nr.Notification.Activity.Account)
+                    .ToListAsync();
+
+            var notificationViewModels = new List<NotificationViewModel>();
+
+            foreach (var nr in notifications)
+            {
+                string profileImg = account.ProfileImg;
+
+                var messageParts = nr.Notification.Message.Split(' ');
+                if (messageParts.Length > 0)
+                {
+                    var targetUsername = messageParts[0];
+                    var targetAccount = await _db.Account.FirstOrDefaultAsync(a => a.Username == targetUsername); // ใช้ await ที่นี่
+
+                    if (targetAccount != null)
+                    {
+                        profileImg = targetAccount.ProfileImg;
+                    }
+                }
+
+                notificationViewModels.Add(new NotificationViewModel
                 {
                     NotiId = nr.Notification.NotiId,
-                    ReImg = account.ProfileImg,
-                    OwnImg = nr.Notification.Activity.Account.ProfileImg,
-                    ReUsername = account.Username,
-                    OwnUsername = nr.Notification.Activity.Account.Username,
+                    ProfileImg = profileImg,
                     NotiType = nr.Notification.NotiType,
                     Message = nr.Notification.Message,
-                    TimeAgo = nr.Notification.TimeAgo
-                })
-                .ToListAsync();
+                    CreateAt = nr.Notification.CreateAt
+                });
+            }
 
-            return Json(notifications);
+            return Json(notificationViewModels);
         }
 
     }
