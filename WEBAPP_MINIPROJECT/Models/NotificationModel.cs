@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -29,7 +30,17 @@ namespace WEBAPP_MINIPROJECT.Models
         // Navigation property
         public virtual ActivityModel Activity { get; set; }
 
-        [NotMapped]
+        
+    }
+
+    public class NotificationViewModel
+    {
+        public int NotiId { get; set; }
+        public string ProfileImg { get; set; }
+        public string NotiType { get; set; }
+        public string Message { get; set; }
+        public DateTime CreateAt { get; set; }
+
         public string TimeAgo
         {
             get

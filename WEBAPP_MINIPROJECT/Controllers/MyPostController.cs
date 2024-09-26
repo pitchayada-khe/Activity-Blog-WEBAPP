@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using System.Security.Claims;
 using WEBAPP_MINIPROJECT.Database;
 using WEBAPP_MINIPROJECT.Models;
@@ -66,12 +67,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
                     if (a.ClosingDate.HasValue && a.ClosingTime.HasValue)
                     {
                         var closingDateTime = a.ClosingDate.Value.Date + a.ClosingTime.Value;
-                        return closingDateTime - DateTime.Now; 
+                        return closingDateTime - DateTime.Now;
                     }
-                    return TimeSpan.MaxValue; 
+                    return TimeSpan.MaxValue;
                 })
                 .ToList();
-            
+
             var joinedActivities = await _db.JoinActivity
                 .Include(j => j.Activity)
                 .ThenInclude(a => a.Account)
@@ -91,12 +92,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
                     ActivityType = j.Activity.ActivityType,
                     MemberJoinedCount = j.Activity.MemberJoinedCount
                 })
-                .ToListAsync(); 
-            
+                .ToListAsync();
+
             var sortedJoinedActivities = joinedActivities
                 .OrderBy(a =>
                 {
-                    var activityStart = a.ActivityDate.Date + a.ActivityTime; 
+                    var activityStart = a.ActivityDate.Date + a.ActivityTime;
                     return activityStart - DateTime.Now;
                 })
                 .ToList();
@@ -113,7 +114,10 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [HttpPost]
         public async Task<IActionResult> ClosePost(int id)
         {
-            var activity = await _db.Activity.FindAsync(id);
+            var activity = await _db.Activity
+                            .Include(a => a.Account)
+                            .FirstOrDefaultAsync(a => a.activity_id == id);
+
             if (activity == null)
             {
                 return NotFound();
@@ -123,26 +127,87 @@ namespace WEBAPP_MINIPROJECT.Controllers
             activity.ClosingTime = TimeSpan.FromTicks(DateTime.Now.TimeOfDay.Ticks);
             activity.StatusClosing = true;
 
+            var notification = new NotificationModel
+            {
+                NotiType = "PostClosed",
+                Message = $"{activity.Account.Username} has closed the {activity.Title} post.",
+                CreateAt = DateTime.Now,
+                ActivityId = activity.activity_id
+            };
+
+            _db.Notification.Add(notification);
             await _db.SaveChangesAsync();
 
-           
+            var participantIds = await _db.JoinActivity
+                .Where(ja => ja.activity_id == id)
+                .Select(ja => ja.account_id)
+                .ToListAsync();
+
+            foreach (var participantId in participantIds.Distinct())
+            {
+                var notiRecipient = new NotiRecipientModel
+                {
+                    NotiId = notification.NotiId,
+                    AccountId = participantId
+                };
+
+                _db.NotiRecipient.Add(notiRecipient);
+            }
+
+            await _db.SaveChangesAsync();
             return RedirectToAction("MyPostPage", "MyPost");
         }
 
         [HttpPost]
         public async Task<IActionResult> DeletePost(int id)
         {
-            var post = await _db.Activity.FindAsync(id);
-            if (post == null)
+            var activity = await _db.Activity
+                            .Include(a => a.Account)
+                            .FirstOrDefaultAsync(a => a.activity_id == id);
+
+            if (activity == null)
             {
                 return NotFound();
             }
+
+            string activityTitle = activity.Title;
+            string ownerUsername = activity.Account.Username;
+
+            var notification = new NotificationModel
+            {
+                NotiType = "PostDeleted",
+                Message = $"{ownerUsername} has deleted the {activityTitle} post.",
+                CreateAt = DateTime.Now,
+                ActivityId = activity.activity_id
+            };
+
+            _db.Notification.Add(notification);
+            await _db.SaveChangesAsync();
+
+            var participantIds = await _db.JoinActivity
+                .Where(ja => ja.activity_id == id)
+                .Select(ja => ja.account_id)
+                .ToListAsync();
+
+            foreach (var participantId in participantIds.Distinct())
+            {
+                var notiRecipient = new NotiRecipientModel
+                {
+                    NotiId = notification.NotiId,
+                    AccountId = participantId
+                };
+
+                _db.NotiRecipient.Add(notiRecipient);
+            }
+
             var joinActivities = await _db.JoinActivity
                 .Where(j => j.activity_id == id)
                 .ToListAsync();
 
+            await _db.SaveChangesAsync();
+
             _db.JoinActivity.RemoveRange(joinActivities);
-            _db.Activity.Remove(post);
+            _db.Activity.Remove(activity);
 
             try
             {
@@ -163,14 +228,57 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var currentUsername = HttpContext.Session.GetString("Username");
             var account = await _db.Account.FirstOrDefaultAsync(a => a.Username == currentUsername);
 
+            var activity = await _db.Activity.FindAsync(activityId);
+            if (activity != null)
+            {
+                activity.MemberJoinedCount--;
+                _db.Activity.Update(activity);
+            }
+
+            var notification = new NotificationModel
+            {
+                NotiType = "UserUnjoined",
+                Message = $"{currentUsername} has unjoined the {activity.Title} activity.",
+                CreateAt = DateTime.Now,
+                ActivityId = activity.activity_id
+            };
+            _db.Notification.Add(notification);
+            await _db.SaveChangesAsync();
+
+            var unjoinAccountId = account.account_id;
+            var ownerAccountId = activity.account_id;
+
+            var participantIds = await _db.JoinActivity
+                        .Where(ja => ja.activity_id == activityId)
+                        .Select(ja => ja.account_id)
+                        .ToListAsync();
+
+            var recipients = participantIds
+                        .Where(id => id != unjoinAccountId)
+                        .Concat(new[] { ownerAccountId })
+                        .Distinct();
+
+            foreach (var recipientId in recipients)
+            {
+                var notiRecipient = new NotiRecipientModel
+                {
+                    NotiId = notification.NotiId,
+                    AccountId = recipientId
+                };
+
+                _db.NotiRecipient.Add(notiRecipient);
+            }
+
+
+            await _db.SaveChangesAsync();
+
             var joinActivity = await _db.JoinActivity
-                .FirstOrDefaultAsync(j => j.activity_id == activityId && j.account_id == account.account_id);
+                        .FirstOrDefaultAsync(j => j.activity_id == activityId && j.account_id == account.account_id);
 
             if (joinActivity != null)
             {
                 _db.JoinActivity.Remove(joinActivity);
 
-                var activity = await _db.Activity.FindAsync(activityId);
                 if (activity != null)
                 {
                     activity.MemberJoinedCount--;
