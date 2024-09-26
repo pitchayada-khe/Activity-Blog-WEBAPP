@@ -114,6 +114,12 @@
                                     Closing Date: @activity.ClosingDate.ToString("dd-MM-yyyy") (@($"{activity.ClosingTime?.Hours:D2}:{activity.ClosingTime?.Minutes:D2}"))
                                 </div>
                             </div>
+                            <div class="button-post-card-join" style="position: relative; margin-top: 40px; margin-left: 64%; display: flex; gap: 10px; justify-content: flex-end;">
+                                <form method="post" action="@Url.Action("UnJoin", "MyPost")" onsubmit="return confirm('Are you sure you want to unjoin this activity?');">
+                                    <input type="hidden" name="activityId" value="@activity.ActivityId" />
+                                    <button type="submit" class="un-joined-button">UnJoin</button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 } 
