@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using System.Security.Claims;
@@ -176,7 +176,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var notification = new NotificationModel
             {
                 NotiType = "PostDeleted",
-                Message = $"{ownerUsername} has deleted the {activityTitle} post.",
+                Message = $"{ownerUsername} has deleted the {activity.Title} post.",
                 CreateAt = DateTime.Now,
                 ActivityId = activity.activity_id
             };
@@ -200,13 +200,36 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 _db.NotiRecipient.Add(notiRecipient);
             }
 
+            var notifications = await _db.Notification
+                .Where(n => n.ActivityId == activity.activity_id)
+                .ToListAsync();
+
+            if (notifications.Any())
+            {
+                foreach (var noti in notifications)
+                {
+                    noti.ActivityId = null;
+                }
+            }
+
+            var comments = await _db.Comment
+                .Where(c => c.activity_id == id)
+                .ToListAsync();
+
+            if (comments.Any())
+            {
+                _db.Comment.RemoveRange(comments);
+            }
+
             var joinActivities = await _db.JoinActivity
                 .Where(j => j.activity_id == id)
                 .ToListAsync();
 
-            await _db.SaveChangesAsync();
+            if (joinActivities.Any())
+            {
+                _db.JoinActivity.RemoveRange(joinActivities);
+            }
 
-            _db.JoinActivity.RemoveRange(joinActivities);
             _db.Activity.Remove(activity);
 
             try
@@ -215,7 +238,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             }
             catch (DbUpdateException ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine($"Error deleting: {ex.InnerException?.Message ?? ex.Message}");
                 return StatusCode(500, "Internal server error");
             }
 
