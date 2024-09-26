@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using WEBAPP_MINIPROJECT.Database;
@@ -152,6 +152,33 @@ namespace WEBAPP_MINIPROJECT.Controllers
             {
                 Console.WriteLine(ex.Message);
                 return StatusCode(500, "Internal server error");
+            }
+
+            return RedirectToAction("MyPostPage", "MyPost");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UnJoin(int activityId)
+        {
+            var currentUsername = HttpContext.Session.GetString("Username");
+            var account = await _db.Account.FirstOrDefaultAsync(a => a.Username == currentUsername);
+
+            // ค้นหา JoinActivity ที่ต้องการลบ
+            var joinActivity = await _db.JoinActivity
+                .FirstOrDefaultAsync(j => j.activity_id == activityId && j.account_id == account.account_id);
+
+            if (joinActivity != null)
+            {
+                _db.JoinActivity.Remove(joinActivity);
+
+                var activity = await _db.Activity.FindAsync(activityId);
+                if (activity != null)
+                {
+                    activity.MemberJoinedCount--;
+                    _db.Activity.Update(activity);
+                }
+
+                await _db.SaveChangesAsync();
             }
 
             return RedirectToAction("MyPostPage", "MyPost");

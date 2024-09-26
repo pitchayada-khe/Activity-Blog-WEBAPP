@@ -23,10 +23,17 @@ document.addEventListener("DOMContentLoaded", function () {
 function confirmDelete(event) {
     if (!confirm("Are you sure you want to delete this post?")) {
         event.preventDefault();
-        return false; // ยกเลิกการส่งฟอร์ม
+        return false;
     }
-    return true; // อนุญาตให้ส่งฟอร์ม
+    return true;
 }
 
-
+// check unjoin activity
+function confirmUnjoin(event) {
+    if (!confirm("Are you sure you want to unjoin this activity?")) {
+        event.preventDefault();
+        return false;
+    }
+    return true;
+}
 
