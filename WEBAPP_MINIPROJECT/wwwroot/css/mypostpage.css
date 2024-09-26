@@ -200,35 +200,33 @@ body, html {
     }
 
 
-.joined-button, .un-joined-button {
+.un-joined-button {
     background-color: #294c80;
     color: white;
     border: none;
-    padding: 8px 15px;
-    border-radius: 20px;
+    padding: 8px 8px;
+    border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
+    font-size: 12px;
 }
 
-    .joined-button:hover {
+.un-joined-button:hover {
         background-color: #CD1818;
         color: white;
         transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
     }
 /* You can add more custom styling here if needed */
+.un-joined-button {
+    color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
+}
+
+/* You can add more custom styling here if needed */
 .chat-post-title {
     color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
 }
 
-.un-joined-button:hover {
-    background-color: #CD1818;
-    color: white;
-    transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
-}
-/* You can add more custom styling here if needed */
-.un-joined-button {
-    color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
-}
+
 
 
 
@@ -253,33 +251,39 @@ body, html {
     justify-content: flex-end;
 }
 
-.button {
-    background-color: #6EC207;
+.closePostButton {
+    background-color: #6EC207; /* Green */
     color: white;
-    padding: 10px;
+    padding: 8px 8px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 12px;
     width: 100px;
-    transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transitions */
 }
 
-    .button:hover {
-        background-color: #32624f;
+    .closePostButton:hover {
+        background-color: #32624f; /* Darker green on hover */
         color: white;
-        transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
+        transform: scale(1.05); /* Slightly scale button on hover */
+    }
+
+    /* Style for the closed state */
+    .closePostButton.closed {
+        background-color: #A9A9A9; /* Gray */
+        cursor: not-allowed; /* Change cursor to indicate disabled state */
     }
 
 
 .button-delete {
     background-color: red;
     color: white;
-    padding: 10px;
+    padding: 8px 8px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 12px;
     width: 100px;
     transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
 }
