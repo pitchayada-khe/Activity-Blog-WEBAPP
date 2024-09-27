@@ -60,7 +60,7 @@ $(document).ready(function () {
                                     </div>
                                 </div>
                             </div>
-                            <div class="activity-comment-section">
+                            <div class="activity-comment-section" data-type="${eventData.ActivityType}">
                                 <label class="open-modal-button" data-activity-id="${eventData.ActivityId}" data-modal-id="commentModal${index}">Comment</label>
                             </div>
 
@@ -111,7 +111,9 @@ $(document).ready(function () {
                                 $('.activity-post-card').show();
                             } else {
                                 $('.activity-post-card').hide();
+                                $('.activity-comment-section').hide();
                                 $(`.activity-post-card[data-type="${filterType}"]`).show();
+                                $(`.activity-comment-section[data-type="${filterType}"]`).show();
                             }
                             $('.activity-filter-button').removeClass('active');
                             $(this).addClass('active');
