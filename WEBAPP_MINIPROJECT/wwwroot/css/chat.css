@@ -39,19 +39,40 @@ body {
     }
 
 /* Create Group Button Styling */
-.create-group-btn {
+.create-group-btn-close {
     padding: 8px 15px;
-    background-color: white;
-    color: black;
+    background-color: #A91D3A;
+    color: white;
     border: 2px solid #ccc;
     border-radius: 10px;
     cursor: pointer;
     text-decoration: none;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to buttons */
+    transition: background-color 0.3s, transform 0.3s; /* เพิ่มการเปลี่ยนแปลงแบบนุ่มนวล */
 }
 
-    .create-group-btn:hover {
-        background-color: lightgray;
+    .create-group-btn-close:hover {
+        background-color: #CD1818;
+        color: white;
+        transform: scale(1.05);
+    }
+
+.create-group-btn-add {
+    padding: 8px 15px;
+    background-color: #206A5D;
+    color: white;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font to buttons */
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+    .create-group-btn-add:hover {
+        background-color: #1F4068;
+        color: white;
+        transform: scale(1.05);
     }
 
 /* Search Bar Styling */
@@ -117,6 +138,10 @@ body {
         .sidebar .group-list-container::-webkit-scrollbar-thumb:hover {
             background-color: #aaa; /* Darker color when hovered */
         }
+
+.sidebar .group-item.active {
+    background-color: lightblue; /* สีที่จะเปลี่ยนเมื่อ active */
+}
 
 .sidebar .group-list {
     list-style: none;
@@ -248,19 +273,15 @@ body {
         margin-right: 10px;
     }
 
-.chat .receiveMessage2 img {
-    width: 500px;
-    height: auto;
-    margin-right: 10px;
-}
 
-.chat .receiveMessage img.image-receiveMessage {
-    width: 1000px;
-    height: auto;
-    border-radius: 10px;
-    background-color: #E0F7FA; /* Light teal color for received messages */
-    padding: 10px;
-}
+
+        .chat .receiveMessage img.image-receiveMessage {
+            width: 1000px;
+            height: auto;
+            border-radius: 10px;
+            background-color: #E0F7FA; /* Light teal color for received messages */
+            padding: 10px;
+        }
 
 /* Sent Message Styling */
 .chat .sendMessage {
@@ -268,6 +289,8 @@ body {
     justify-content: flex-end;
     margin-bottom: 20px;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to sent messages */
+    border-radius: 10px;
+    padding: 10px;
 }
 
     .chat .sendMessage img {
@@ -275,11 +298,6 @@ body {
         height: 36px;
         margin-left: 10px;
     }
-
-.chat .sendMessage {
-    border-radius: 10px;
-    padding: 10px;
-}
 
 /* Chat Footer Styling */
 .chat .chat-footer {
@@ -394,4 +412,13 @@ body {
 .modal-group-footer {
     display: flex;
     justify-content: flex-end;
+}
+
+@media (max-width: 820px) and (max-height: 1180px) {
+    .container-chat {
+        display: flex;
+        height: 90vh;
+        font-family: 'Kanit', sans-serif; /* Apply Kanit font to container */
+        padding: 10px;
+    }
 }

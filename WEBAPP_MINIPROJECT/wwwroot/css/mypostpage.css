@@ -1,7 +1,7 @@
 ﻿/*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/ /*mypost*/
 body, html {
     overflow: hidden;
-    background-color: #E0F2F1;
+    background-color: #fff;
 }
 
 .page-body {
@@ -18,7 +18,7 @@ body, html {
 .post-column, .activity-column {
     width: 51%;
     border: 1px solid #ddd; /* ¡ÃÍº¢Íº¢Í§´éÒ¹¢ÇÒ */
-    background-color: #fff;
+    background-color: #EBECF1;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -223,7 +223,7 @@ body, html {
 
 /* You can add more custom styling here if needed */
 .chat-post-title {
-    color: white; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
+    color: black; /* สีของข้อความ (คุณสามารถปรับเปลี่ยนได้ตามต้องการ) */
 }
 
 
@@ -252,7 +252,7 @@ body, html {
 }
 
 .closePostButton {
-    background-color: #6EC207; /* Green */
+    background-color: #206A5D; /* Green */
     color: white;
     padding: 8px 8px;
     border: none;
@@ -264,7 +264,7 @@ body, html {
 }
 
     .closePostButton:hover {
-        background-color: #32624f; /* Darker green on hover */
+        background-color: #1F4068; /* Darker green on hover */
         color: white;
         transform: scale(1.05); /* Slightly scale button on hover */
     }
@@ -277,7 +277,7 @@ body, html {
 
 
 .button-delete {
-    background-color: red;
+    background-color: #A91D3A;
     color: white;
     padding: 8px 8px;
     border: none;
@@ -304,6 +304,7 @@ body, html {
     .button-container {
         display: flex; /* Show buttons when screen is 820x1180 */
         justify-content: flex-start;
+        margin:1%;
     }
 
         .button-container button {
@@ -325,11 +326,12 @@ body, html {
     .layout-container {
         flex-direction: column; /* Change layout to column */
         align-items: center; /* Center the columns */
+        
     }
 
     .post-column, .activity-column {
         width: 100%;
-        max-height: 85vh; /* Set a height limit for the responsive layout */
+        height: 82vh; /* Set a height limit for the responsive layout */
         overflow-y: auto; /* Enable vertical scrolling */
         overflow-x: hidden; /* Prevent horizontal scrolling */
     }
@@ -363,10 +365,15 @@ body, html {
     .event-post-card-box {
         overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
         height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+        margin:3%;
+        margin-right:1%;
     }
 
     .activity-card-box {
         overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
         height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
+        margin: 3%;
+        margin-right: 1%;
     }
+
 }

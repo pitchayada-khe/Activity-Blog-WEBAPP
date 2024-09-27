@@ -104,6 +104,17 @@
 
         document.getElementById("activityDate").setAttribute("min", today);
         document.getElementById("closingDate").setAttribute("min", today);
+
+        document.querySelectorAll('.activity-filter-button').forEach(button => {
+            button.addEventListener('click', function () {
+                // ลบคลาส active จากทุกปุ่ม
+                document.querySelectorAll('.activity-filter-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                // เพิ่มคลาส active ให้กับปุ่มที่ถูกคลิก
+                this.classList.add('active');
+            });
+        });
     </script>
 </body>
 </html>

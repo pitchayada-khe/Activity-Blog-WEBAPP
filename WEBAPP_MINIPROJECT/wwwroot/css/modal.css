@@ -44,18 +44,22 @@
     display: flex;
     align-items: center;
     margin-bottom: 10px;
+    background-color: #EBECF1;
+    border-radius: 8px; /* ทำให้เป็นวงกลม */
 }
 
 .comment-avatar {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%; /* ทำให้เป็นวงกลม */
     overflow: hidden; /* ซ่อนส่วนเกินของรูป */
     object-fit: cover; /* ทำให้รูปไม่บิดเบี้ยวและครอบคลุมเต็มพื้นที่ */
+    margin:1%;
 }
 
 .comment-details {
     flex-grow: 1;
+    padding:2%;
 }
 
 .comment-username {
@@ -79,21 +83,32 @@
     border: 1px solid lightgray;
 }
 
+
 .send-comment-button {
     padding: 8px 12px;
     border: none;
-    border-radius: 20px;
+    border-radius: 80%;
     cursor: pointer;
     margin-left: 10px;
     vertical-align: middle;
 }
+    .send-comment-button img {
+        width: 23px;
+        height: 23px;
+
+    }
 
     .send-comment-button:hover {
         background-color: #0056b3;
     }
 
+.send-comment-button-box {
+    width: 18px;
+    height: 24px;
+}
+
 .comment-container {
-    overflow-y: scroll;
+    overflow-y: auto;
     max-height: 45vh;
 }
 
@@ -129,6 +144,7 @@
     justify-content: center;
     align-items: center;
     z-index: 1050; /* อยู่บนสุด */
+    font-family: 'Kanit', sans-serif; /* Apply the font to specific sections */
 }
 
 
