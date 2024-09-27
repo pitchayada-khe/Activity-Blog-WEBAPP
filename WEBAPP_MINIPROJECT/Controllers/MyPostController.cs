@@ -302,11 +302,11 @@ namespace WEBAPP_MINIPROJECT.Controllers
             {
                 _db.JoinActivity.Remove(joinActivity);
 
-                if (activity != null)
-                {
-                    activity.MemberJoinedCount--;
-                    _db.Activity.Update(activity);
-                }
+                //if (activity != null)
+                //{
+                   // activity.MemberJoinedCount--;
+                    //_db.Activity.Update(activity);
+                //}
 
                 await _db.SaveChangesAsync();
             }
