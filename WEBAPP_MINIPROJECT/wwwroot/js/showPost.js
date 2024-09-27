@@ -1,4 +1,17 @@
 $(document).ready(function () {
+    function formatTime(timeString) {
+        const date = new Date(`1970-01-01T${timeString}Z`);
+        const hours = String(date.getUTCHours()).padStart(2, '0');
+        const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+        return `${hours}:${minutes}`;
+    }
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
 
     async function fetchEvents() {
         $.ajax({
@@ -10,30 +23,39 @@ $(document).ready(function () {
                 eventsContainer.empty();
 
                 if (response && Array.isArray(response.activities)) {
+
+                    activityIds = [];
+
                     response.activities.forEach(function (eventData, index) {
-                        console.log('ActivityId', eventData.ActivityId)
-                        let memberCount = eventData.MemberCount; // Make sure this is defined
-                        let memberJoinedCount = eventData.MemberJoinedCount || 0; // Initialize joined count
-                        
+
+                        activityIds.push(eventData.ActivityId);
+
+                        let memberCount = eventData.MemberCount;
+                        let memberJoinedCount = eventData.MemberJoinedCount || 0;
+
                         var cardHtml = `
-                            <div class="activity-post-card">
-                                <button class="activity-join-button" id="joinButton${index}">Join</button>
+                            <div class="activity-post-card" data-type="${eventData.ActivityType}">
+                                <button class="activity-join-button" id="joinButton${index}" method="post" action="@Url.Action("Joined", "Home")">Join</button>
                                 <div class="activity-post-header">
                                     <div class="profile-info">
-                                        <div class="activity-avatar">
-                                            <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar">
-                                        </div>
+                                       <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar">
                                         <div class="activity-username">${eventData.Username || 'No Username'}</div>
+                                        <div class="activity-post-minute-ago">Close in ${eventData.TimeUntilActivity || 'No Time'}</div>
                                     </div>
                                     <div class="activity-post-info">
                                         <div class="activity-post-header-row">
                                             <div class="activity-post-title">${eventData.Title || 'No Title'}</div>
-                                            <div class="activity-post-date-time">
-                                                <div class="activity-post-date">${eventData.ActivityDate || 'No Date'}</div>
-                                                <div class="activity-post-time">${eventData.ActivityTime || 'No Time'}</div>
-                                            </div>
                                         </div>
                                         <div class="activity-post-details">${eventData.Detail || 'No Details'}</div>
+                                    </div>
+                                    <div class="activity-post-date-time">
+                                        <div class="activity-post-date">Activity Date : ${formatDate(eventData.ActivityDate) || 'No Date'}</div>
+                                        <div class="activity-post-time">(${formatTime(eventData.ActivityTime) || 'No Time'})</div>
+                                    </div>
+                                    <div class="activity-post-date-time">
+                                        <div class="activity-post-date">Closing Date : ${formatDate(eventData.ClosingDate) || 'No Date'}</div>
+                                        <div class="activity-post-time">(${formatTime(eventData.ClosingTime) || 'No Time'})</div>
+                                    </div>
                                         <div class="activity-comments" id="memberCount${index}">${memberJoinedCount}/${memberCount || 'N/A'}</div>
                                     </div>
                                 </div>
@@ -55,7 +77,9 @@ $(document).ready(function () {
                                     <div class="comment-input-container">
                                         <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput${index}">
                                         <div class="send-comment-button" data-activity-id="${eventData.ActivityId}" id="sendCommentButton${index}">
-                                            <img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message" width="20px">
+                                        <div class="send-comment-button-box">
+                                            <img src="send_1.png" alt="Send Message">
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
@@ -73,33 +97,54 @@ $(document).ready(function () {
                         });
 
                         // Join button functionality
-                        document.getElementById(`joinButton${index}`).addEventListener('click', function () {
-                            memberJoinedCount++;
-                            document.getElementById(`memberCount${index}`).innerHTML = `${memberJoinedCount}/${memberCount}`;
+                        $(`#joinButton${index}`).on('click', async function () {
+                            const activityId = eventData.ActivityId;
+                            const accountId = await getAccountId();
+                            const ownerId = eventData.OwnerId;
+                            await memberJoined(activityId, accountId, index);
+                        });
 
-                            if (memberJoinedCount >= memberCount) {
-                                this.disabled = true;
+                        // Show Only data-type == ActivityType
+                        $('.activity-filter-button').on('click', function () {
+                            const filterType = $(this).data('type');
+                            if (filterType === 'All') {
+                                $('.activity-post-card').show();
+                            } else {
+                                $('.activity-post-card').hide();
+                                $(`.activity-post-card[data-type="${filterType}"]`).show();
+                            }
+                            $('.activity-filter-button').removeClass('active');
+                            $(this).addClass('active');
+                        });
+
+
+                        // Check joined activities after fetching all events
+                        checkJoinedActivities(activityIds);
+
+                        //Check Joined Maximum
+                        checkJoinedMaximum(activityIds);
+
+                        //Check Status Post Closed
+                        checkStatusClosedPost(activityIds);
+
+                        // Attach click event for send comment button
+                        $('.send-comment-button').on('click', function () {
+                            const activityId = $(this).data('activity-id'); // Get activity ID
+                            const index = $(this).closest('.modal').attr('id').replace('commentModal', ''); // Get index from modal ID
+                            submitComment(activityId, index);
+                        });
+
+                        // Attach click event for closing modals
+                        $('.close-modal').on('click', function () {
+                            $(this).closest('.modal').hide();
+                        });
+
+                        // Close modal when clicking outside of it
+                        $(window).on('click', function (e) {
+                            if ($(e.target).hasClass('modal')) {
+                                $(e.target).hide();
                             }
                         });
-                    });
-
-                    // Attach click event for send comment button
-                    $('.send-comment-button').on('click', function () {
-                        const activityId = $(this).data('activity-id'); // Get activity ID
-                        const index = $(this).closest('.modal').attr('id').replace('commentModal', ''); // Get index from modal ID
-                        submitComment(activityId, index);
-                    });
-
-                    // Attach click event for closing modals
-                    $('.close-modal').on('click', function () {
-                        $(this).closest('.modal').hide();
-                    });
-
-                    // Close modal when clicking outside of it
-                    $(window).on('click', function (e) {
-                        if ($(e.target).hasClass('modal')) {
-                            $(e.target).hide();
-                        }
                     });
 
                 } else {
@@ -113,6 +158,119 @@ $(document).ready(function () {
                 $('#event-post-card').html('<p>An error occurred while fetching events.</p>');
             }
         });
+    }
+
+    async function checkJoinedMaximum(activityIds) {
+        const accountId = await getAccountId();
+        for (let i = 0; i < activityIds.length; i++) {
+            const checkJoinedMax = {
+                activity_id: parseInt(activityIds[i], 10)
+            };
+            try {
+                const response = await $.ajax({
+                    url: '/Home/JoinedMaximum',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(checkJoinedMax),
+                });
+                if (response.JoinedMax) {
+                    $(`#joinButton${i}`).text("Max")
+                        .css("background-color", "#660000")
+                        .prop("disabled", true)
+                        .css("cursor", "not-allowed");
+                }
+            } catch (error) {
+                console.error('Error checking maximum joined count:', error);
+            }
+        }
+    }
+
+    async function checkStatusClosedPost() {
+        const accountId = await getAccountId();
+        for (let i = 0; i < activityIds.length; i++) {
+            const activityId = activityIds[i];
+            const checkClosed = {
+                activity_id: parseInt(activityId, 10)
+            };
+            try {
+                const response = await $.ajax({
+                    url: '/Home/CheckStatusClosed',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(checkClosed),
+                });
+                if (response.StatusClosed) {
+                    $(`#joinButton${i}`).text("Closed")
+                        .css("background-color", "#999999")
+                        .prop("disabled", true)
+                        .css("cursor", "not-allowed");
+                }
+            } catch (error) {
+                console.error('Error checking account join status:', error);
+            }
+        }
+    }
+
+    async function checkJoinedActivities() {
+        const accountId = await getAccountId();
+        for (let i = 0; i < activityIds.length; i++) {
+            const activityId = activityIds[i];
+            const checkJoined = {
+                activity_id: parseInt(activityId, 10),
+                account_id: parseInt(accountId, 10)
+            };
+            try {
+                const response = await $.ajax({
+                    url: '/Home/Joined/Check',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(checkJoined),
+                });
+                if (response.hasJoined) {
+                    $(`#joinButton${i}`).text("Joined")
+                        .css("background-color", "#999999")
+                        .prop("disabled", true)
+                        .css("cursor", "not-allowed");
+                }
+            } catch (error) {
+                console.error('Error checking account join status:', error);
+            }
+        }
+    }
+
+    async function memberJoined(activityId, accountId, index) {
+        const joinedButton = $(`#joinButton${index}`);
+        if (joinedButton.text() === "Join") {
+            try {
+                const ActivityJoined = {
+                    activity_id: parseInt(activityId, 10),
+                    account_id: parseInt(accountId, 10)
+                };
+                console.log("Activity Joined const", ActivityJoined);
+                $.ajax({
+                    url: '/Home/Joined',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(ActivityJoined),
+                }).done(function (data) {
+                    console.log('Response:', data);
+                    let memberCount = parseInt($(`#memberCount${index}`).text().split('/')[1], 10);
+                    let memberJoinedCount = parseInt($(`#memberCount${index}`).text().split('/')[0], 10);
+                    if (memberJoinedCount < memberCount) {
+                        memberJoinedCount++;
+                        $(`#memberCount${index}`).text(`${memberJoinedCount}/${memberCount}`);
+                        $(joinedButton).text("Joined")
+                            .css("background-color", "#999999")
+                            .prop("disabled", true)
+                            .css("cursor", "not-allowed");
+                    }
+                }).fail(function (jqXHR) {
+                    alert("You have already joined this activity.");
+                });
+            } catch (error) {
+                console.error('Error checking account join status:', error);
+            }
+        }
     }
 
     // Function to load comments by activity_id

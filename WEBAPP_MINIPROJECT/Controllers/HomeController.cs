@@ -12,6 +12,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Components.Forms;
 using System;
 using WEBAPP_MINIPROJECT.Migrations;
+using WEBAPP_MINIPROJECT.Models;
+using Microsoft.Identity.Client;
 
 namespace WEBAPP_MINIPROJECT.Controllers
 {
@@ -86,7 +88,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
                     StatusClosing = a.StatusClosing
                 })
                 .ToListAsync();
-
             return Json(new { activities });
         }
 
@@ -95,7 +96,8 @@ namespace WEBAPP_MINIPROJECT.Controllers
         {
             var comments = _db.Comment
                 .Where(c => c.activity_id == activity_id)
-                .Select(c => new {
+                .Select(c => new
+                {
                     c.comment_txt,
                     c.create_at,
                     c.Account.Username,
@@ -103,6 +105,107 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 }).ToList();
 
             return Json(new { comments });
+        }
+
+        [HttpPost]
+        [Route("Home/JoinedMaximum")]
+        public async Task<IActionResult> JoinedMaximumCount([FromBody] ActivityModel request)
+        {
+            var MaxActivity = await _db.Activity
+                .FirstOrDefaultAsync(j => j.activity_id == request.activity_id && j.MemberCount == j.MemberJoinedCount);
+
+
+            if (MaxActivity != null)
+            {
+                return Ok(new { JoinedMax = true });
+            }
+
+            return Ok(new { JoinedMax = false });
+        }
+
+        [HttpPost]
+        [Route("Home/CheckStatusClosed")]
+        public async Task<IActionResult> CheckStatusClosedPost([FromBody] ActivityModel request)
+        {
+            var StatusClosing = await _db.Activity
+                .FirstOrDefaultAsync(j => j.activity_id == request.activity_id && j.StatusClosing == true);
+
+            if (StatusClosing != null)
+            {
+                return Ok(new { StatusClosed = true });
+            }
+
+            return Ok(new { StatusClosed = false });
+        }
+
+        [HttpPost]
+        [Route("Home/Joined/Check")]
+        public async Task<IActionResult> CheckJoinedActivity([FromBody] JoinActivityRequest request)
+        {
+            var joinActivity = await _db.JoinActivity
+                .FirstOrDefaultAsync(j => j.activity_id == request.activity_id && j.account_id == request.account_id);
+
+
+            if (joinActivity != null)
+            {
+                return Ok(new { hasJoined = true });
+            }
+
+            return Ok(new { hasJoined = false });
+        }
+
+        [HttpPost]
+        [Route("Home/Joined")]
+        public async Task<IActionResult> JoinedActivity([FromBody] JoinActivityRequest request)
+        {
+            Console.WriteLine("Joined action called");
+
+            try
+            {
+                var activityId = request.activity_id;
+                var accountId = request.account_id;
+
+                var joinActivity = await _db.JoinActivity
+                    .FirstOrDefaultAsync(j => j.activity_id == activityId && j.account_id == accountId);
+
+                if (joinActivity != null)
+                {
+                    return BadRequest("You have already joined this activity.");
+                }
+
+                var Joined = new JoinActivityModel
+                {
+                    activity_id = activityId,
+                    account_id = accountId,
+                    join_date = DateTime.Now
+                };
+
+                _db.JoinActivity.Add(Joined);
+                await _db.SaveChangesAsync();
+
+                var activity = await _db.Activity.FindAsync(activityId);
+                if (activity != null)
+                {
+                    activity.MemberJoinedCount++;
+                    _db.Activity.Update(activity);
+                    await _db.SaveChangesAsync();
+                }
+
+                return Ok(joinActivity);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                return StatusCode(500, "An error occurred while processing your request.");
+            }
+        }
+
+        [HttpPost]
+        [Route("Home/Selected")]
+        public IActionResult SelectedBar([FromBody] string activityType)
+        {
+            var activities = _db.Activity.Where(a => a.ActivityType == activityType).ToList();
+            return Json(activities);
         }
 
         [HttpPost]
@@ -121,13 +224,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 _db.Comment.Add(comment);
                 _db.SaveChanges();
 
-                return Ok(comment); 
+                return Ok(comment);
             }
 
             var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
             return BadRequest(string.Join(", ", errorMessage));
         }
-
 
         [HttpPost]
         [Route("Home/Myposts")]
