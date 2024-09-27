@@ -176,7 +176,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var notification = new NotificationModel
             {
                 NotiType = "PostDeleted",
-                Message = $"{ownerUsername} has deleted the {activityTitle} post.",
+                Message = $"{ownerUsername} has deleted the {activity.Title} post.",
                 CreateAt = DateTime.Now,
                 ActivityId = activity.activity_id
             };
