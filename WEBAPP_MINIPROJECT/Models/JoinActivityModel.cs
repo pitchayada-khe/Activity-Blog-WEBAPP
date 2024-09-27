@@ -18,7 +18,7 @@ namespace WEBAPP_MINIPROJECT.Models
         [ForeignKey("Account")]
         public int account_id { get; set; }
 
-        public DateTime join_date { get; set; }
+        //public DateTime join_date { get; set; }
 
         // Navigation properties
         public virtual ActivityModel Activity { get; set; }
@@ -30,6 +30,6 @@ namespace WEBAPP_MINIPROJECT.Models
         public int join_id { get; set; }
         public int activity_id { get; set; }
         public int account_id { get; set; }
-        public DateTime join_date { get; set; }
+        //public DateTime join_date { get; set; }
     }
 }

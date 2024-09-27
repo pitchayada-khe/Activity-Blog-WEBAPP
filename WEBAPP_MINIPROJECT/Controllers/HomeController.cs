@@ -177,7 +177,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 {
                     activity_id = activityId,
                     account_id = accountId,
-                    join_date = DateTime.Now
+                    //join_date = DateTime.Now
                 };
 
                 _db.JoinActivity.Add(Joined);
