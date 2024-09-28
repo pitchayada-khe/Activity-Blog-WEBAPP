@@ -1,25 +1,20 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WEBAPP_MINIPROJECT.Models
 {
     public class ChatGroupModel
     {
-        //[Key]
-        //public int group_id { get; set; }
+        public int chatgroup_id { get; set; }
 
-        //[Required]
-        //[StringLength(255)]
-        //public string group_name { get; set; }
+        [Required]
+        [ForeignKey("Activity")]
+        public int activity_id { get; set; }
 
-        //public DateTime? create_at { get; set; }
+        public virtual ICollection<ChatMessageModel> ChatMessage { get; set; }
+        public virtual ICollection<ChatGroupMemberModel> ChatGroupMember { get; set; }
 
-        //public ChatGroupModel() { }
-
-        //public ChatGroupModel(string group_name, DateTime create_at)
-        //{
-        //    group_name = group_name;
-        //    create_at = create_at;
-        //}
+        public virtual ActivityModel Activity { get; set; }
     }
 }

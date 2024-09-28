@@ -130,7 +130,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var notification = new NotificationModel
             {
                 NotiType = "PostClosed",
-                Message = $"{activity.Account.Username} has closed the {activity.Title} post.",
+                Message = $"{activity.Account.Username} has closed and created chat group the {activity.Title} post.",
                 CreateAt = DateTime.Now,
                 ActivityId = activity.activity_id
             };
@@ -143,6 +143,38 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 .Select(ja => ja.account_id)
                 .ToListAsync();
 
+            // create group chat
+            var chatGroup = new ChatGroupModel
+            {
+                activity_id = activity.activity_id
+            };
+
+            _db.ChatGroup.Add(chatGroup);
+            await _db.SaveChangesAsync();
+
+            // add members to ChatGroupMember
+
+            var ownerChatGroupMember = new ChatGroupMemberModel
+            {
+                chatgroup_id = chatGroup.chatgroup_id,
+                account_id = activity.Account.account_id
+            };
+            _db.ChatGroupMember.Add(ownerChatGroupMember);
+
+            foreach (var participantId in participantIds.Distinct())
+            {
+                var chatGroupMember = new ChatGroupMemberModel
+                {
+                    chatgroup_id = chatGroup.chatgroup_id,
+                    account_id = participantId
+                };
+
+                _db.ChatGroupMember.Add(chatGroupMember);
+            }
+
+            await _db.SaveChangesAsync();
+
+            // send noti to all member
             foreach (var participantId in participantIds.Distinct())
             {
                 var notiRecipient = new NotiRecipientModel
@@ -184,6 +216,28 @@ namespace WEBAPP_MINIPROJECT.Controllers
             _db.Notification.Add(notification);
             await _db.SaveChangesAsync();
 
+            // check if a chat group exsits
+            var chatGroup = await _db.ChatGroup
+                .FirstOrDefaultAsync(cg => cg.activity_id == activity.activity_id);
+
+            NotificationModel groupNotification = null;
+
+            if (chatGroup != null)
+            {
+                groupNotification = new NotificationModel
+                {
+                    NotiType = "GroupChatDeleted",
+                    Message = $"{ownerUsername} has deleted the group chat {activity.Title}.",
+                    CreateAt = DateTime.Now,
+                    ActivityId = activity.activity_id
+                };
+
+                _db.Notification.Add(groupNotification);
+                await _db.SaveChangesAsync();
+
+                _db.ChatGroup.Remove(chatGroup);
+            }
+
             var participantIds = await _db.JoinActivity
                 .Where(ja => ja.activity_id == id)
                 .Select(ja => ja.account_id)
@@ -198,6 +252,16 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 };
 
                 _db.NotiRecipient.Add(notiRecipient);
+
+                if (groupNotification != null)
+                {
+                    var groupNotiRecipient = new NotiRecipientModel
+                    {
+                        NotiId = groupNotification.NotiId,
+                        AccountId = participantId
+                    };
+                    _db.NotiRecipient.Add(groupNotiRecipient);
+                }
             }
 
             var notifications = await _db.Notification
@@ -255,6 +319,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
             if (activity != null)
             {
                 activity.MemberJoinedCount--;
+                _db.Activity.Update(activity);
+            }
+
+            if (activity.MemberJoinedCount < activity.MemberCount && activity.StatusClosing)
+            {
+                activity.StatusClosing = false;
                 _db.Activity.Update(activity);
             }
 

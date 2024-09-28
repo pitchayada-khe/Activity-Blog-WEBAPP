@@ -15,8 +15,11 @@ namespace WEBAPP_MINIPROJECT.Models
         [ForeignKey("Account")]
         [Column("account_id")]
         public int account_id { get; set; }
+
         public virtual AccountModel Account { get; set; }
+        public virtual ChatGroupModel ChatGroup { get; set; }
         public virtual ICollection<CommentModel> Comment { get; set; }
+        //public virtual ICollection<ChatGroupModel> ChatGroup { get; set; }
 
         [Required]
         [Column("title")]
@@ -55,24 +58,24 @@ namespace WEBAPP_MINIPROJECT.Models
 
         public ActivityModel() { }
 
-        public ActivityModel(string title, string detail, string username, string profileImg, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount, bool statusClosing)
-        {
-            Title = title;
-            Detail = detail;
-            ActivityDate = activityDate;
-            ActivityTime = activityTime;
-            ClosingDate = closingDate;
-            ClosingTime = closingTime;
-            MemberCount = memberCount;
-            MemberJoinedCount = memberJoinedCount;
-            ActivityType = activityType;
-            StatusClosing = statusClosing;
-        }
+        //public ActivityModel(string title, string detail, string username, string profileImg, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount, bool statusClosing)
+        //{
+        //    Title = title;
+        //    Detail = detail;
+        //    ActivityDate = activityDate;
+        //    ActivityTime = activityTime;
+        //    ClosingDate = closingDate;
+        //    ClosingTime = closingTime;
+        //    MemberCount = memberCount;
+        //    MemberJoinedCount = memberJoinedCount;
+        //    ActivityType = activityType;
+        //    StatusClosing = statusClosing;
+        //}
 
-        public class ActivityWrapper
-        {
-            public List<ActivityModel> Activity { get; set; }
-        }
+        //public class ActivityWrapper
+        //{
+        //    public List<ActivityModel> Activity { get; set; }
+        //}
     }
 
     public class ActivityRequest
