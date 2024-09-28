@@ -216,6 +216,28 @@ namespace WEBAPP_MINIPROJECT.Controllers
             _db.Notification.Add(notification);
             await _db.SaveChangesAsync();
 
+            // check if a chat group exsits
+            var chatGroup = await _db.ChatGroup
+                .FirstOrDefaultAsync(cg => cg.activity_id == activity.activity_id);
+
+            NotificationModel groupNotification = null;
+
+            if (chatGroup != null)
+            {
+                groupNotification = new NotificationModel
+                {
+                    NotiType = "GroupChatDeleted",
+                    Message = $"{ownerUsername} has deleted the group chat {activity.Title}.",
+                    CreateAt = DateTime.Now,
+                    ActivityId = activity.activity_id
+                };
+
+                _db.Notification.Add(groupNotification);
+                await _db.SaveChangesAsync();
+
+                _db.ChatGroup.Remove(chatGroup);
+            }
+
             var participantIds = await _db.JoinActivity
                 .Where(ja => ja.activity_id == id)
                 .Select(ja => ja.account_id)
@@ -230,6 +252,16 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 };
 
                 _db.NotiRecipient.Add(notiRecipient);
+
+                if (groupNotification != null)
+                {
+                    var groupNotiRecipient = new NotiRecipientModel
+                    {
+                        NotiId = groupNotification.NotiId,
+                        AccountId = participantId
+                    };
+                    _db.NotiRecipient.Add(groupNotiRecipient);
+                }
             }
 
             var notifications = await _db.Notification
