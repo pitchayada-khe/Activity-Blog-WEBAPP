@@ -3,23 +3,57 @@ var modal = document.getElementById("notification-modal");
 var btn = document.getElementById("notification-btn");
 var closeBtn = document.getElementsByClassName("notification-close")[0];
 
+// Variable to track the modal state
+var isModalOpen = false;
+
 // Open the modal when the button is clicked
 btn.onclick = function (event) {
     event.preventDefault(); // Prevent default link behavior
-    modal.style.display = "flex"; // Show modal with flex to center it
+    if (!isModalOpen) { // Check if the modal is not already open
+        fetch('/Notification/UserNotifications')
+            .then(response => response.json())
+            .then(notifications => {
+                const notificationList = document.querySelector('.notification-list');
+                notificationList.innerHTML = ''; // Clear existing notifications
+
+                notifications.forEach(notification => {
+                    console.log('info', notification)
+                    const li = document.createElement('li');
+                    li.classList.add('notification-list-item');
+                    li.innerHTML = `
+                        <div class="notification-avatar">
+                            <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
+                        </div>
+                        <div class="notification-text">
+                            <p><strong>${notification.Message}</strong></p>
+                            <span class="notification-time">${notification.TimeAgo}</span>
+                        </div>
+                    `;
+                    notificationList.appendChild(li); // Append new notification
+                });
+
+                modal.style.display = "flex"; // Show modal with flex to center it
+                isModalOpen = true; // Set the modal state to open
+            })
+            .catch(error => console.error('Error fetching notifications:', error));
+    }
 };
 
 // Close the modal when the 'x' is clicked
 closeBtn.onclick = function () {
     modal.style.display = "none"; // Hide modal
+    isModalOpen = false; // Set the modal state to closed
 };
 
 // Close the modal when clicking outside the modal content
 window.onclick = function (event) {
     if (event.target == modal) {
-        modal.style.display = "none";
+        modal.style.display = "none"; // Hide modal
+        isModalOpen = false; // Set the modal state to closed
     }
 };
+
+// Profile dropdown functionality
 document.getElementById('profile').addEventListener('click', function () {
     var dropdown = document.getElementById('dropdown');
     dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';

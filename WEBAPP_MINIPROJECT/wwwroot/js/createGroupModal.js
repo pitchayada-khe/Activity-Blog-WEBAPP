@@ -33,13 +33,13 @@
         group1: `
         <div class="chat-header">
             <a>
-                <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 1" class="group-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 1" class="group-icon">
                 <div class="chat-span">
                     <span>กลุ่ม1</span>
                 </div>
             </a>
             <button id="userIconButton" class="user-icon-button">
-                <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="User Icon" class="user-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
             </button>
         </div>
         <div class="chat-body">
@@ -51,11 +51,9 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
             <div class="sendMessage">
                 <span>สวัสดีจ้า</span>
@@ -69,17 +67,13 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
         </div>
         </div>
@@ -91,13 +85,13 @@
         group2: `
         <div class="chat-header">
             <a>
-                <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 2" class="group-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 2" class="group-icon">
                 <div class="chat-span">
                     <span>กลุ่ม2</span>
                 </div>
             </a>
             <button id="userIconButton" class="user-icon-button">
-                <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="User Icon" class="user-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
             </button>
         </div>
         <div class="chat-body">
@@ -109,11 +103,9 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
             <div class="sendMessage">
                 <span>สวัสดีจ้า</span>
@@ -127,17 +119,13 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
         </div>
         </div>
@@ -149,13 +137,13 @@
         group3: `
         <div class="chat-header">
             <a>
-                <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 3" class="group-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 3" class="group-icon">
                 <div class="chat-span">
                     <span>กลุ่ม3</span>
                 </div>
             </a>
             <button id="userIconButton" class="user-icon-button">
-                <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="User Icon" class="user-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
             </button>
         </div>
         <div class="chat-body">
@@ -167,11 +155,9 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
             <div class="sendMessage">
                 <span>สวัสดีจ้า</span>
@@ -185,17 +171,13 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
         </div>
         </div>
@@ -207,13 +189,13 @@
         group4: `
         <div class="chat-header">
             <a>
-                <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 4" class="group-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 4" class="group-icon">
                 <div class="chat-span">
                     <span>กลุ่ม4</span>
                 </div>
             </a>
             <button id="userIconButton" class="user-icon-button">
-                <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="User Icon" class="user-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
             </button>
         </div>
         <div class="chat-body">
@@ -225,11 +207,9 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
             <div class="sendMessage">
                 <span>สวัสดีจ้า</span>
@@ -243,17 +223,13 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
         </div>
         </div>
@@ -265,13 +241,13 @@
         group5: `
         <div class="chat-header">
             <a>
-                <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Group 5" class="group-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 5" class="group-icon">
                 <div class="chat-span">
                     <span>กลุ่ม5</span>
                 </div>
             </a>
             <button id="userIconButton" class="user-icon-button">
-                <img src="https://cdn-icons-png.flaticon.com/512/681/681494.png" alt="User Icon" class="user-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
             </button>
         </div>
         <div class="chat-body">
@@ -283,11 +259,9 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
             <div class="sendMessage">
                 <span>สวัสดีจ้า</span>
@@ -301,17 +275,13 @@
                 <span>สวัสดีจ้า</span>
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
-            <div class="receiveMessage">
+             <div class="receiveMessage">
                 <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                <div class="receiveMessage2">
-                    <img src="https://th.bing.com/th/id/OIP.sTDtIV52rW8l3aQ71eo72QHaEo?rs=1&pid=ImgDetMain" alt="Image">
-                </div>
+                <span>สวัสดีฮะ</span>
             </div>
         </div>
         </div>

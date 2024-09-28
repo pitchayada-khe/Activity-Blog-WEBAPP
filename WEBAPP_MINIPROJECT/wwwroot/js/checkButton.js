@@ -1,4 +1,4 @@
-﻿
+
 document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         const posts = document.querySelectorAll('.post-card');
@@ -23,9 +23,9 @@ document.addEventListener("DOMContentLoaded", function () {
 function confirmDelete(event) {
     if (!confirm("Are you sure you want to delete this post?")) {
         event.preventDefault();
-        return false;
+        return false; 
     }
-    return true;
+    return true; 
 }
 
 // check unjoin activity
@@ -37,3 +37,35 @@ function confirmUnjoin(event) {
     return true;
 }
 
+
+document.addEventListener('DOMContentLoaded', function () {
+    const mypostButton = document.getElementById('mypostButton');
+    const activityButton = document.getElementById('activityButton');
+
+    const postColumn = document.querySelector('.post-column');
+    const activityColumn = document.querySelector('.activity-column');
+
+    mypostButton.addEventListener('click', function () {
+        // Show Mypost content and hide Activity content
+        postColumn.classList.add('active');
+        postColumn.classList.remove('inactive');
+        activityColumn.classList.add('inactive');
+        activityColumn.classList.remove('active');
+
+        // Update button active states
+        mypostButton.classList.add('active');
+        activityButton.classList.remove('active');
+    });
+
+    activityButton.addEventListener('click', function () {
+        // Show Activity content and hide Mypost content
+        activityColumn.classList.add('active');
+        activityColumn.classList.remove('inactive');
+        postColumn.classList.add('inactive');
+        postColumn.classList.remove('active');
+
+        // Update button active states
+        activityButton.classList.add('active');
+        mypostButton.classList.remove('active');
+    });
+});
