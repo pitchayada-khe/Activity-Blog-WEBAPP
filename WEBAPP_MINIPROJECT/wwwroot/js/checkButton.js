@@ -1,4 +1,4 @@
-﻿
+
 document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         const posts = document.querySelectorAll('.post-card');
