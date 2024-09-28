@@ -60,6 +60,10 @@ namespace WEBAPP_MINIPROJECT.Database
                 .HasForeignKey(n => n.ActivityId)
                 .OnDelete(DeleteBehavior.SetNull);
 
+            modelBuilder.Entity<ActivityModel>()
+                .ToTable("Activity")  // Ensure this is the correct table name
+                .HasKey(a => a.activity_id);
+
             // config notirecipient
             modelBuilder.Entity<NotiRecipientModel>()
                .HasKey(nr => nr.NotiReciptId);

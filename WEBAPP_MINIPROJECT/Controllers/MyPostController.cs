@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using System.Security.Claims;
@@ -218,7 +218,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
             if (comments.Any())
             {
-                _db.Comment.RemoveRange(comments); // ลบ Comments
+                _db.Comment.RemoveRange(comments);
             }
 
             var joinActivities = await _db.JoinActivity
@@ -302,11 +302,11 @@ namespace WEBAPP_MINIPROJECT.Controllers
             {
                 _db.JoinActivity.Remove(joinActivity);
 
-                if (activity != null)
-                {
-                    activity.MemberJoinedCount--;
-                    _db.Activity.Update(activity);
-                }
+                //if (activity != null)
+                //{
+                   // activity.MemberJoinedCount--;
+                    //_db.Activity.Update(activity);
+                //}
 
                 await _db.SaveChangesAsync();
             }

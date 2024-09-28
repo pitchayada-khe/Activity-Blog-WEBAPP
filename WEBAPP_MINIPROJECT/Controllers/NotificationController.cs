@@ -24,7 +24,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
         {
             if (ModelState.IsValid)
             {
-                notification.CreateAt = DateTime.Now; 
+                notification.CreateAt = DateTime.Now;
                 _db.Notification.Add(notification);
                 await _db.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));

@@ -39,17 +39,17 @@
                 </div>
 
                 <div class="activity-post-title">Title</div>
-                <input type="text" id="title" name="title" placeholder="Title" class="activity-input-title">
+                <input type="text" id="title" name="title" placeholder="Title" class="activity-input-title" required>
 
                 <div class="activity-post-title">Detail</div>
-                <textarea id="detail" name="detail" placeholder="Detail" class="activity-input-detail"></textarea>
+                <textarea id="detail" name="detail" placeholder="Detail" class="activity-input-detail" required></textarea>
 
                 <!-- Activity Day section -->
                 <label for="activity-date">Activity Day</label>
                 <div class="activity-date-time-row">
                     <div class="activity-date-container">
-                        <input type="date" id="activityDate" name="activityDate" class="activity-input-date">
-                        <input type="time" id="activityTime" name="activityTime" class="activity-input-time">
+                        <input type="date" id="activityDate" name="activityDate" class="activity-input-date" required>
+                        <input type="time" id="activityTime" name="activityTime" class="activity-input-time" required>
                     </div>
                 </div>
 
@@ -57,8 +57,8 @@
                 <label for="closing-date">Closing Date</label>
                 <div class="activity-date-time-row">
                     <div class="closing-date-container">
-                        <input type="date" id="closingDate" name="closingDate" class="activity-input-date">
-                        <input type="time" id="closingTime" name="closingTime" class="activity-input-time">
+                        <input type="date" id="closingDate" name="closingDate" class="activity-input-date" required>
+                        <input type="time" id="closingTime" name="closingTime" class="activity-input-time" required>
                     </div>
                 </div>
 
@@ -79,11 +79,11 @@
         <!-- Right Section: Posts List -->
         <div class="activity-right-section">
             <div class="activity-filters" name="ActivityType">
-                <button class="activity-filter-button">All</button>
-                <button class="activity-filter-button">Study</button>
-                <button class="activity-filter-button">Sport</button>
-                <button class="activity-filter-button">Hangout</button>
-                <button class="activity-filter-button">Game</button>
+                <button class="activity-filter-button" data-type="All">All</button>
+                <button class="activity-filter-button" data-type="Study">Study</button>
+                <button class="activity-filter-button" data-type="Sport">Sport</button>
+                <button class="activity-filter-button" data-type="Hangout">Hangout</button>
+                <button class="activity-filter-button" data-type="Game">Game</button>
             </div>
 
             <!-- Ajax post card here -->
@@ -104,6 +104,17 @@
 
         document.getElementById("activityDate").setAttribute("min", today);
         document.getElementById("closingDate").setAttribute("min", today);
+
+        document.querySelectorAll('.activity-filter-button').forEach(button => {
+            button.addEventListener('click', function () {
+                // ลบคลาส active จากทุกปุ่ม
+                document.querySelectorAll('.activity-filter-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                // เพิ่มคลาส active ให้กับปุ่มที่ถูกคลิก
+                this.classList.add('active');
+            });
+        });
     </script>
 </body>
 </html>

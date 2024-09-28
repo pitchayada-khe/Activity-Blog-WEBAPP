@@ -80,8 +80,8 @@
                             </div>
 
                             <div class="modal-group-footer" style="margin-top: 14px; display: flex; justify-content: flex-end; ">
-                                <a href="#" id="create-group-close-btn" class="create-group-btn" style="background-color:red;color:white;border:0; margin-right: 5px">Close</a>
-                                <a href="#" id="create-group-submit-btn" class="create-group-btn" style="background-color:limegreen;color:white;border:0;">Add Member</a>
+                                <a href="#" id="create-group-close-btn" class="create-group-btn-close" style="border:0; margin-right: 5px; font-size:12px;">Close</a>
+                                <a href="#" id="create-group-submit-btn" class="create-group-btn-add" style="border:0; font-size:12px;">Add Member</a>
                             </div>
                         </div>
                     </div>
@@ -109,8 +109,8 @@
                                 </ul>
                             </div>
                             <div class="modal-group-footer" style="margin-top: 14px;">
-                                <a href="#" id="new-member-close-btn" class="create-group-btn" style="background-color:red;color:white;border:0; margin-right: 5px">Close</a>
-                                <a href="#" id="new-member-add-btn" class="create-group-btn" style="background-color:limegreen;color:white;border:0;">Add</a>
+                                <a href="#" id="new-member-close-btn" class="create-group-btn-close" style="border:0; margin-right: 5px; font-size:12px;">Close</a>
+                                <a href="#" id="new-member-add-btn" class="create-group-btn-add" style="border:0; font-size:12px;">Add</a>
                             </div>
                         </div>
                     </div>
@@ -156,7 +156,27 @@
             </section>
         </div>
     </div>
+    <script>
+        const groupItems = document.querySelectorAll('.sidebar .group-item');
 
+        document.addEventListener('DOMContentLoaded', function () {
+            // เลือกทุกกลุ่มไอเท็ม
+            const groupItems = document.querySelectorAll('.group-item');
+
+            // ฟังก์ชันสำหรับการจัดการการคลิก
+            groupItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    // ลบคลาส 'active' จากไอเท็มอื่น ๆ
+                    groupItems.forEach(i => i.classList.remove('active'));
+
+                    // เพิ่มคลาส 'active' ให้กับไอเท็มที่ถูกเลือก
+                    this.classList.add('active');
+                });
+            });
+        });
+
+
+    </script>
     <script src="~/js/createGroupModal.js"></script>
     <script src="~/js/chat.js"></script>
 </body>

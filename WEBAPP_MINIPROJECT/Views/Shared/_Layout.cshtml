@@ -4,26 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WEBAPP_MINIPROJECT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/css/navbar.css" />
     <link rel="stylesheet" href="~/css/modal.css?t=<%= DateTime.Now.Ticks %>" />
 </head>
 <body>
     <div class="navbar">
         <div class="navbar-left">
-            <a href="@Url.Action("Index", "Home")">
+            <a href="@Url.Action("Index", "Home")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")">
                 <img src="https://cdn-icons-png.flaticon.com/512/609/609803.png" alt="Home" width="20">Home
             </a>
-            <a href="#" id="notification-btn">
-                <img src="https://cdn-icons-png.flaticon.com/512/1827/1827314.png" alt="Notifications" width="20">
-                Notifications
+            <a href="#" id="notification-btn" class="@(ViewContext.RouteData.Values["action"].ToString() == "Notifications" ? "active" : "")">
+                <img src="https://cdn-icons-png.flaticon.com/512/1827/1827314.png" alt="Notifications" width="20">Notifications
             </a>
-            <a href="@Url.Action("ChatPage", "Chat")">
+            <a href="@Url.Action("ChatPage", "Chat")" class="@(ViewContext.RouteData.Values["action"].ToString() == "ChatPage" && ViewContext.RouteData.Values["controller"].ToString() == "Chat" ? "active" : "")">
                 <img src="https://cdn-icons-png.flaticon.com/512/1626/1626317.png" alt="Chat" width="20">Chat
             </a>
-            <a href="@Url.Action("MyPostPage", "MyPost")">
+            <a href="@Url.Action("MyPostPage", "MyPost")" class="@(ViewContext.RouteData.Values["action"].ToString() == "MyPostPage" && ViewContext.RouteData.Values["controller"].ToString() == "MyPost" ? "active" : "")">
                 <img src="https://cdn-icons-png.flaticon.com/512/889/889648.png" alt="My Post" width="20">My Post
             </a>
         </div>
+
         <div class="navbar-right">
 
             <div class="profile-container">

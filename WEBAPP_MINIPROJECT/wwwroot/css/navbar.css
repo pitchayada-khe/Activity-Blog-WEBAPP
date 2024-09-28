@@ -6,24 +6,10 @@
     padding: 20px 40px; /* เพิ่ม padding เพื่อสร้างพื้นที่ระหว่างเนื้อหา */
     border-radius: 15px; /* มุมโค้งมนมากขึ้น */
     font-family: 'Poppins', sans-serif; /* ใช้ฟอนต์ Poppins เพื่อความทันสมัยและดูสะอาด */
-    background: linear-gradient(135deg, #206A5D 0%, #1F4068 100%);
+    background-color: #206A5D;
     animation: animatedGradient 8s ease infinite; /* ใช้แอนิเมชันที่ทำให้สีเคลื่อนไหว */
     background-size: 400% 400%; /* ทำให้การเปลี่ยนสีแสดงผลชัดขึ้น */
-}
-
-/* คีย์เฟรมสำหรับการเคลื่อนไหวของพื้นหลัง */
-@keyframes animatedGradient {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
+    font-family: 'Kanit', sans-serif; /* Apply Kanit font globally */
 }
 
 .navbar-left {
@@ -51,15 +37,22 @@
     justify-content: center;
     width: 130px; /* กำหนดขนาดคงที่ */
     height: 45px;
-    background-color: rgba(255, 255, 255, 0.2); /* ใช้สีขาวโปร่งแสง */
+    background-color: rgba(255, 255, 255, 0.3); /* ใช้สีขาวโปร่งแสง */
     border-radius: 12px;
     transition: all 0.3s ease; /* เพิ่มเอฟเฟกต์การเคลื่อนไหว */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
 }
+
+    .navbar-left a.active {
+        background-color: rgba(255, 255, 255, 0.5); /* A different background color */
+        color: #fff; /* Keep the text color white */
+        border: 2px solid #fff; /* Optional: A border to indicate active state */
+    }
 
     /* เอฟเฟกต์ hover */
     .navbar-left a:hover {
-        background-color: rgba(255, 255, 255, 0.3);
+        background-color: rgba(255, 255, 255, 0.4);
         color: #fff;
         transform: scale(1.05); /* ขยายขนาดเล็กน้อยเมื่อ hover */
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* เพิ่มเงาให้ชัดเจนขึ้นเมื่อ hover */
@@ -148,3 +141,8 @@
                     color: #fff;
                     border-radius: 5px;
                 }
+
+
+
+
+

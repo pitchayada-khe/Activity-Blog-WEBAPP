@@ -2,7 +2,7 @@
 
 body, html {
     overflow: hidden;
-    background-color: #E0F2F1;
+    background-color: #fff;
     font-family: 'Kanit', sans-serif; /* Change the default font for the whole page */
 }
 
@@ -57,7 +57,7 @@ body, html {
 .activity-left-section {
     width: 50%;
     border: 1px solid #ddd; /* ¡ÃÍº¢Íº¢Í§´éÒ¹¢ÇÒ */
-    background-color: #fff;
+    background-color: #EBECF1;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -87,7 +87,7 @@ body, html {
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    background-color: #fff;
+    background-color: #EBECF1;
     overflow-y: auto; /* ·ÓãËéÁÕ scroll bar á¹ÇµÑé§àÁ×èÍà¹×éÍËÒà¡Ô¹¾×é¹·Õè */
     margin-right: 5px;
     height: 80vh; /* ¤ÇÒÁÊÙ§ÊÙ§ÊØ´¢Í§ section (»ÃÑºµÒÁ·ÕèµéÍ§¡ÒÃ) */
@@ -214,7 +214,7 @@ body, html {
 
 /* Button Styling */
 .activity-button {
-    background-color: #32624f;
+    background-color: #206A5D;
     color: white;
     padding: 10px;
     border: none;
@@ -231,6 +231,10 @@ body, html {
         transform: scale(1.05);
     }
 
+.activity-filter-button.active {
+    background-color: #1F4068; /* สีพื้นหลังของปุ่มที่ถูกเลือก */
+    transform: scale(1.05); /* เพิ่มขนาดเมื่อถูกเลือก */
+}
 /* Filters and Post Card */
 .activity-filters {
     display: flex;
@@ -240,7 +244,7 @@ body, html {
 }
 
 .activity-filter-button {
-    background-color: #32624f;
+    background-color: #9F8772;
     color: white;
     padding: 10px;
     border: none;
@@ -260,10 +264,25 @@ body, html {
         background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍªÕé»ØèÁ */
     }
 
+    .activity-select-type select.active {
+        background-color: #1F4068; /* Active background color */
+        color: white; /* Active text color */
+        border: 2px solid #9F8772; /* Active border */
+    }
+
+    /* Additional styles to maintain consistency */
+    .activity-select-type select {
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc; /* Default border */
+        border-radius: 5px;
+        transition: background-color 0.3s, border 0.3s; /* Smooth transition */
+    }
+
 .activity-post-card {
     background-color: white;
     padding: 40px; /* เพิ่ม padding */
-    margin-top: 50px;
+    margin-top: 70px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: relative;
@@ -324,7 +343,7 @@ body, html {
 }
 
 .activity-join-button {
-    background-color: #32624f;
+    background-color: #206A5D;
     color: white;
     padding: 8px;
     border: none;
@@ -336,6 +355,7 @@ body, html {
     right: 52px; /* ·ÓãËé»ØèÁÂ×è¹ÍÍ¡ä»´éÒ¹¢ÇÒ¢Í§¡ÃÍºâ¾Êµì */
     transform: translate(50%, -50%); /* ÂéÒÂ»ØèÁä»·ÕèÁØÁ¢ÇÒº¹ */
     z-index: 10;
+    font-weight: bold;
 }
 
     .activity-join-button:hover {
@@ -374,7 +394,7 @@ body, html {
 
 
 .activity-comment-section {
-    background-color: white;
+    background-color: #9F8772;
     padding: 20px;
     margin-bottom: 5px;
     border-radius: 10px;
@@ -384,6 +404,7 @@ body, html {
     text-align: center;
     font-size: 16px;
     font-weight: bold;
+    color:white;
 }
     /* Hover effect for comment button */
     .activity-comment-section:hover {
@@ -447,12 +468,13 @@ body, html {
         overflow-y: auto; /* ให้มีการเลื่อนเมื่อเนื้อหาเกิน */
         padding: 20px; /* เพิ่ม padding ให้น้อยลง */
         box-sizing: border-box; /* ทำให้ padding ไม่ส่งผลต่อความกว้าง */
+        
     }
 
 
     /* Style for the dropdown toggle button */
     .dropdown-toggle {
-        background-color: #32624f;
+        background-color: #206A5D;
         color: white;
         padding: 20px 20px;
         cursor: pointer;
