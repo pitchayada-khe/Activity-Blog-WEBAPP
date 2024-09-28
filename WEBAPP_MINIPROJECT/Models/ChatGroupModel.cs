@@ -1,19 +1,20 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WEBAPP_MINIPROJECT.Models
 {
     public class ChatGroupModel
     {
         public int chatgroup_id { get; set; }
+
+        [Required]
+        [ForeignKey("Activity")]
         public int activity_id { get; set; }
 
-        // Navigation property for related ChatMessages
-        public virtual ICollection<ChatMessageModel> ChatMessages { get; set; }
+        public virtual ICollection<ChatMessageModel> ChatMessage { get; set; }
+        public virtual ICollection<ChatGroupMemberModel> ChatGroupMember { get; set; }
 
-        // Navigation property for related ChatGroupMembers
-        public virtual ICollection<ChatGroupMemberModel> ChatGroupMembers { get; set; }
-
-        // Navigation property to related Activity
         public virtual ActivityModel Activity { get; set; }
     }
 }

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
+using Microsoft.Extensions.Options;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using WEBAPP_MINIPROJECT.Migrations;
@@ -64,7 +65,7 @@ namespace WEBAPP_MINIPROJECT.Database
                 .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<ActivityModel>()
-                .ToTable("Activity")  // Ensure this is the correct table name
+                .ToTable("Activity") 
                 .HasKey(a => a.activity_id);
 
             // config notirecipient
@@ -75,13 +76,13 @@ namespace WEBAPP_MINIPROJECT.Database
                 .HasOne(nr => nr.Notification)
                 .WithMany()
                 .HasForeignKey(nr => nr.NotiId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if Notification is deleted
+                .OnDelete(DeleteBehavior.Cascade); 
 
             modelBuilder.Entity<NotiRecipientModel>()
                 .HasOne(nr => nr.Account)
-                .WithMany() // Assuming no navigation property back to NotiRecipientModel in AccountModel
+                .WithMany() 
                 .HasForeignKey(nr => nr.AccountId)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if Account is deleted
+                .OnDelete(DeleteBehavior.Cascade); 
 
             // config ChatGroup
             modelBuilder.Entity<ChatGroupModel>()
@@ -89,8 +90,20 @@ namespace WEBAPP_MINIPROJECT.Database
 
             modelBuilder.Entity<ChatGroupModel>()
                 .HasOne(cg => cg.Activity)
-                .WithMany()
-                .HasForeignKey(cg => cg.activity_id)
+                .WithOne(a => a.ChatGroup) 
+                .HasForeignKey<ChatGroupModel>(cg => cg.activity_id)
+                .OnDelete(DeleteBehavior.Cascade); 
+
+            modelBuilder.Entity<ChatGroupModel>()
+                .HasMany(cg => cg.ChatGroupMember)
+                .WithOne(cgm => cgm.ChatGroup)
+                .HasForeignKey(cgm => cgm.chatgroup_id)
+                .OnDelete(DeleteBehavior.Cascade); 
+
+            modelBuilder.Entity<ChatGroupModel>()
+                .HasMany(cg => cg.ChatMessage)
+                .WithOne(cm => cm.ChatGroup)
+                .HasForeignKey(cm => cm.chatgroup_id)
                 .OnDelete(DeleteBehavior.Cascade);
 
             // config ChatGroupMember
@@ -99,13 +112,13 @@ namespace WEBAPP_MINIPROJECT.Database
 
             modelBuilder.Entity<ChatGroupMemberModel>()
                 .HasOne(cgm => cgm.ChatGroup)
-                .WithMany()
+                .WithMany(cg => cg.ChatGroupMember)
                 .HasForeignKey(cgm => cgm.chatgroup_id)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if ChatGroup is deleted
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<ChatGroupMemberModel>()
                 .HasOne(cgm => cgm.Account)
-                .WithMany()
+                .WithMany(a => a.ChatGroupMember)
                 .HasForeignKey(cgm => cgm.account_id)
                 .OnDelete(DeleteBehavior.Cascade);
 
@@ -115,17 +128,18 @@ namespace WEBAPP_MINIPROJECT.Database
 
             modelBuilder.Entity<ChatMessageModel>()
                 .HasOne(cm => cm.ChatGroup)
-                .WithMany() // Assuming no navigation property back to ChatMessage in ChatGroupModel
+                .WithMany(cg => cg.ChatMessage)
                 .HasForeignKey(cm => cm.chatgroup_id)
-                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if ChatGroup is deleted
+                .OnDelete(DeleteBehavior.Cascade); 
 
             modelBuilder.Entity<ChatMessageModel>()
                 .HasOne(cm => cm.Account)
-                .WithMany() // Assuming no navigation property back to ChatMessage in AccountModel
+                .WithMany(a => a.ChatMessage)
                 .HasForeignKey(cm => cm.account_id)
                 .OnDelete(DeleteBehavior.Cascade);
 
             base.OnModelCreating(modelBuilder);
         }
+
     }
 }

@@ -20,8 +20,10 @@ namespace WEBAPP_MINIPROJECT.Models
         public string ProfileImg { get; set; }
 
 
-        public virtual ICollection<ActivityModel> Activity { get; set; } = new List<ActivityModel>();
+        public virtual ICollection<ActivityModel> Activity { get; set; }
         public virtual ICollection<CommentModel> Comment { get; set; }
+        public virtual ICollection<ChatMessageModel> ChatMessage { get; set; }
+        public virtual ICollection<ChatGroupMemberModel> ChatGroupMember { get; set; }
 
 
         public AccountModel() { }

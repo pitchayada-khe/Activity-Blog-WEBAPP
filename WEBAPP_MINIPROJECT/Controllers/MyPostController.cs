@@ -130,7 +130,7 @@ namespace WEBAPP_MINIPROJECT.Controllers
             var notification = new NotificationModel
             {
                 NotiType = "PostClosed",
-                Message = $"{activity.Account.Username} has closed the {activity.Title} post.",
+                Message = $"{activity.Account.Username} has closed and created chat group the {activity.Title} post.",
                 CreateAt = DateTime.Now,
                 ActivityId = activity.activity_id
             };
@@ -143,6 +143,38 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 .Select(ja => ja.account_id)
                 .ToListAsync();
 
+            // create group chat
+            var chatGroup = new ChatGroupModel
+            {
+                activity_id = activity.activity_id
+            };
+
+            _db.ChatGroup.Add(chatGroup);
+            await _db.SaveChangesAsync();
+
+            // add members to ChatGroupMember
+
+            var ownerChatGroupMember = new ChatGroupMemberModel
+            {
+                chatgroup_id = chatGroup.chatgroup_id,
+                account_id = activity.Account.account_id
+            };
+            _db.ChatGroupMember.Add(ownerChatGroupMember);
+
+            foreach (var participantId in participantIds.Distinct())
+            {
+                var chatGroupMember = new ChatGroupMemberModel
+                {
+                    chatgroup_id = chatGroup.chatgroup_id,
+                    account_id = participantId
+                };
+
+                _db.ChatGroupMember.Add(chatGroupMember);
+            }
+
+            await _db.SaveChangesAsync();
+
+            // send noti to all member
             foreach (var participantId in participantIds.Distinct())
             {
                 var notiRecipient = new NotiRecipientModel
