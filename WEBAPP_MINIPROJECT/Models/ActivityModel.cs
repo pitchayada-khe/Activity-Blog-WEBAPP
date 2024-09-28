@@ -53,6 +53,9 @@ namespace WEBAPP_MINIPROJECT.Models
         [Column("status_closing")]
         public bool StatusClosing { get; set; }
 
+        // Navigation property for related ChatGroups
+        public virtual ICollection<ChatGroupModel> ChatGroups { get; set; }
+
         public ActivityModel() { }
 
         public ActivityModel(string title, string detail, string username, string profileImg, DateTime activityDate, TimeSpan activityTime, DateTime? closingDate, TimeSpan? closingTime, int memberCount, string activityType, int memberJoinedCount, bool statusClosing)

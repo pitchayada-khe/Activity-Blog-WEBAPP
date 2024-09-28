@@ -20,6 +20,9 @@ namespace WEBAPP_MINIPROJECT.Database
         public DbSet<CommentModel> Comment { get; set; }
         public DbSet<NotificationModel> Notification { get; set; }
         public DbSet<NotiRecipientModel> NotiRecipient { get; set; }
+        public DbSet<ChatGroupModel> ChatGroup { get; set; }
+        public DbSet<ChatGroupMemberModel> ChatGroupMember { get; set; }
+        public DbSet<ChatMessageModel> ChatMessage { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -79,6 +82,48 @@ namespace WEBAPP_MINIPROJECT.Database
                 .WithMany() // Assuming no navigation property back to NotiRecipientModel in AccountModel
                 .HasForeignKey(nr => nr.AccountId)
                 .OnDelete(DeleteBehavior.Cascade); // Cascade delete if Account is deleted
+
+            // config ChatGroup
+            modelBuilder.Entity<ChatGroupModel>()
+                .HasKey(cg => cg.chatgroup_id);
+
+            modelBuilder.Entity<ChatGroupModel>()
+                .HasOne(cg => cg.Activity)
+                .WithMany()
+                .HasForeignKey(cg => cg.activity_id)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // config ChatGroupMember
+            modelBuilder.Entity<ChatGroupMemberModel>()
+                .HasKey(cgm => new { cgm.chatgroup_id, cgm.account_id });
+
+            modelBuilder.Entity<ChatGroupMemberModel>()
+                .HasOne(cgm => cgm.ChatGroup)
+                .WithMany()
+                .HasForeignKey(cgm => cgm.chatgroup_id)
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if ChatGroup is deleted
+
+            modelBuilder.Entity<ChatGroupMemberModel>()
+                .HasOne(cgm => cgm.Account)
+                .WithMany()
+                .HasForeignKey(cgm => cgm.account_id)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // config ChatMessage
+            modelBuilder.Entity<ChatMessageModel>()
+                .HasKey(cm => cm.message_id);
+
+            modelBuilder.Entity<ChatMessageModel>()
+                .HasOne(cm => cm.ChatGroup)
+                .WithMany() // Assuming no navigation property back to ChatMessage in ChatGroupModel
+                .HasForeignKey(cm => cm.chatgroup_id)
+                .OnDelete(DeleteBehavior.Cascade); // Cascade delete if ChatGroup is deleted
+
+            modelBuilder.Entity<ChatMessageModel>()
+                .HasOne(cm => cm.Account)
+                .WithMany() // Assuming no navigation property back to ChatMessage in AccountModel
+                .HasForeignKey(cm => cm.account_id)
+                .OnDelete(DeleteBehavior.Cascade);
 
             base.OnModelCreating(modelBuilder);
         }

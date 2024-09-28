@@ -258,6 +258,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 _db.Activity.Update(activity);
             }
 
+            if (activity.MemberJoinedCount < activity.MemberCount && activity.StatusClosing)
+            {
+                activity.StatusClosing = false;
+                _db.Activity.Update(activity);
+            }
+
             var notification = new NotificationModel
             {
                 NotiType = "UserUnjoined",
