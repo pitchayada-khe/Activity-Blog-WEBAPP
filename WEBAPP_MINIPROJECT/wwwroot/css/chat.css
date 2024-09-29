@@ -246,6 +246,7 @@ body {
         overflow-y: auto; /* Add vertical scrollbar if content overflows */
         display: none;
     }
+
 .chat-body .active {
     display: block; /* แสดง chat-body ของกลุ่มที่เลือก */
 }
@@ -279,14 +280,6 @@ body {
     }
 
 
-
-        .chat .receiveMessage img.image-receiveMessage {
-            width: 1000px;
-            height: auto;
-            border-radius: 10px;
-            background-color: #E0F7FA; /* Light teal color for received messages */
-            padding: 10px;
-        }
 
 /* Sent Message Styling */
 .chat .sendMessage {
