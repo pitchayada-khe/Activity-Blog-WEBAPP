@@ -44,11 +44,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
             }
 
             var notifications = await _db.NotiRecipient
-                    .Where(nr => nr.AccountId == account.account_id)
-                    .Include(nr => nr.Notification)
-                    .Include(nr => nr.Notification.Activity)
-                    .Include(nr => nr.Notification.Activity.Account)
-                    .ToListAsync();
+                .Where(nr => nr.AccountId == account.account_id)
+                .Include(nr => nr.Notification)
+                .Include(nr => nr.Notification.Activity)
+                .Include(nr => nr.Notification.Activity.Account)
+                .OrderByDescending(nr => nr.Notification.CreateAt)
+                .ToListAsync();
 
             var notificationViewModels = new List<NotificationViewModel>();
 
@@ -56,11 +57,12 @@ namespace WEBAPP_MINIPROJECT.Controllers
             {
                 string profileImg = account.ProfileImg;
 
+                // ตรวจสอบ username เป้าหมายจาก message
                 var messageParts = nr.Notification.Message.Split(' ');
                 if (messageParts.Length > 0)
                 {
                     var targetUsername = messageParts[0];
-                    var targetAccount = await _db.Account.FirstOrDefaultAsync(a => a.Username == targetUsername); // ใช้ await ที่นี่
+                    var targetAccount = await _db.Account.FirstOrDefaultAsync(a => a.Username == targetUsername);
 
                     if (targetAccount != null)
                     {
