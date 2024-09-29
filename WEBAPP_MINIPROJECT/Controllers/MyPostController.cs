@@ -328,16 +328,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 _db.Activity.Update(activity);
             }
 
-            var notification = new NotificationModel
-            {
-                NotiType = "UserUnjoined",
-                Message = $"{currentUsername} has unjoined the {activity.Title} activity.",
-                CreateAt = DateTime.Now,
-                ActivityId = activity.activity_id
-            };
-            _db.Notification.Add(notification);
-            await _db.SaveChangesAsync();
-
             var unjoinAccountId = account.account_id;
             var ownerAccountId = activity.account_id;
 
@@ -351,6 +341,16 @@ namespace WEBAPP_MINIPROJECT.Controllers
                         .Concat(new[] { ownerAccountId })
                         .Distinct();
 
+            var notification = new NotificationModel
+            {
+                NotiType = "UserUnjoined",
+                Message = $"{currentUsername} has unjoined the {activity.Title} activity.",
+                CreateAt = DateTime.Now,
+                ActivityId = activity.activity_id
+            };
+            _db.Notification.Add(notification);
+            await _db.SaveChangesAsync();
+
             foreach (var recipientId in recipients)
             {
                 var notiRecipient = new NotiRecipientModel
@@ -361,24 +361,53 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
                 _db.NotiRecipient.Add(notiRecipient);
             }
-
-
             await _db.SaveChangesAsync();
 
+            // remove joinActivity
             var joinActivity = await _db.JoinActivity
                         .FirstOrDefaultAsync(j => j.activity_id == activityId && j.account_id == account.account_id);
 
             if (joinActivity != null)
             {
                 _db.JoinActivity.Remove(joinActivity);
-
-                //if (activity != null)
-                //{
-                   // activity.MemberJoinedCount--;
-                    //_db.Activity.Update(activity);
-                //}
-
                 await _db.SaveChangesAsync();
+            }
+
+            // check chat group before unjoin
+            var chatGroup = await _db.ChatGroup
+                        .FirstOrDefaultAsync(cg => cg.activity_id == activity.activity_id);
+
+            if (chatGroup != null)
+            {
+                var chatGroupMember = await _db.ChatGroupMember
+                    .FirstOrDefaultAsync(cgm => cgm.chatgroup_id == chatGroup.chatgroup_id && cgm.account_id == account.account_id);
+
+                if (chatGroupMember != null)
+                {
+                    _db.ChatGroupMember.Remove(chatGroupMember);
+
+                    var groupNotification = new NotificationModel
+                    {
+                        NotiType = "GroupLeft",
+                        Message = $"{currentUsername} has left the {activity.Title} group.",
+                        CreateAt = DateTime.Now,
+                        ActivityId = activity.activity_id
+                    };
+
+                    _db.Notification.Add(groupNotification);
+                    await _db.SaveChangesAsync();
+
+                    foreach (var recipientId in recipients)
+                    {
+                        var groupNotiRecipient = new NotiRecipientModel
+                        {
+                            NotiId = groupNotification.NotiId,
+                            AccountId = recipientId
+                        };
+                        _db.NotiRecipient.Add(groupNotiRecipient);
+                    }
+                    await _db.SaveChangesAsync();
+                }
             }
 
             return RedirectToAction("MyPostPage", "MyPost");

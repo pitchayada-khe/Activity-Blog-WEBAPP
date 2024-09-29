@@ -79,7 +79,7 @@
         <!-- Right Section: Posts List -->
         <div class="activity-right-section">
             <div class="activity-filters" name="ActivityType">
-                <button class="activity-filter-button" data-type="All">All</button>
+                <button class="activity-filter-button active" data-type="All">All</button>
                 <button class="activity-filter-button" data-type="Study">Study</button>
                 <button class="activity-filter-button" data-type="Sport">Sport</button>
                 <button class="activity-filter-button" data-type="Hangout">Hangout</button>
@@ -100,21 +100,27 @@
             leftSection.classList.toggle('active');
         });
 
+        //activity date ,close date
         let today = new Date().toISOString().split('T')[0];
 
         document.getElementById("activityDate").setAttribute("min", today);
         document.getElementById("closingDate").setAttribute("min", today);
 
+        // active fillter
         document.querySelectorAll('.activity-filter-button').forEach(button => {
             button.addEventListener('click', function () {
-                // ลบคลาส active จากทุกปุ่ม
+                // Remove the active class from all buttons
                 document.querySelectorAll('.activity-filter-button').forEach(btn => {
                     btn.classList.remove('active');
                 });
-                // เพิ่มคลาส active ให้กับปุ่มที่ถูกคลิก
+                // Add the active class to the clicked button
                 this.classList.add('active');
             });
         });
+
+        // Ensure "All" button is active by default
+        document.querySelector('.activity-filter-button[data-type="All"]').classList.add('active');
+
     </script>
 </body>
 </html>
