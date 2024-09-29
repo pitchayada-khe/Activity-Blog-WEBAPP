@@ -18,7 +18,7 @@ $(document).ready(function () {
             url: '/Home/Myget',
             type: 'GET',
             contentType: 'application/json',
-            success: function (response) {
+            success: async function (response) {
                 var eventsContainer = $('#event-post-card');
                 eventsContainer.empty();
 
@@ -26,67 +26,132 @@ $(document).ready(function () {
 
                     activityIds = [];
 
-                    response.activities.forEach(function (eventData, index) {
+                    const activitiesWithStatus = await Promise.all(response.activities.map(async (eventData) => {
+                        const accountId = await getAccountId();
+
+                        const checkJoined = {
+                            activity_id: eventData.ActivityId,
+                            account_id: accountId
+                        };
+
+                        const joinedResponse = await $.ajax({
+                            url: '/Home/Joined/Check',
+                            type: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify(checkJoined),
+                        });
+
+                        const statusClosedResponse = await $.ajax({
+                            url: '/Home/CheckStatusClosed',
+                            type: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify({ activity_id: eventData.ActivityId }),
+                        });
+
+                        const joinedMaxResponse = await $.ajax({
+                            url: '/Home/JoinedMaximum',
+                            type: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify({ activity_id: eventData.ActivityId }),
+                        });
+
+                        eventData.hasJoined = joinedResponse.hasJoined;
+                        eventData.statusClosed = statusClosedResponse.StatusClosed;
+                        eventData.JoinedMax = joinedMaxResponse.JoinedMax;
+
+                        return eventData;
+                    }));
+
+                    activitiesWithStatus.sort((a, b) => {
+                        if (!a.hasJoined && b.hasJoined) return -1;
+                        if (a.hasJoined && !b.hasJoined) return 1;
+
+
+                        if (a.JoinedMax && b.JoinedMax) return 1;
+                        if (!a.JoinedMax && b.JoinedMax) return -1;
+
+                        if (a.statusClosed && b.statusClosed) return 1;
+                        if (!a.statusClosed && b.statusClosed) return -1;
+
+                        return 0;
+                    });
+                    activitiesWithStatus.forEach(function (eventData, index) {
 
                         activityIds.push(eventData.ActivityId);
 
                         let memberCount = eventData.MemberCount;
                         let memberJoinedCount = eventData.MemberJoinedCount || 0;
 
+                        let buttonText = '';
+                        if (eventData.statusClosed) {
+                            buttonText = 'Closed';
+                        } else if (eventData.JoinedMax) {
+                            buttonText = 'Max';
+                        } else if (eventData.hasJoined) {
+                            buttonText = 'Joined';
+                        } else {
+                            buttonText = 'Join';
+                        }
+
+                        const isClosedActivity = eventData.JoinedMax || eventData.StatusClosed;
+
                         var cardHtml = `
-                            <div class="activity-post-card" data-type="${eventData.ActivityType}">
-                                <button class="activity-join-button" id="joinButton${index}" method="post" action="@Url.Action("Joined", "Home")">Join</button>
-                                <div class="activity-post-header">
-                                    <div class="profile-info">
-                                       <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar">
-                                        <div class="activity-username">${eventData.Username || 'No Username'}</div>
-                                        <div class="activity-post-minute-ago">Close in ${eventData.TimeUntilActivity || 'No Time'}</div>
+                        <div class="activity-post-card" data-type="${eventData.ActivityType}">
+                            <button class="activity-join-button" id="joinButton${index}" method="post" action="@Url.Action("Joined", "Home")">Join</button>
+                            <div class="activity-post-header">
+                                <div class="profile-info">
+                                    <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar">
+                                    <div class="activity-username">${eventData.Username || 'No Username'}</div>
+                                    <div class="activity-post-minute-ago"> ${isClosedActivity ? 'closed activity' : `${eventData.TimeUntilActivity}`}
+                    </div>
+                                </div>
+                                <div class="activity-post-info">
+                                    <div class="activity-post-header-row">
+                                        <div class="activity-post-title">${eventData.Title || 'No Title'}</div>
                                     </div>
-                                    <div class="activity-post-info">
-                                        <div class="activity-post-header-row">
-                                            <div class="activity-post-title">${eventData.Title || 'No Title'}</div>
-                                        </div>
-                                        <div class="activity-post-details">${eventData.Detail || 'No Details'}</div>
+                                    <div class="activity-post-details">${eventData.Detail || 'No Details'}</div>
+                                </div>
+                                <div class="activity-post-date-time">
+                                    <div class="activity-post-date">Activity Date : ${formatDate(eventData.ActivityDate) || 'No Date'}</div>
+                                    <div class="activity-post-time">(${formatTime(eventData.ActivityTime) || 'No Time'})</div>
+                                </div>
+                                <div class="activity-post-date-time">
+                                    <div class="activity-post-date">Closing Date : ${formatDate(eventData.ClosingDate) || 'No Date'}</div>
+                                    <div class="activity-post-time">(${formatTime(eventData.ClosingTime) || 'No Time'})</div>
+                                </div>
+                                    <div class="activity-comments" id="memberCount${index}">${memberJoinedCount}/${memberCount || 'N/A'}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="activity-comment-section" data-type="${eventData.ActivityType}">
+                            <label class="open-modal-button" data-activity-id="${eventData.ActivityId}" data-modal-id="commentModal${index}">Comment</label>
+                        </div>
+
+                        <!-- Modal Structure -->
+                        <div id="commentModal${index}" class="modal">
+                            <div class="modal-content">
+                                <span class="close-modal">&times;</span>
+                                <h3 class="post-name-modal-comment">Post : ${eventData.Title || 'No Title'}</h3>
+                                <div class="comment-container" id="commentContainer${index}">
+                                    <!-- Comments will be dynamically loaded here -->
+                                </div>
+
+                                <!-- Input comments here -->
+                                <div class="comment-input-container">
+                                    <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput${index}">
+                                    <div class="send-comment-button" data-activity-id="${eventData.ActivityId}" id="sendCommentButton${index}">
+                                    <div class="send-comment-button-box">
+                                        <img src="https://media.discordapp.net/attachments/1115598252742553742/1289243610059112578/send_1.png?ex=66f81d2d&is=66f6cbad&hm=9e2752f79a544990aee839b6be1a4c8ed45d173dfb932acb4f948847c6b8b4f1&=&format=webp&quality=lossless&width=640&height=640" alt="Send Message">
                                     </div>
-                                    <div class="activity-post-date-time">
-                                        <div class="activity-post-date">Activity Date : ${formatDate(eventData.ActivityDate) || 'No Date'}</div>
-                                        <div class="activity-post-time">(${formatTime(eventData.ActivityTime) || 'No Time'})</div>
-                                    </div>
-                                    <div class="activity-post-date-time">
-                                        <div class="activity-post-date">Closing Date : ${formatDate(eventData.ClosingDate) || 'No Date'}</div>
-                                        <div class="activity-post-time">(${formatTime(eventData.ClosingTime) || 'No Time'})</div>
-                                    </div>
-                                        <div class="activity-comments" id="memberCount${index}">${memberJoinedCount}/${memberCount || 'N/A'}</div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="activity-comment-section" data-type="${eventData.ActivityType}">
-                                <label class="open-modal-button" data-activity-id="${eventData.ActivityId}" data-modal-id="commentModal${index}">Comment</label>
-                            </div>
+                        </div>
+                    `;
+                        eventsContainer.append(cardHtml);
 
-                            <!-- Modal Structure -->
-                            <div id="commentModal${index}" class="modal">
-                                <div class="modal-content">
-                                    <span class="close-modal">&times;</span>
-                                    <h3 class="post-name-modal-comment">Post : ${eventData.Title || 'No Title'}</h3>
-                                    <div class="comment-container" id="commentContainer${index}">
-                                        <!-- Comments will be dynamically loaded here -->
-                                    </div>
-
-                                    <!-- Input comments here -->
-                                    <div class="comment-input-container">
-                                        <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput${index}">
-                                        <div class="send-comment-button" data-activity-id="${eventData.ActivityId}" id="sendCommentButton${index}">
-                                        <div class="send-comment-button-box">
-                                            <img src="https://media.discordapp.net/attachments/1115598252742553742/1289243610059112578/send_1.png?ex=66f81d2d&is=66f6cbad&hm=9e2752f79a544990aee839b6be1a4c8ed45d173dfb932acb4f948847c6b8b4f1&=&format=webp&quality=lossless&width=640&height=640" alt="Send Message">
-                                        </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-
-                        eventsContainer.prepend(cardHtml);
+                        //Check Post Owner
+                        checkOwner(activityIds);
 
                         // Attach click event for opening modals inside the loop
                         $(`.open-modal-button[data-modal-id="commentModal${index}"]`).on('click', function () {
@@ -104,30 +169,31 @@ $(document).ready(function () {
                             await memberJoined(activityId, accountId, index);
                         });
 
-                        // Show Only data-type == ActivityType
                         $('.activity-filter-button').on('click', function () {
                             const filterType = $(this).data('type');
+
+                            $('.activity-post-card').hide();
+                            $('.activity-comment-section').hide();
+
                             if (filterType === 'All') {
                                 $('.activity-post-card').show();
+                                $('.activity-comment-section').show();
                             } else {
-                                $('.activity-post-card').hide();
-                                $('.activity-comment-section').hide();
                                 $(`.activity-post-card[data-type="${filterType}"]`).show();
                                 $(`.activity-comment-section[data-type="${filterType}"]`).show();
+                            }
+
+                            const visibleCards = $(`.activity-post-card:visible`);
+                            if (visibleCards.length === 0) {
+                                if ($('#no-post-message').length === 0) {
+                                    $('#event-post-card').append('<div id="no-post-message" class="no-post-message">No posts available for this category</div>');
+                                }
+                            } else {
+                                $('#no-post-message').remove();
                             }
                             $('.activity-filter-button').removeClass('active');
                             $(this).addClass('active');
                         });
-
-
-                        // Check joined activities after fetching all events
-                        checkJoinedActivities(activityIds);
-
-                        //Check Joined Maximum
-                        checkJoinedMaximum(activityIds);
-
-                        //Check Status Post Closed
-                        checkStatusClosedPost(activityIds);
 
                         // Attach click event for send comment button
                         $('.send-comment-button').on('click', function () {
@@ -147,6 +213,15 @@ $(document).ready(function () {
                                 $(e.target).hide();
                             }
                         });
+
+                        // Check joined activities after fetching all events
+                        checkJoinedActivities(activityIds);
+
+                        //Check Joined Maximum
+                        checkJoinedMaximum(activityIds);
+
+                        //Check Status Post Closed
+                        checkStatusClosedPost(activityIds);
                     });
 
                 } else {
@@ -160,6 +235,33 @@ $(document).ready(function () {
                 $('#event-post-card').html('<p>An error occurred while fetching events.</p>');
             }
         });
+    }
+
+
+    async function checkOwner(activityIds) {
+        const accountId = await getAccountId();
+        for (let i = 0; i < activityIds.length; i++) {
+            const checkOwner = {
+                activity_id: parseInt(activityIds[i], 10),
+                account_id: accountId
+            };
+            try {
+                const response = await $.ajax({
+                    url: '/Home/CheckOwner',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(checkOwner),
+                });
+                if (response.checkOwner) {
+                    $(`#joinButton${i}`).text("Your Post")
+                        .css("background-color", "#999999")
+                        .prop("disabled", true)
+                        .css("cursor", "not-allowed");
+                }
+            } catch (error) {
+                console.error('Error checking owner:', error);
+            }
+        }
     }
 
     async function checkJoinedMaximum(activityIds) {
@@ -206,6 +308,7 @@ $(document).ready(function () {
                         .css("background-color", "#999999")
                         .prop("disabled", true)
                         .css("cursor", "not-allowed");
+
                 }
             } catch (error) {
                 console.error('Error checking account join status:', error);
@@ -230,7 +333,7 @@ $(document).ready(function () {
                 });
                 if (response.hasJoined) {
                     $(`#joinButton${i}`).text("Joined")
-                        .css("background-color", "#999999")
+                        .css("background-color", "#00004d")
                         .prop("disabled", true)
                         .css("cursor", "not-allowed");
                 }
@@ -262,7 +365,7 @@ $(document).ready(function () {
                         memberJoinedCount++;
                         $(`#memberCount${index}`).text(`${memberJoinedCount}/${memberCount}`);
                         $(joinedButton).text("Joined")
-                            .css("background-color", "#999999")
+                            .css("background-color", "#00004d")
                             .prop("disabled", true)
                             .css("cursor", "not-allowed");
                     }
@@ -345,12 +448,12 @@ $(document).ready(function () {
 
         if (commentText) {
             getAccountId().then(accountId => {
-                
-                if (accountId) { 
+
+                if (accountId) {
                     const commentData = {
-                        activityId: activityId, 
-                        commentText: commentText, 
-                        createAt: new Date().toISOString(), 
+                        activityId: activityId,
+                        commentText: commentText,
+                        createAt: new Date().toISOString(),
                         commenterId: accountId
                     };
 

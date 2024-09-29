@@ -108,6 +108,22 @@ namespace WEBAPP_MINIPROJECT.Controllers
         }
 
         [HttpPost]
+        [Route("Home/CheckOwner")]
+        public async Task<IActionResult> CheckPostOwner([FromBody] ActivityModel request)
+        {
+            var activity = await _db.Activity.FindAsync(request.activity_id);
+            if (activity == null)
+            {
+                return NotFound(new { message = "Activity not found" });
+            }
+            if (activity.account_id == request.account_id)
+            {
+                return Ok(new { checkOwner = true });
+            }
+            return Ok(new { checkOwner = false });
+        }
+
+        [HttpPost]
         [Route("Home/JoinedMaximum")]
         public async Task<IActionResult> JoinedMaximumCount([FromBody] ActivityModel request)
         {
@@ -191,6 +207,13 @@ namespace WEBAPP_MINIPROJECT.Controllers
                     activity.MemberJoinedCount++;
                     _db.Activity.Update(activity);
                     await _db.SaveChangesAsync();
+
+                    if (activity.MemberJoinedCount >= activity.MemberCount)
+                    {
+                        activity.StatusClosing = true;
+                        _db.Activity.Update(activity);
+                        await _db.SaveChangesAsync();
+                    }
 
                     var joiningAccount = await _db.Account.FindAsync(accountId);
                     var joiningUsername = joiningAccount?.Username;
