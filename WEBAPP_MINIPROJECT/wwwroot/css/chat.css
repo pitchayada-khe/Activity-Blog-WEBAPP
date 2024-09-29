@@ -48,7 +48,7 @@ body {
     cursor: pointer;
     text-decoration: none;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to buttons */
-    transition: background-color 0.3s, transform 0.3s; /* à¾ÔèÁ¡ÒÃà»ÅÕèÂ¹á»Å§áºº¹ØèÁ¹ÇÅ */
+    transition: background-color 0.3s, transform 0.3s; /* �����������¹�ŧẺ������� */
 }
 
     .create-group-btn-close:hover {
@@ -140,7 +140,7 @@ body {
         }
 
 .sidebar .group-item.active {
-    background-color: lightblue; /* ÊÕ·Õè¨Ðà»ÅÕèÂ¹àÁ×èÍ active */
+    background-color: lightblue; /* �շ�������¹����� active */
 }
 
 .sidebar .group-list {
@@ -191,7 +191,6 @@ body {
     /* Chat Header Styling */
     .chat .chat-header {
         display: flex;
-        justify-content: space-between;
         align-items: center;
         padding: 10px;
         background-color: #206A5D; /* Same color as navbar for consistency */
@@ -200,55 +199,56 @@ body {
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
     }
 
-        .chat .chat-header a {
-            display: flex;
-            align-items: center;
-            text-decoration: none; /* Remove underline from link */
-            color: white; /* Set text color */
-            flex-grow: 1; /* Ensure the text container grows to fill available space */
-        }
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
 
-        .chat .chat-header img.group-icon {
-            width: 36px;
-            height: 36px;
-            margin-right: 10px;
-        }
+.chat .chat-header a {
+    display: flex;
+    align-items: center;
+    text-decoration: none; /* Remove underline from link */
+    color: white; /* Set text color */
+    flex-grow: 1; /* Ensure the text container grows to fill available space */
+}
 
-        .chat .chat-header .chat-span {
-            flex: 1; /* Allow the text to take up remaining space */
-        }
+.chat .chat-header img.group-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+}
 
-            .chat .chat-header .chat-span span {
-                font-size: 16px; /* Adjust font size as needed */
-                white-space: nowrap; /* Prevent text from wrapping */
-            }
+.chat .chat-header .chat-span {
+    flex: 1; /* Allow the text to take up remaining space */
+}
 
-        .chat .chat-header button.user-icon-button {
-            background-color: transparent;
-            border: none;
-            cursor: pointer;
-        }
-
-        .chat .chat-header img.user-icon {
-            width: 36px; /* Adjust width as needed */
-            height: 36px; /* Adjust height as needed */
-            border-radius: 50%; /* Keep circular shape if desired */
-            border: 0px solid #ddd; /* Optional: Add border if needed */
-            margin-right: 10px;
-        }
-
-    /* Chat Body Styling */
-    .chat .chat-body {
-        flex-grow: 1;
-        padding: 20px;
-        background-color: #F1F8E9; /* Very light shade to provide contrast */
-        max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
-        overflow-y: auto; /* Add vertical scrollbar if content overflows */
-        display: none;
+    .chat .chat-header .chat-span span {
+        font-size: 16px; /* Adjust font size as needed */
+        white-space: nowrap; /* Prevent text from wrapping */
     }
 
-.chat-body .active {
-    display: block; /* แสดง chat-body ของกลุ่มที่เลือก */
+.chat .chat-header button.user-icon-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.chat .chat-header img.user-icon {
+    width: 36px; /* Adjust width as needed */
+    height: 36px; /* Adjust height as needed */
+    border-radius: 50%; /* Keep circular shape if desired */
+    border: 0px solid #ddd; /* Optional: Add border if needed */
+    margin-right: 10px;
+}
+
+/* Chat Body Styling */
+.chat .chat-body {
+    flex-grow: 1;
+    padding: 20px;
+    background-color: #F1F8E9; /* Very light shade to provide contrast */
+    max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
+    overflow-y: auto; /* Add vertical scrollbar if content overflows */
 }
 
 /* Customizing the scrollbar */
@@ -279,7 +279,13 @@ body {
         margin-right: 10px;
     }
 
-
+        .chat .receiveMessage img.image-receiveMessage {
+            width: 1000px;
+            height: auto;
+            border-radius: 10px;
+            background-color: #E0F7FA; /* Light teal color for received messages */
+            padding: 10px;
+        }
 
 /* Sent Message Styling */
 .chat .sendMessage {
@@ -306,8 +312,11 @@ body {
     color: white; /* Text color for the footer */
     border-top: 1px solid #ddd;
     border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
-
+    position: fixed; /* Fixed position */
+    bottom: 0; /* Stick to the bottom */
+    width: 75%; /* Make sure it matches the width of the chat */
 }
+
 
     .chat .chat-footer button {
         background-color: transparent;

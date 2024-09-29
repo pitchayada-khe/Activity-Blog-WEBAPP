@@ -1,35 +1,154 @@
-﻿// เลือกทุกกลุ่มไอเท็ม
-const groupItems = document.querySelectorAll('.group-item');
+﻿$('.group-item').on('click', function () {
+    const groupId = $(this).data('group');
 
-// ฟังก์ชันสำหรับการจัดการการคลิก
-groupItems.forEach(item => {
-    item.addEventListener('click', () => {
-        // ลบสีจากไอเท็มอื่น ๆ
-        groupItems.forEach(i => i.style.backgroundColor = '');
+    function formatTime(timestamp) {
+        const time = new Date(timestamp);
+        const hours = String(time.getUTCHours()).padStart(2, '0');
+        const minutes = String(time.getUTCMinutes()).padStart(2, '0');
+        return `${hours}:${minutes}`;
+    }
 
-        // เปลี่ยนสีของไอเท็มที่ถูกเลือก
-        item.style.backgroundColor = 'lightblue'; // เปลี่ยนเป็นสีที่ต้องการ
+    $.ajax({
+        url: '/Home/getMessage',
+        type: 'GET',
+        data: { chatGroupId: groupId },
+        success: function (response) {
+            var chatContainer = $('#messageContainer');
+            $('#placeholder').remove();
+            $('.message-input').remove();
+            chatContainer.empty();
+            console.log(chatContainer.html());
+
+            chatContainer.append(`
+                <div class="chat-header">
+                    <a>
+                        <img src="/img/${response.GroupImg}" alt="GroupImg" class="group-icon">
+                        <div class="chat-span">
+                            <span>${response.GroupName}</span>
+                        </div>
+                    </a>
+                    <button id="userIconButton" class="user-icon-button" data-group-id="${response.GroupID}">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
+                    </button>
+                </div>
+            `);
+
+            if (response && response.Messages && response.Messages.length > 0) {
+                response.Messages.forEach(function (message) {
+                    var messageHtml;
+                    if (message.IsCurrentUser) {
+                        messageHtml = `
+                            <div style="text-align: right; margin-right: 5%;">
+                                <span class="username">${message.Username}</span>
+                            </div>
+                            <div class="sendMessage">
+                                <span class="time">${formatTime(message.Timestamp)}</span>
+                                <span class="message">${message.Message}</span>                                
+                                <img src="${message.ProfileImg}" alt="${message.Username}" class="user-icon">
+                            </div>`;
+                    } else {
+                        messageHtml = `
+                            <div style="margin-left: 5%;">
+                                <span class="username">${message.Username}</span>
+                            </div>
+                            <div class="receiveMessage">
+                                <img src="${message.ProfileImg}" alt="${message.Username}" class="user-icon">
+                                <span class="message">${message.Message}</span>
+                                <span class="time">${formatTime(message.Timestamp)} </span>
+                            </div>`;
+                    }
+                    chatContainer.append(messageHtml);
+                });
+            } else {
+                $('#placeholder .placeholder-text').html('ส่งข้อความให้กับกลุ่มของคุณ');
+            }
+
+            chatContainer.append(`
+                <div class="chat-footer">
+                    <input type="text" id="messageInput" placeholder="Send a message...">
+                    <button id="sendMessageButton"><img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message"></button>
+                </div>
+            `);
+        },
+        error: function () {
+            alert('Failed to load chat messages.');
+        }
     });
 });
-// Select all group items
-const groupItems = document.querySelectorAll('.sidebar .group-item');
 
-document.addEventListener('DOMContentLoaded', function () {
-    // Select all group items
-    const groupItems = document.querySelectorAll('.sidebar .group-item');
 
-    // Add a click event listener to each group item
-    groupItems.forEach(item => {
-        item.addEventListener('click', function () {
-            // Toggle the 'active' class on the clicked item
-            this.classList.toggle('active');
+$(document).on('click', '#userIconButton', function () {
+    var groupId = $(this).data('group-id'); 
+    loadMembers(groupId); 
+});
 
-            // Remove 'active' class from all other items
-            groupItems.forEach(i => {
-                if (i !== this) {
-                    i.classList.remove('active');
-                }
-            });
-        });
+
+function loadMembers(groupId) {
+    $.ajax({
+        url: '/Home/GetGroupMembers', 
+        type: 'GET',
+        data: { groupId: groupId }, 
+        success: function (response) {
+            var memberList = $('.modal-group-user-list');
+            memberList.empty(); 
+
+            $('#create-group-submit-btn').attr('data-group-id', groupId);
+
+            if (response && response.length > 0) {
+                response.forEach(function (member) {
+                    var memberHtml = `
+                        <li>
+                            <img src="/img/${member.ProfileImg}" alt="${member.Username}" class="group-icon">
+                            <span>${member.Username}</span>
+                        </li>`;
+                    memberList.append(memberHtml); 
+                });
+            } else {
+                memberList.append('<li>No members found in this group.</li>');
+            }
+            $('#viewMember').show();
+        },
+        error: function () {
+            alert('Failed to load group members.');
+        }
+    });
+}
+
+$(document).on('click', '#create-group-close-btn', function (e) {
+    e.preventDefault();
+    $('#create-group-submit-btn').attr('data-group-id', "");
+    $('#viewMember').hide();
+});
+
+$(document).on('click', '#create-group-submit-btn', function () {
+    var groupId = $(this).data('group-id');
+
+    $.ajax({
+        url: '/Home/GetAvailableMembers',
+        type: 'GET',
+        data: { groupId: groupId },
+        success: function (response) {
+            var userList = $('.modal-group-user-list');
+            userList.empty();
+
+            if (response && response.length > 0) {
+                response.forEach(function (user) {
+                    var userItem = `
+                        <li>
+                            <img src="/img/${user.ProfileImg}" alt="${user.Username}" class="group-icon">
+                            <span>${user.Username}</span>
+                            <input type="checkbox" name="user" value="${user.account_id}">
+                        </li>`;
+                    userList.append(userItem);
+                });
+
+                $('#newMemberModal').show();
+            } else {
+                userList.append('<li>No available members found.</li>');
+            }
+        },
+        error: function () {
+            alert('Failed to load available members.');
+        }
     });
 });

@@ -1,5 +1,6 @@
 ﻿@{
     ViewData["Title"] = "ChatPage";
+    var groups = Model as IEnumerable<WEBAPP_MINIPROJECT.Models.ChatGroupViewModel>;
 }
 
 <!DOCTYPE html>
@@ -24,68 +25,18 @@
                     <!-- Modal Structure -->
                     <div id="viewMember" class="modal-group" style="display: none;">
                         <div class="modal-group-content">
-                            <h2>Add Member</h2> <!-- เปลี่ยน Title เป็น Add Member -->
+                            <h2>Add Member</h2>
                             <div class="modal-group-box">
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                    <!-- Add more users as needed -->
-                                </ul>
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                    <!-- Add more users as needed -->
-                                </ul>
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                    <!-- Add more users as needed -->
-                                </ul>
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                </ul>
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                </ul>
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                </ul>
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                </ul>
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                    </li>
-                                </ul>
+                                <ul class="modal-group-user-list"></ul>
                             </div>
 
-                            <div class="modal-group-footer" style="margin-top: 14px; display: flex; justify-content: flex-end; ">
+                            <div class="modal-group-footer" style="margin-top: 14px; display: flex; justify-content: flex-end;">
                                 <a href="#" id="create-group-close-btn" class="create-group-btn-close" style="border:0; margin-right: 5px; font-size:12px;">Close</a>
-                                <a href="#" id="create-group-submit-btn" class="create-group-btn-add" style="border:0; font-size:12px;">Add Member</a>
+                                <a href="#" id="create-group-submit-btn" class="create-group-btn-add" style="border:0; font-size:12px;" data-group-id="">Add Member</a>
                             </div>
                         </div>
                     </div>
-                    <!-- Modal Structure -->
+
                     <!-- Modal Structure -->
                     <div id="newMemberModal" class="modal-group" style="display: none;">
                         <div class="modal-group-content">
@@ -94,19 +45,7 @@
                                 <input type="text" placeholder="Search for users...">
                             </div>
                             <div class="modal-group-box">
-                                <ul class="modal-group-user-list">
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 1</span>
-                                        <input type="checkbox" name="user">
-                                    </li>
-                                    <li>
-                                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="group-icon">
-                                        <span>User 2</span>
-                                        <input type="checkbox" name="user">
-                                    </li>
-                                    <!-- Add more users as needed -->
-                                </ul>
+                                <ul class="modal-group-user-list"></ul>
                             </div>
                             <div class="modal-group-footer" style="margin-top: 14px;">
                                 <a href="#" id="new-member-close-btn" class="create-group-btn-close" style="border:0; margin-right: 5px; font-size:12px;">Close</a>
@@ -114,126 +53,68 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Modal Structure -->
-
 
                 </div>
+
+                <!-- GroupList Section -->
                 <div class="search-bar">
                     <input type="text" placeholder="Search...">
                 </div>
                 <div class="group-list-container">
                     <ul class="group-list">
-                        <li class="group-item" data-group="Group1">
-                            <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 1" class="group-icon">
-                            <span>กลุ่ม1</span>
-                        </li>
-                        <li class="group-item" data-group="Group2">
-                            <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 2" class="group-icon">
-                            <span>กลุ่ม2</span>
-                        </li>
+                        @if (groups != null && groups.Any())
+                        {
+                            foreach (var group in groups)
+                            {
+                                <li class="group-item" data-group="@group.GroupID">
+                                    <img src="~/img/@group.GroupImg" alt="@group.GroupName" class="group-icon">
+                                    <span>@group.GroupName</span>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="no-groups-message">There are no joined chat groups.</li>
+                            <li class="no-groups-message">Please wait for the Activity to close.</li>
+                        }
                     </ul>
                 </div>
             </aside>
+
+            <!-- Ajax chat Section here --></>
             <section id="chatSection" class="chat">
                 <div id="placeholder" class="placeholder">
                     <img src="https://cdn-icons-png.flaticon.com/512/386/386605.png" alt="Chat Image" class="placeholder-image">
-                    <p class="placeholder-text">ข้อความของคุณ</p>
-                    <p class="placeholder-text">ส่งข้อความให้กับกลุ่มของคุณ</p>
+                    <p class="placeholder-text">YOUR MESSAGE BOX</p>
+                    <p class="placeholder-text">Send a message to your group</p>
                 </div>
-                <div class="chat-header" id="Group1">
-                    <a>
-                        <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 1" class="group-icon">
-                        <div class="chat-span">
-                            <span>กลุ่ม1</span>
-                        </div>
-                    </a>
-                    <button id="userIconButton" class="user-icon-button">
-                        <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
-                    </button>
-                </div>
-                <div class="chat-body" data-group="Group1" style="display: none;">
-                    <div style="margin-left:5%;"><span>user2</span></div>
-                    <div class="receiveMessage">
-                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                        <span>สวัสดีฮะ</span>
-                    </div>
-                    <div style="text-align :right; margin-right:5%;"><span>user1</span></div>
-                    <div class="sendMessage">
-                        <span>สวัสดีจ้า</span>
-                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
-                    </div>
-                </div>
-                <div class="chat-header" id="Group2" style="display: none;">
-                    <a>
-                        <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 2" class="group-icon">
-                        <div class="chat-span">
-                            <span>กลุ่ม2</span>
-                        </div>
-                    </a>
-                    <button id="userIconButton" class="user-icon-button">
-                        <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
-                    </button>
-                </div>
-                <div class="chat-body" data-group="Group2" style="display: none;">
-                    <div style="margin-left:5%;"><span>user2</span></div>
-                    <div class="receiveMessage">
-                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
-                        <span>สวัสดีฮะ</span>
-                    </div>
-                    <div style="text-align :right; margin-right:5%;"><span>user1</span></div>
-                    <div class="sendMessage">
-                        <span>สวัสดีจ้า</span>
-                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
-                    </div>
-                </div>
-                <div class="chat-footer" style="display: none;" >
-                    <input type="text" placeholder="Send a message...">
-                    <button><img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message"></button>
-                </div>
+
+                <div class="chat-body" id="messageContainer"></div> <!-- Container for displaying messages -->
             </section>
         </div>
     </div>
     <script>
+        const groupItems = document.querySelectorAll('.sidebar .group-item');
+
         document.addEventListener('DOMContentLoaded', function () {
-            const groupItems = document.querySelectorAll('.sidebar .group-item');
-            const chatHeaders = document.querySelectorAll('.chat-header');
-            const chatBodies = document.querySelectorAll('.chat-body');
-            const chatFooter = document.querySelector('.chat-footer'); // Select chat footer
+            // เลือกทุกกลุ่มไอเท็ม
+            const groupItems = document.querySelectorAll('.group-item');
 
-            // Initially hide all chat headers, bodies, and footer
-            chatHeaders.forEach(header => header.style.display = 'none');
-            chatBodies.forEach(body => body.style.display = 'none');
-            chatFooter.style.display = 'none'; // Hide footer initially
-
+            // ฟังก์ชันสำหรับการจัดการการคลิก
             groupItems.forEach(item => {
                 item.addEventListener('click', function () {
-                    // Get the corresponding group id
-                    const groupId = this.getAttribute('data-group');
-
-                    // Hide all chat headers and bodies
-                    chatHeaders.forEach(header => header.style.display = 'none');
-                    chatBodies.forEach(body => body.style.display = 'none');
-
-                    // Show the selected chat header and body
-                    document.getElementById(groupId).style.display = 'block';
-                    const bodyToShow = document.querySelector(`.chat-body[data-group="${groupId}"]`);
-                    bodyToShow.style.display = 'block';
-
-                    // Show the footer since a chat is selected
-                    chatFooter.style.display = 'flex'; // Show the footer
-
-                    // Remove 'active' class from other group items
+                    // ลบคลาส 'active' จากไอเท็มอื่น ๆ
                     groupItems.forEach(i => i.classList.remove('active'));
-                    // Add 'active' class to the clicked group item
-                    this.classList.add('active');
 
-                    // Hide placeholder when a chat is selected
-                    document.getElementById('placeholder').style.display = 'none';
+                    // เพิ่มคลาส 'active' ให้กับไอเท็มที่ถูกเลือก
+                    this.classList.add('active');
                 });
             });
         });
 
+
     </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="~/js/createGroupModal.js"></script>
     <script src="~/js/chat.js"></script>
 </body>
