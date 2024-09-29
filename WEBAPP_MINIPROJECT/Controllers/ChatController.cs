@@ -15,42 +15,25 @@ namespace WEBAPP_MINIPROJECT.Controllers
 
         public IActionResult ChatPage()
         {
+            var username = HttpContext.Session.GetString("Username");
+            if (!string.IsNullOrEmpty(username))
+            {
+                ViewBag.Username = username;
+            }
+            else
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var img = _db.Account.FirstOrDefault(u => u.Username == username);
+
+            if (img != null)
+            {
+                ViewBag.ProfileImg = "~/img/" + img.ProfileImg;
+            }
+
             return View();
         }
-
-        //public async Task<IActionResult> Index()
-        //{
-        //    //var chatGroups = await _db.ChatGroup.ToListAsync();
-        //    //return View(chatGroups);
-        //}
-
-        //public IActionResult Create()
-        //{
-        //    return View();
-        //}
-
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Create(ChatGroupModel chatGroup)
-        //{
-        //    if (ModelState.IsValid)
-        //    {
-        //        _db.ChatGroup.Add(chatGroup);
-        //        await _db.SaveChangesAsync();
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    return View(chatGroup);
-        //}
-
-        //public async Task<IActionResult> Details(int id)
-        //{
-        //    //var chatGroup = await _db.ChatGroup.FindAsync(id);
-        //    //if (chatGroup == null)
-        //    //{
-        //    //    return NotFound();
-        //    //}
-        //    //return View(chatGroup);
-        //}
 
     }
 }

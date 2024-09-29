@@ -11,4 +11,13 @@
         public virtual ChatGroupModel ChatGroup { get; set; }
         public virtual AccountModel Account { get; set; }
     }
+
+    public class ChatMessageViewModel
+    {
+        public string ProfileImg { get; set; }
+        public string Username { get; set; }
+        public string Message { get; set; }
+        public DateTime Timestamp { get; set; }
+        public bool IsCurrentUser { get; set; }
+    }
 }

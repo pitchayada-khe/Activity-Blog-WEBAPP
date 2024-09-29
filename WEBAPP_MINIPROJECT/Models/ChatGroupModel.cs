@@ -17,4 +17,11 @@ namespace WEBAPP_MINIPROJECT.Models
 
         public virtual ActivityModel Activity { get; set; }
     }
+
+    public class ChatGroupViewModel
+    {
+        public int GroupID { get; set; }
+        public string GroupImg { get; set; }
+        public string GroupName { get; set; }
+    }
 }

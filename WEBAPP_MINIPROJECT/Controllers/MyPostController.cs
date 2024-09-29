@@ -19,11 +19,24 @@ namespace WEBAPP_MINIPROJECT.Controllers
         public async Task<IActionResult> MyPostPage()
         {
             var currentUsername = HttpContext.Session.GetString("Username");
+            if (!string.IsNullOrEmpty(currentUsername))
+            {
+                ViewBag.Username = currentUsername;
+            }
+            else
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
             var account = await _db.Account.FirstOrDefaultAsync(a => a.Username == currentUsername);
 
             if (account == null)
             {
                 return NotFound();
+            }
+            else
+            {
+                ViewBag.ProfileImg = "~/img/" + account.ProfileImg;
             }
 
             var userPosts = await _db.Activity
