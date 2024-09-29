@@ -177,17 +177,54 @@ namespace WEBAPP_MINIPROJECT.Controllers
                 {
                     activity_id = activityId,
                     account_id = accountId,
-                    //join_date = DateTime.Now
                 };
 
                 _db.JoinActivity.Add(Joined);
                 await _db.SaveChangesAsync();
 
-                var activity = await _db.Activity.FindAsync(activityId);
+                var activity = await _db.Activity
+                    .Include(a => a.Account)
+                    .FirstOrDefaultAsync(a => a.activity_id == activityId);
+
                 if (activity != null)
                 {
                     activity.MemberJoinedCount++;
                     _db.Activity.Update(activity);
+                    await _db.SaveChangesAsync();
+
+                    var joiningAccount = await _db.Account.FindAsync(accountId);
+                    var joiningUsername = joiningAccount?.Username;
+
+                    var notification = new NotificationModel
+                    {
+                        NotiType = "JoinedActivity",
+                        Message = $"{joiningUsername} has joined the {activity.Title} post.",
+                        CreateAt = DateTime.Now,
+                        ActivityId = activity.activity_id
+                    };
+
+                    _db.Notification.Add(notification);
+                    await _db.SaveChangesAsync();
+
+                    var notiId = notification.NotiId;
+
+                    var participantIds = await _db.JoinActivity
+                        .Where(j => j.activity_id == activityId)
+                        .Select(j => j.account_id)
+                        .ToListAsync();
+
+                    participantIds.Add(activity.Account.account_id);
+
+                    foreach (var participantId in participantIds.Distinct().Where(id => id != accountId))
+                    {
+                        var notiRecipient = new NotiRecipientModel
+                        {
+                            NotiId = notiId,
+                            AccountId = participantId
+                        };
+
+                        _db.NotiRecipient.Add(notiRecipient);
+                    }
                     await _db.SaveChangesAsync();
                 }
 
