@@ -213,6 +213,49 @@ namespace WEBAPP_MINIPROJECT.Controllers
                         .Select(j => j.account_id)
                         .ToListAsync();
 
+                    var chatGroup = await _db.ChatGroup.FirstOrDefaultAsync(cg => cg.activity_id == activityId);
+
+                    // if activity have chat group
+                    if (activity.ChatGroup != null)
+                    {
+                        var chatGroupMember = new ChatGroupMemberModel
+                        {
+                            chatgroup_id = chatGroup.chatgroup_id,
+                            account_id = accountId
+                        };
+
+                        _db.ChatGroupMember.Add(chatGroupMember);
+                        await _db.SaveChangesAsync();
+
+                        var chatGroupNotification = new NotificationModel
+                        {
+                            NotiType = "GroupJoined",
+                            Message = $"{joiningUsername} has joined the {activity.Title} chat group.",
+                            CreateAt = DateTime.Now,
+                            ActivityId = activity.activity_id
+                        };
+
+                        _db.Notification.Add(chatGroupNotification);
+                        await _db.SaveChangesAsync();
+
+                        var groupParticipantIds = await _db.ChatGroupMember
+                            .Where(c => c.chatgroup_id == chatGroup.chatgroup_id)
+                            .Select(c => c.account_id)
+                            .ToListAsync();
+
+                        foreach (var participantId in groupParticipantIds.Distinct().Where(id => id != accountId))
+                        {
+                            var notiRecipient = new NotiRecipientModel
+                            {
+                                NotiId = chatGroupNotification.NotiId,
+                                AccountId = participantId
+                            };
+
+                            _db.NotiRecipient.Add(notiRecipient);
+                        }
+                        await _db.SaveChangesAsync();
+                    }
+
                     participantIds.Add(activity.Account.account_id);
 
                     foreach (var participantId in participantIds.Distinct().Where(id => id != accountId))
