@@ -1,4 +1,4 @@
-/* Optional: If you only want to hide the vertical scrollbar */
+﻿/* Optional: If you only want to hide the vertical scrollbar */
 body {
     overflow-y: hidden; /* Hides vertical scrollbar */
     font-family: 'Kanit', sans-serif; /* Apply Kanit font globally */
@@ -48,7 +48,7 @@ body {
     cursor: pointer;
     text-decoration: none;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to buttons */
-    transition: background-color 0.3s, transform 0.3s; /* �����������¹�ŧẺ������� */
+    transition: background-color 0.3s, transform 0.3s; /* à¾ÔèÁ¡ÒÃà»ÅÕèÂ¹á»Å§áºº¹ØèÁ¹ÇÅ */
 }
 
     .create-group-btn-close:hover {
@@ -140,7 +140,7 @@ body {
         }
 
 .sidebar .group-item.active {
-    background-color: lightblue; /* �շ�������¹����� active */
+    background-color: lightblue; /* ÊÕ·Õè¨Ðà»ÅÕèÂ¹àÁ×èÍ active */
 }
 
 .sidebar .group-list {
@@ -191,6 +191,7 @@ body {
     /* Chat Header Styling */
     .chat .chat-header {
         display: flex;
+        justify-content: space-between;
         align-items: center;
         padding: 10px;
         background-color: #206A5D; /* Same color as navbar for consistency */
@@ -243,7 +244,11 @@ body {
         background-color: #F1F8E9; /* Very light shade to provide contrast */
         max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
         overflow-y: auto; /* Add vertical scrollbar if content overflows */
+        display: none;
     }
+.chat-body .active {
+    display: block; /* แสดง chat-body ของกลุ่มที่เลือก */
+}
 
 /* Customizing the scrollbar */
 .chat-body::-webkit-scrollbar {
@@ -308,6 +313,7 @@ body {
     color: white; /* Text color for the footer */
     border-top: 1px solid #ddd;
     border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
+
 }
 
     .chat .chat-footer button {

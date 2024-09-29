@@ -123,25 +123,13 @@
                 </div>
                 <div class="group-list-container">
                     <ul class="group-list">
-                        <li class="group-item" data-group="group1">
+                        <li class="group-item" data-group="Group1">
                             <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 1" class="group-icon">
                             <span>กลุ่ม1</span>
                         </li>
-                        <li class="group-item" data-group="group2">
+                        <li class="group-item" data-group="Group2">
                             <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 2" class="group-icon">
                             <span>กลุ่ม2</span>
-                        </li>
-                        <li class="group-item" data-group="group3">
-                            <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 3" class="group-icon">
-                            <span>กลุ่ม3</span>
-                        </li>
-                        <li class="group-item" data-group="group4">
-                            <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 3" class="group-icon">
-                            <span>กลุ่ม4</span>
-                        </li>
-                        <li class="group-item" data-group="group5">
-                            <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 3" class="group-icon">
-                            <span>กลุ่ม5</span>
                         </li>
                     </ul>
                 </div>
@@ -152,29 +140,94 @@
                     <p class="placeholder-text">ข้อความของคุณ</p>
                     <p class="placeholder-text">ส่งข้อความให้กับกลุ่มของคุณ</p>
                 </div>
-                <!-- The chat section will be populated dynamically -->
+                <div class="chat-header" id="Group1">
+                    <a>
+                        <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 1" class="group-icon">
+                        <div class="chat-span">
+                            <span>กลุ่ม1</span>
+                        </div>
+                    </a>
+                    <button id="userIconButton" class="user-icon-button">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
+                    </button>
+                </div>
+                <div class="chat-body" data-group="Group1" style="display: none;">
+                    <div class="receiveMessage">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
+                        <span>สวัสดีฮะ</span>
+                    </div>
+                    <div class="sendMessage">
+                        <span>สวัสดีจ้า</span>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
+                    </div>
+                </div>
+                <div class="chat-header" id="Group2" style="display: none;">
+                    <a>
+                        <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Group 2" class="group-icon">
+                        <div class="chat-span">
+                            <span>กลุ่ม2</span>
+                        </div>
+                    </a>
+                    <button id="userIconButton" class="user-icon-button">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1769/1769090.png" alt="User Icon" class="user-icon">
+                    </button>
+                </div>
+                <div class="chat-body" data-group="Group2" style="display: none;">
+                    <div class="receiveMessage">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon">
+                        <span>สวัสดีฮะ</span>
+                    </div>
+                    <div class="sendMessage">
+                        <span>สวัสดีจ้า</span>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="User" class="user-icon">
+                    </div>
+                </div>
+                <div class="chat-footer" style="display: none;" >
+                    <input type="text" placeholder="Send a message...">
+                    <button><img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message"></button>
+                </div>
             </section>
         </div>
     </div>
     <script>
-        const groupItems = document.querySelectorAll('.sidebar .group-item');
-
         document.addEventListener('DOMContentLoaded', function () {
-            // เลือกทุกกลุ่มไอเท็ม
-            const groupItems = document.querySelectorAll('.group-item');
+            const groupItems = document.querySelectorAll('.sidebar .group-item');
+            const chatHeaders = document.querySelectorAll('.chat-header');
+            const chatBodies = document.querySelectorAll('.chat-body');
+            const chatFooter = document.querySelector('.chat-footer'); // Select chat footer
 
-            // ฟังก์ชันสำหรับการจัดการการคลิก
+            // Initially hide all chat headers, bodies, and footer
+            chatHeaders.forEach(header => header.style.display = 'none');
+            chatBodies.forEach(body => body.style.display = 'none');
+            chatFooter.style.display = 'none'; // Hide footer initially
+
             groupItems.forEach(item => {
                 item.addEventListener('click', function () {
-                    // ลบคลาส 'active' จากไอเท็มอื่น ๆ
-                    groupItems.forEach(i => i.classList.remove('active'));
+                    // Get the corresponding group id
+                    const groupId = this.getAttribute('data-group');
 
-                    // เพิ่มคลาส 'active' ให้กับไอเท็มที่ถูกเลือก
+                    // Hide all chat headers and bodies
+                    chatHeaders.forEach(header => header.style.display = 'none');
+                    chatBodies.forEach(body => body.style.display = 'none');
+
+                    // Show the selected chat header and body
+                    document.getElementById(groupId).style.display = 'block';
+                    const bodyToShow = document.querySelector(`.chat-body[data-group="${groupId}"]`);
+                    bodyToShow.style.display = 'block';
+
+                    // Show the footer since a chat is selected
+                    chatFooter.style.display = 'flex'; // Show the footer
+
+                    // Remove 'active' class from other group items
+                    groupItems.forEach(i => i.classList.remove('active'));
+                    // Add 'active' class to the clicked group item
                     this.classList.add('active');
+
+                    // Hide placeholder when a chat is selected
+                    document.getElementById('placeholder').style.display = 'none';
                 });
             });
         });
-
 
     </script>
     <script src="~/js/createGroupModal.js"></script>
