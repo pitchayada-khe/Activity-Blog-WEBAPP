@@ -68,7 +68,7 @@
             chatContainer.append(`
                 <div class="chat-footer">
                     <input type="text" id="messageInput" placeholder="Send a message...">
-                    <button id="sendMessageButton"><img src="https://cdn-icons-png.flaticon.com/512/3024/3024593.png" alt="Send Message"></button>
+                    <button id="sendMessageButton"><img src="https://img5.pic.in.th/file/secure-sv1/send_7091803.png" alt="send 7091803" border="0"></button>
                 </div>
             `);
         },

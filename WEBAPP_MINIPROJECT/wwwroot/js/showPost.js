@@ -140,7 +140,7 @@
                                         <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput${index}">
                                         <div class="send-comment-button" data-activity-id="${eventData.ActivityId}" id="sendCommentButton${index}">
                                         <div class="send-comment-button-box">
-                                            <img src="https://media.discordapp.net/attachments/1115598252742553742/1289243610059112578/send_1.png?ex=66f81d2d&is=66f6cbad&hm=9e2752f79a544990aee839b6be1a4c8ed45d173dfb932acb4f948847c6b8b4f1&=&format=webp&quality=lossless&width=640&height=640" alt="Send Message">
+                                            <img src="https://img2.pic.in.th/pic/send.png" alt="send" border="0">
                                         </div>
                                         </div>
                                     </div>
