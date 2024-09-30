@@ -197,5 +197,55 @@ namespace WEBAPP_MINIPROJECT.Controllers
             return Json(availableMembers);
         }
 
+        [HttpPost]
+        [Route("Home/SendMessage")]
+        public JsonResult SendMessage(int groupId, string message)
+        {
+            try
+            {
+                var currentUsername = HttpContext.Session.GetString("Username");
+                var currentAccount = _db.Account.FirstOrDefault(a => a.Username == currentUsername);
+                int accountId = currentAccount?.account_id ?? 0;
+
+                if (accountId == 0)
+                {
+                    return Json(new { success = false, error = "User not found." });
+                }
+
+                var chatMessage = new ChatMessageModel
+                {
+                    chatgroup_id = groupId, 
+                    message = message,
+                    timestamp = DateTime.Now,
+                    account_id = accountId 
+                };
+
+                _db.ChatMessage.Add(chatMessage);
+                _db.SaveChanges();
+
+                var chatMessageViewModel = new ChatMessageViewModel
+                {
+                    ProfileImg = "/img/" + currentAccount.ProfileImg,
+                    Username = currentUsername,
+                    Message = chatMessage.message,
+                    Timestamp = chatMessage.timestamp,
+                    IsCurrentUser = true
+                };
+
+                return Json(new
+                {
+                    success = true,
+                    Message = chatMessageViewModel.Message,
+                    Timestamp = chatMessageViewModel.Timestamp,
+                    Username = chatMessageViewModel.Username,
+                    ProfileImg = chatMessageViewModel.ProfileImg
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, error = ex.Message });
+            }
+        }
+
     }
 }
