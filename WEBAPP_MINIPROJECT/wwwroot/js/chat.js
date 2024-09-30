@@ -14,7 +14,7 @@
             chatContainer.empty();
             console.log(chatContainer.html());
 
-            chatContainer.append(`
+            $('#chatHeader').html(`
                 <div class="chat-header">
                     <a>
                         <img src="/img/${response.GroupImg}" alt="GroupImg" class="group-icon">
@@ -56,15 +56,20 @@
                     chatContainer.append(messageHtml);
                 });
             } else {
-                $('#placeholder .placeholder-text').html('ส่งข้อความให้กับกลุ่มของคุณ');
+                chatContainer.append(`
+                    <div class="no-messages" style="text-align: center; margin: 20px;">
+                        <span>Send a message to start a conversation!</span>
+                    </div>
+                `);
             }
 
-            chatContainer.append(`
+            $('#chatFooter').html(`
                 <div class="chat-footer">
                     <input type="text" id="messageInput" placeholder="Send a message...">
                     <button id="sendMessageButton"><img src="https://img5.pic.in.th/file/secure-sv1/send_7091803.png" alt="send 7091803" border="0"></button>
                 </div>
             `);
+
             chatContainer.scrollTop(chatContainer[0].scrollHeight);
             chatContainer.animate({ scrollTop: chatContainer[0].scrollHeight }, 500);
         },

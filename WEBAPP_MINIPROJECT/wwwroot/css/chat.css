@@ -199,6 +199,28 @@ body {
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
     }
 
+#chatHeader {
+    position: relative; /* หรือ fixed หากคุณต้องการให้มันอยู่ที่มุมมองที่กำหนด */
+    background-color: white; /* หรือสีพื้นหลังอื่น */
+    padding: 10px; /* เพิ่มระยะห่าง */
+    z-index: 10; /* ช่วยให้แน่ใจว่ามันอยู่ด้านหน้า */
+}
+
+#chatFooter {
+    position: fixed; /* หรือ absolute หากต้องการให้มันเคลื่อนไหวตาม scroll */
+    bottom: 0;
+    background-color: white; /* หรือสีพื้นหลังอื่น */
+    padding: 10px; /* เพิ่มระยะห่าง */
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1); /* เพิ่มเงาเพื่อให้ footer ดูเด่น */
+    z-index: 10; /* ช่วยให้แน่ใจว่ามันอยู่ด้านหน้า */
+}
+
+#messageContainer {
+    overflow-y: auto; /* ทำให้สามารถเลื่อนดูข้อความได้ */
+    max-height: 500px; /* ปรับความสูงตามต้องการ */
+    padding-bottom: 60px; /* เพิ่ม padding เพื่อไม่ให้ข้อความถูกซ่อนใต้ footer */
+}
+
 .chat-container {
     display: flex;
     flex-direction: column;
@@ -339,6 +361,7 @@ body {
         margin-right: 10px;
         cursor: pointer;
     }
+
 
 /* Chat Placeholder */
 #chatSection {
