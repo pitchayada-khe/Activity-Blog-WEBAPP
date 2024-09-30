@@ -65,6 +65,8 @@
                     <button id="sendMessageButton"><img src="https://img5.pic.in.th/file/secure-sv1/send_7091803.png" alt="send 7091803" border="0"></button>
                 </div>
             `);
+            chatContainer.scrollTop(chatContainer[0].scrollHeight);
+            chatContainer.animate({ scrollTop: chatContainer[0].scrollHeight }, 500);
         },
         error: function () {
             alert('Failed to load chat messages.');
@@ -187,6 +189,9 @@ $(document).on('click', '#sendMessageButton', function () {
                         </div>
                     `;
                     chatContainer.append(messageHtml);
+                    chatContainer.scrollTop(chatContainer[0].scrollHeight);
+                    chatContainer.animate({ scrollTop: chatContainer[0].scrollHeight }, 500);
+
                 } else {
                     alert('Failed to send message.');
                 }
