@@ -3,13 +3,6 @@
     console.log("Current groupId on click: ", groupId);
     $('#create-group-submit-btn').attr('data-group-id', groupId);
 
-    function formatTime(timestamp) {
-        const time = new Date(timestamp);
-        const hours = String(time.getUTCHours()).padStart(2, '0');
-        const minutes = String(time.getUTCMinutes()).padStart(2, '0');
-        return `${hours}:${minutes}`;
-    }
-
     $.ajax({
         url: '/Home/getMessage',
         type: 'GET',
@@ -37,6 +30,7 @@
 
             if (response && response.Messages && response.Messages.length > 0) {
                 response.Messages.forEach(function (message) {
+                    console.log('info', message)
                     var messageHtml;
                     if (message.IsCurrentUser) {
                         messageHtml = `
@@ -56,7 +50,7 @@
                             <div class="receiveMessage">
                                 <img src="${message.ProfileImg}" alt="${message.Username}" class="user-icon">
                                 <span class="message">${message.Message}</span>
-                                <span class="time">${formatTime(message.Timestamp)} </span>
+                                <span class="time">${formatTime(message.Timestamp)}</span>
                             </div>`;
                     }
                     chatContainer.append(messageHtml);
@@ -80,7 +74,7 @@
 
 
 $(document).on('click', '#userIconButton', function () {
-    var groupId = $(this).data('group-id'); 
+    var groupId = $(this).data('group-id');
     loadMembers(groupId);
     $('#create-group-submit-btn').attr('data-group-id', groupId);
 });
@@ -88,9 +82,9 @@ $(document).on('click', '#userIconButton', function () {
 
 function loadMembers(groupId) {
     $.ajax({
-        url: '/Home/GetGroupMembers', 
+        url: '/Home/GetGroupMembers',
         type: 'GET',
-        data: { groupId: groupId }, 
+        data: { groupId: groupId },
         success: function (response) {
             var memberList = $('.modal-group-user-list');
             memberList.empty();
@@ -103,7 +97,7 @@ function loadMembers(groupId) {
                             <img src="/img/${member.ProfileImg}" alt="${member.Username}" class="group-icon">
                             <span>${member.Username}</span>
                         </li>`;
-                    memberList.append(memberHtml); 
+                    memberList.append(memberHtml);
                 });
             } else {
                 memberList.append('<li>No members found in this group.</li>');
@@ -162,3 +156,53 @@ $(document).on('click', '#create-group-submit-btn', function () {
         }
     });
 });
+
+// send new message
+$(document).on('click', '#sendMessageButton', function () {
+    var messageInput = $('#messageInput').val().trim();
+    var groupId = $('#create-group-submit-btn').attr('data-group-id');
+
+    if (messageInput && groupId) {
+        $.ajax({
+            url: '/Home/SendMessage',
+            type: 'POST',
+            data: {
+                groupId: groupId,
+                message: messageInput
+            },
+            success: function (response) {
+                console.log('info', response)
+                if (response.success) {
+                    $('#messageInput').val('');
+
+                    var chatContainer = $('#messageContainer');
+                    var messageHtml = `
+                        <div style="text-align: right; margin-right: 5%;">
+                            <span class="username">${response.Username}</span>
+                        </div>
+                        <div class="sendMessage">
+                            <span class="time">${formatTime(response.Timestamp)} </span>
+                            <span class="message">${response.Message}</span>
+                            <img src="${response.ProfileImg}" alt="${response.Username}" class="user-icon">
+                        </div>
+                    `;
+                    chatContainer.append(messageHtml);
+                } else {
+                    alert('Failed to send message.');
+                }
+            },
+            error: function () {
+                alert('Error sending message.');
+            }
+        });
+    } else {
+        alert('Please enter a message.');
+    }
+});
+
+function formatTime(timestamp) {
+    const time = new Date(timestamp);
+    const hours = String(time.getHours()).padStart(2, '0');
+    const minutes = String(time.getMinutes()).padStart(2, '0');
+    return `${hours}:${minutes}`;
+}
