@@ -146,3 +146,9 @@
 
 
 
+@media only screen and (max-width: 820px) {
+    /* Stack the sections vertically */
+    .navbar-left a {
+        margin: 0 10px
+    }
+}

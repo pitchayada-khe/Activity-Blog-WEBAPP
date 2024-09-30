@@ -260,9 +260,7 @@ body, html {
         transform: scale(1.05); /* ¢ÂÒÂ¢¹Ò´àÅç¡¹éÍÂà¾×èÍãËé´Ùà´è¹ */
     }
 
-    .activity-filter-button:hover {
-        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍªÕé»ØèÁ */
-    }
+
 
     .activity-select-type select.active {
         background-color: #1F4068; /* Active background color */
@@ -384,6 +382,7 @@ body, html {
     background-color: #ffffff; /* ·ÓãËéÁÕ¾×é¹ËÅÑ§ÊÕ¢ÒÇ */
     box-sizing: border-box;
     float: right; /* ทำให้ชิดขวา */
+
 }
     /* Style when the condition is 2/2 */
     .activity-comments.full {
@@ -404,11 +403,12 @@ body, html {
     text-align: center;
     font-size: 16px;
     font-weight: bold;
-    color:white;
+    color: white;
 }
     /* Hover effect for comment button */
     .activity-comment-section:hover {
         text-decoration: underline; /* Underline text on hover */
+
     }
 
 .number-input {

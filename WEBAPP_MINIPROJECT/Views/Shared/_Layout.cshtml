@@ -12,7 +12,11 @@
 </head>
 <body>
     <div class="navbar">
+        <a>
+            <img src="https://cdn-icons-png.flaticon.com/512/609/609803.png" width="30">
+        </a>
         <div class="navbar-left">
+           
             <a href="@Url.Action("Index", "Home")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")">
                 <img src="https://cdn-icons-png.flaticon.com/512/609/609803.png" alt="Home" width="20">Home
             </a>
