@@ -1,4 +1,4 @@
-$(document).ready(function () {
+﻿$(document).ready(function () {
     function formatTime(timeString) {
         const date = new Date(`1970-01-01T${timeString}Z`);
         const hours = String(date.getUTCHours()).padStart(2, '0');
@@ -96,58 +96,57 @@ $(document).ready(function () {
                         const isClosedActivity = eventData.JoinedMax || eventData.StatusClosed;
 
                         var cardHtml = `
-                        <div class="activity-post-card" data-type="${eventData.ActivityType}">
-                            <button class="activity-join-button" id="joinButton${index}" method="post" action="@Url.Action("Joined", "Home")">Join</button>
-                            <div class="activity-post-header">
-                                <div class="profile-info">
-                                    <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar">
-                                    <div class="activity-username">${eventData.Username || 'No Username'}</div>
-                                    <div class="activity-post-minute-ago"> ${isClosedActivity ? 'closed activity' : `${eventData.TimeUntilActivity}`}
-                    </div>
-                                </div>
-                                <div class="activity-post-info">
-                                    <div class="activity-post-header-row">
-                                        <div class="activity-post-title">${eventData.Title || 'No Title'}</div>
+                            <div class="activity-post-card" data-type="${eventData.ActivityType}">
+                                <button class="activity-join-button" id="joinButton${index}" method="post" action="@Url.Action("Joined", "Home")">Join</button>
+                                <div class="activity-post-header">
+                                    <div class="profile-info">
+                                        <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar">
+                                        <div class="activity-username">${eventData.Username || 'No Username'}</div>
+                                        <div class="activity-post-minute-ago"> ${isClosedActivity ? 'closed activity' : `${eventData.TimeUntilActivity}`} </div>
                                     </div>
-                                    <div class="activity-post-details">${eventData.Detail || 'No Details'}</div>
-                                </div>
-                                <div class="activity-post-date-time">
-                                    <div class="activity-post-date">Activity Date : ${formatDate(eventData.ActivityDate) || 'No Date'}</div>
-                                    <div class="activity-post-time">(${formatTime(eventData.ActivityTime) || 'No Time'})</div>
-                                </div>
-                                <div class="activity-post-date-time">
-                                    <div class="activity-post-date">Closing Date : ${formatDate(eventData.ClosingDate) || 'No Date'}</div>
-                                    <div class="activity-post-time">(${formatTime(eventData.ClosingTime) || 'No Time'})</div>
-                                </div>
-                                    <div class="activity-comments" id="memberCount${index}">${memberJoinedCount}/${memberCount || 'N/A'}</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="activity-comment-section" data-type="${eventData.ActivityType}">
-                            <label class="open-modal-button" data-activity-id="${eventData.ActivityId}" data-modal-id="commentModal${index}">Comment</label>
-                        </div>
-
-                        <!-- Modal Structure -->
-                        <div id="commentModal${index}" class="modal">
-                            <div class="modal-content">
-                                <span class="close-modal">&times;</span>
-                                <h3 class="post-name-modal-comment">Post : ${eventData.Title || 'No Title'}</h3>
-                                <div class="comment-container" id="commentContainer${index}">
-                                    <!-- Comments will be dynamically loaded here -->
-                                </div>
-
-                                <!-- Input comments here -->
-                                <div class="comment-input-container">
-                                    <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput${index}">
-                                    <div class="send-comment-button" data-activity-id="${eventData.ActivityId}" id="sendCommentButton${index}">
-                                    <div class="send-comment-button-box">
-                                        <img src="https://media.discordapp.net/attachments/1115598252742553742/1289243610059112578/send_1.png?ex=66f81d2d&is=66f6cbad&hm=9e2752f79a544990aee839b6be1a4c8ed45d173dfb932acb4f948847c6b8b4f1&=&format=webp&quality=lossless&width=640&height=640" alt="Send Message">
+                                    <div class="activity-post-info">
+                                        <div class="activity-post-header-row">
+                                            <div class="activity-post-title">${eventData.Title || 'No Title'}</div>
+                                        </div>
+                                        <div class="activity-post-details">${eventData.Detail || 'No Details'}</div>
                                     </div>
+                                    <div class="activity-post-date-time">
+                                        <div class="activity-post-date">Activity Date : ${formatDate(eventData.ActivityDate) || 'No Date'}</div>
+                                        <div class="activity-post-time">(${formatTime(eventData.ActivityTime) || 'No Time'})</div>
+                                    </div>
+                                    <div class="activity-post-date-time">
+                                        <div class="activity-post-date">Closing Date : ${formatDate(eventData.ClosingDate) || 'No Date'}</div>
+                                        <div class="activity-post-time">(${formatTime(eventData.ClosingTime) || 'No Time'})</div>
+                                    </div>
+                                        <div class="activity-comments" id="memberCount${index}">${memberJoinedCount}/${memberCount || 'N/A'}</div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    `;
+                            <div class="activity-comment-section" data-type="${eventData.ActivityType}">
+                                <label class="open-modal-button" data-activity-id="${eventData.ActivityId}" data-modal-id="commentModal${index}">Comment</label>
+                            </div>
+
+                            <!-- Modal Structure -->
+                            <div id="commentModal${index}" class="modal">
+                                <div class="modal-content">
+                                    <span class="close-modal">&times;</span>
+                                    <h3 class="post-name-modal-comment">Post : ${eventData.Title || 'No Title'}</h3>
+                                    <div class="comment-container" id="commentContainer${index}">
+                                        <!-- Comments will be dynamically loaded here -->
+                                    </div>
+
+                                    <!-- Input comments here -->
+                                    <div class="comment-input-container">
+                                        <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput${index}">
+                                        <div class="send-comment-button" data-activity-id="${eventData.ActivityId}" id="sendCommentButton${index}">
+                                        <div class="send-comment-button-box">
+                                            <img src="https://media.discordapp.net/attachments/1115598252742553742/1289243610059112578/send_1.png?ex=66f81d2d&is=66f6cbad&hm=9e2752f79a544990aee839b6be1a4c8ed45d173dfb932acb4f948847c6b8b4f1&=&format=webp&quality=lossless&width=640&height=640" alt="Send Message">
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
                         eventsContainer.append(cardHtml);
 
                         //Check Post Owner
@@ -195,10 +194,10 @@ $(document).ready(function () {
                             $(this).addClass('active');
                         });
 
-                        // Attach click event for send comment button
-                        $('.send-comment-button').on('click', function () {
-                            const activityId = $(this).data('activity-id'); // Get activity ID
-                            const index = $(this).closest('.modal').attr('id').replace('commentModal', ''); // Get index from modal ID
+                        // Event delegation สำหรับการ submit comment
+                        $(document).off('click', '.send-comment-button').on('click', '.send-comment-button', function () {
+                            const activityId = $(this).data('activity-id');
+                            const index = $(this).attr('id').replace('sendCommentButton', '');
                             submitComment(activityId, index);
                         });
 
@@ -467,6 +466,7 @@ $(document).ready(function () {
                         success: function (response) {
                             console.log('Comment added successfully:', response);
                             commentInput.val('');
+                            console.log(response)
                             loadComments(activityId, index);
                         },
                         error: function (xhr, status, error) {
