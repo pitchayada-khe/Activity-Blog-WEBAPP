@@ -1,4 +1,4 @@
-@{
+﻿@{
     ViewData["Title"] = "MyPostPage";
 }
 
@@ -25,65 +25,74 @@
             <div class="post-column">
                 <div class="section-header">My Post</div>
                     <div class="event-post-card-box">
-                        @foreach (var post in Model.CreatedPosts)
+                    @if (Model.CreatedPosts == null || Model.CreatedPosts.Count == 0)
                         {
-                            var isPostClosed = post.ClosingDate < DateTime.Now.Date || (post.ClosingDate == DateTime.Now.Date && post.ClosingTime <= DateTime.Now.TimeOfDay);
-                            var isPostDisabled = isPostClosed || (post.MemberJoinedCount >= post.MemberCount);
-
-                            <div class="post-card">
-                                <div class="user-info">
-                                    <div class="avatar-img">
-                                        <img src="~/img/@post.ProfileImg" alt="Avatar">
-                                    </div>
-                                    <div class="user-details">
-                                        <span class="user-name">@post.Username</span>
-                                        <div class="status-info">
-                                            <span class="membercount-status-label">@post.MemberJoinedCount/@post.MemberCount</span>
-                                            <span class="time-stamp">@post.TimeUntilActivity</span>
-
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="post-content">
-                                    <div class="chat-post-title">@post.Title</div>
-                                        <p class="chat-post-detail">@post.Detail</p>
-                                        <div class="chat-post-date-time">
-                                            <div class="chat-post-date">
-                                            Activity Date: @post.ActivityDate.ToString("dd-MM-yyyy") (@($"{post .ActivityTime.Hours:D2}:{post.ActivityTime.Minutes:D2}"))
-                                            </div>
-                                    </div>
-                                    <div class="chat-post-date-time">
-                                        <div class="chat-post-date" style="margin-bottom: 10px;">
-                                            Closing Date: @post.ClosingDate.ToString("dd-MM-yyyy") (@($"{post.ClosingTime?.Hours:D2}:{post.ClosingTime?.Minutes:D2}"))
-                                        </div>
-                                    </div>
-                                    <div class="flex" style="margin-top:40px; margin-left:64%;">
-                                        @if (isPostDisabled)
-                                        {
-                                            <button type="button" class="closePostButton closed"
-                                                    style="margin-right: 10px;" disabled>
-                                                Post Closed
-                                            </button>
-                                        }
-                                        else
-                                        {
-                                            <form method="post" action="@Url.Action("ClosePost", "MyPost")" onsubmit="disableButton(this)">
-                                                <input type="hidden" name="id" value="@post.ActivityId" />
-                                                <button type="submit" class="closePostButton"
-                                                        style="margin-right: 10px;">
-                                                    Close Post
-                                                </button>
-                                            </form>
-                                        }
-                                        <form method="post" action="@Url.Action("DeletePost", "MyPost")" onsubmit="return confirm('Are you sure you want to delete this post?');">
-                                            <input type="hidden" name="id" value="@post.ActivityId" />
-                                            <button type="submit" class="button-delete">Delete Post</button>
-                                        </form>
-                                    </div>
-
-                                </div>
+                            <div class="no-posts-message">
+                            <p>There are no activities yet!</p>
                             </div>
+                        }
+                        else
+                        {
+                            @foreach (var post in Model.CreatedPosts)
+                            {
+                                var isPostClosed = post.ClosingDate < DateTime.Now.Date || (post.ClosingDate == DateTime.Now.Date && post.ClosingTime <= DateTime.Now.TimeOfDay);
+                                var isPostDisabled = isPostClosed || (post.MemberJoinedCount >= post.MemberCount);
+
+                                <div class="post-card">
+                                    <div class="user-info">
+                                        <div class="avatar-img">
+                                            <img src="~/img/@post.ProfileImg" alt="Avatar">
+                                        </div>
+                                        <div class="user-details">
+                                            <span class="user-name">@post.Username</span>
+                                            <div class="status-info">
+                                                <span class="membercount-status-label">@post.MemberJoinedCount/@post.MemberCount</span>
+                                                <span class="time-stamp">@post.TimeUntilActivity</span>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="post-content">
+                                        <div class="chat-post-title">@post.Title</div>
+                                            <p class="chat-post-detail">@post.Detail</p>
+                                            <div class="chat-post-date-time">
+                                                <div class="chat-post-date">
+                                                Activity Date: @post.ActivityDate.ToString("dd-MM-yyyy") (@($"{post .ActivityTime.Hours:D2}:{post.ActivityTime.Minutes:D2}"))
+                                                </div>
+                                        </div>
+                                        <div class="chat-post-date-time">
+                                            <div class="chat-post-date" style="margin-bottom: 10px;">
+                                                Closing Date: @post.ClosingDate.ToString("dd-MM-yyyy") (@($"{post.ClosingTime?.Hours:D2}:{post.ClosingTime?.Minutes:D2}"))
+                                            </div>
+                                        </div>
+                                        <div class="flex" style="margin-top:40px; margin-left:64%;">
+                                            @if (isPostDisabled)
+                                            {
+                                                <button type="button" class="closePostButton closed"
+                                                        style="margin-right: 10px;" disabled>
+                                                    Post Closed
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <form method="post" action="@Url.Action("ClosePost", "MyPost")" onsubmit="disableButton(this)">
+                                                    <input type="hidden" name="id" value="@post.ActivityId" />
+                                                    <button type="submit" class="closePostButton"
+                                                            style="margin-right: 10px;">
+                                                        Close Post
+                                                    </button>
+                                                </form>
+                                            }
+                                            <form method="post" action="@Url.Action("DeletePost", "MyPost")" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                                <input type="hidden" name="id" value="@post.ActivityId" />
+                                                <button type="submit" class="button-delete">Delete Post</button>
+                                            </form>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
                         }
                 </div>
             </div>
@@ -92,44 +101,53 @@
             <div class="activity-column">
                 <div class="section-header">Activities</div>
                     <div class="activity-card-box">
-                        @foreach (var activity in Model.JoinedActivities)
-                        {
-                            <div class="activity-card">
-                                <div class="user-info">
-                                    <div class="avatar-img">
-                                        <img src="~/img/@activity.ProfileImg" alt="Avatar">
-                                    </div>
-                                    <div class="user-details">
-                                        <span class="user-name">@activity.Username</span>
-                                        <div class="status-info">
-                                            <span class="membercount-status-label">@activity.MemberJoinedCount/@activity.MemberCount</span>
-                                            <span class="time-stamp">@activity.TimeUntilStartActivity</span>
-                                        </div>
-                                    </div>
+                        @if (Model.JoinedActivities == null || Model.JoinedActivities.Count == 0)
+                            {
+                                <div class="no-posts-message">
+                                <p>No participation in the event yet!</p>
+                                </div>
+                            }
+                            else
+                            {
+                                @foreach (var activity in Model.JoinedActivities)
+                                {
+                                    <div class="activity-card">
+                                        <div class="user-info">
+                                            <div class="avatar-img">
+                                                <img src="~/img/@activity.ProfileImg" alt="Avatar">
+                                            </div>
+                                            <div class="user-details">
+                                                <span class="user-name">@activity.Username</span>
+                                                <div class="status-info">
+                                                    <span class="membercount-status-label">@activity.MemberJoinedCount/@activity.MemberCount</span>
+                                                    <span class="time-stamp">@activity.TimeUntilStartActivity</span>
+                                                </div>
+                                            </div>
 
-                                </div>
-                                <div class="post-content">
-                                    <div class="chat-post-title">@activity.Title</div>
-                                    <p class="chat-post-detail">@activity.Detail</p>
-                                    <div class="chat-post-date-time">
-                                        <div class="chat-post-date" style="margin-bottom: 10px;">
-                                            Activity Date: @activity.ActivityDate.ToString("dd-MM-yyyy") (@($"{activity.ActivityTime.Hours:D2}:{activity.ActivityTime.Minutes:D2}"))
+                                        </div>
+                                        <div class="post-content">
+                                            <div class="chat-post-title">@activity.Title</div>
+                                            <p class="chat-post-detail">@activity.Detail</p>
+                                            <div class="chat-post-date-time">
+                                                <div class="chat-post-date" style="margin-bottom: 10px;">
+                                                    Activity Date: @activity.ActivityDate.ToString("dd-MM-yyyy") (@($"{activity.ActivityTime.Hours:D2}:{activity.ActivityTime.Minutes:D2}"))
+                                                </div>
+                                            </div>
+                                            <div class="chat-post-date-time">
+                                                <div class="chat-post-date">
+                                                    Closing Date: @activity.ClosingDate.ToString("dd-MM-yyyy") (@($"{activity.ClosingTime?.Hours:D2}:{activity.ClosingTime?.Minutes:D2}"))
+                                                </div>
+                                            </div>
+                                            <div class="button-post-card-join" style="position: relative; margin-top: 40px; margin-left: 64%; display: flex; gap: 10px; justify-content: flex-end;">
+                                                <form method="post" action="@Url.Action("UnJoin", "MyPost")" onsubmit="return confirm('Are you sure you want to unjoin this activity?');">
+                                                    <input type="hidden" name="activityId" value="@activity.ActivityId" />
+                                                    <button type="submit" class="un-joined-button">UnJoin</button>
+                                                </form>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="chat-post-date-time">
-                                        <div class="chat-post-date">
-                                            Closing Date: @activity.ClosingDate.ToString("dd-MM-yyyy") (@($"{activity.ClosingTime?.Hours:D2}:{activity.ClosingTime?.Minutes:D2}"))
-                                        </div>
-                                    </div>
-                                    <div class="button-post-card-join" style="position: relative; margin-top: 40px; margin-left: 64%; display: flex; gap: 10px; justify-content: flex-end;">
-                                        <form method="post" action="@Url.Action("UnJoin", "MyPost")" onsubmit="return confirm('Are you sure you want to unjoin this activity?');">
-                                            <input type="hidden" name="activityId" value="@activity.ActivityId" />
-                                            <button type="submit" class="un-joined-button">UnJoin</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        } 
+                                }
+                            }
                 </div>
             </div>
         </div>

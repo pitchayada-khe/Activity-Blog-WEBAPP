@@ -365,6 +365,21 @@ namespace WEBAPP_MINIPROJECT.Controllers
             return Ok(activity);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> GetActivityIdByGroupId(int groupId)
+        {
+            var activity = await _db.ChatGroup
+                .Where(cg => cg.chatgroup_id == groupId)
+                .Select(cg => new { activity_id = cg.activity_id })
+                .FirstOrDefaultAsync();
+
+            if (activity == null)
+            {
+                return NotFound("Group not found.");
+            }
+
+            return Ok(new { activity_id = activity.activity_id });
+        }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
