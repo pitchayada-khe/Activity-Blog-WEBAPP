@@ -1,5 +1,7 @@
 ﻿$('.group-item').on('click', function () {
     const groupId = $(this).data('group');
+    console.log("Current groupId on click: ", groupId);
+    $('#create-group-submit-btn').attr('data-group-id', groupId);
 
     function formatTime(timestamp) {
         const time = new Date(timestamp);
@@ -79,7 +81,8 @@
 
 $(document).on('click', '#userIconButton', function () {
     var groupId = $(this).data('group-id'); 
-    loadMembers(groupId); 
+    loadMembers(groupId);
+    $('#create-group-submit-btn').attr('data-group-id', groupId);
 });
 
 
@@ -90,8 +93,7 @@ function loadMembers(groupId) {
         data: { groupId: groupId }, 
         success: function (response) {
             var memberList = $('.modal-group-user-list');
-            memberList.empty(); 
-
+            memberList.empty();
             $('#create-group-submit-btn').attr('data-group-id', groupId);
 
             if (response && response.length > 0) {
@@ -121,18 +123,26 @@ $(document).on('click', '#create-group-close-btn', function (e) {
 });
 
 $(document).on('click', '#create-group-submit-btn', function () {
-    var groupId = $(this).data('group-id');
+
+    var groupId = $(this).attr('data-group-id');
+    console.log("Current groupId on click: ", groupId);
+
+    $('.modal-group-user-list').empty();
+    var userList = $('.modal-group-user-list');
+    userList.empty();
 
     $.ajax({
         url: '/Home/GetAvailableMembers',
         type: 'GET',
         data: { groupId: groupId },
         success: function (response) {
+            console.log(response)
             var userList = $('.modal-group-user-list');
             userList.empty();
 
             if (response && response.length > 0) {
                 response.forEach(function (user) {
+                    console.log('info', user)
                     var userItem = `
                         <li>
                             <img src="/img/${user.ProfileImg}" alt="${user.Username}" class="group-icon">

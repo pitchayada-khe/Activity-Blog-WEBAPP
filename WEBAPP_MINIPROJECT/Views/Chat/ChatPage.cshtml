@@ -93,20 +93,16 @@
             </section>
         </div>
     </div>
+
     <script>
         const groupItems = document.querySelectorAll('.sidebar .group-item');
 
         document.addEventListener('DOMContentLoaded', function () {
-            // เลือกทุกกลุ่มไอเท็ม
             const groupItems = document.querySelectorAll('.group-item');
 
-            // ฟังก์ชันสำหรับการจัดการการคลิก
             groupItems.forEach(item => {
                 item.addEventListener('click', function () {
-                    // ลบคลาส 'active' จากไอเท็มอื่น ๆ
                     groupItems.forEach(i => i.classList.remove('active'));
-
-                    // เพิ่มคลาส 'active' ให้กับไอเท็มที่ถูกเลือก
                     this.classList.add('active');
                 });
             });
