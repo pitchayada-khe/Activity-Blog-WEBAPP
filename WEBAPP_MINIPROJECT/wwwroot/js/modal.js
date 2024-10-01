@@ -16,21 +16,34 @@ btn.onclick = function (event) {
                 const notificationList = document.querySelector('.notification-list');
                 notificationList.innerHTML = ''; // Clear existing notifications
 
-                notifications.forEach(notification => {
-                    console.log('info', notification)
+                if (notifications.length === 0) {
+                    // Show a message when there are no notifications
                     const li = document.createElement('li');
                     li.classList.add('notification-list-item');
                     li.innerHTML = `
-                        <div class="notification-avatar">
-                            <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
-                        </div>
                         <div class="notification-text">
-                            <p><strong>${notification.Message}</strong></p>
-                            <span class="notification-time">${notification.TimeAgo}</span>
+                            <p><strong>No notifications available</strong></p>
                         </div>
                     `;
-                    notificationList.appendChild(li); // Append new notification
-                });
+                    notificationList.appendChild(li); // Append no notification message
+                } else {
+                    // Display notifications if available
+                    notifications.forEach(notification => {
+                        console.log('info', notification);
+                        const li = document.createElement('li');
+                        li.classList.add('notification-list-item');
+                        li.innerHTML = `
+                            <div class="notification-avatar">
+                                <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
+                            </div>
+                            <div class="notification-text">
+                                <p><strong>${notification.Message}</strong></p>
+                                <span class="notification-time">${notification.TimeAgo}</span>
+                            </div>
+                        `;
+                        notificationList.appendChild(li); // Append new notification
+                    });
+                }
 
                 modal.style.display = "flex"; // Show modal with flex to center it
                 isModalOpen = true; // Set the modal state to open
@@ -38,6 +51,7 @@ btn.onclick = function (event) {
             .catch(error => console.error('Error fetching notifications:', error));
     }
 };
+
 
 // Close the modal when the 'x' is clicked
 closeBtn.onclick = function () {
