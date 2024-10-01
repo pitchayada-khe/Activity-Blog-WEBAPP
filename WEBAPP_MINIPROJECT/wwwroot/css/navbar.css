@@ -7,15 +7,41 @@
     border-radius: 15px; /* มุมโค้งมนมากขึ้น */
     font-family: 'Poppins', sans-serif; /* ใช้ฟอนต์ Poppins เพื่อความทันสมัยและดูสะอาด */
     background-color: #206A5D;
-    animation: animatedGradient 8s ease infinite; /* ใช้แอนิเมชันที่ทำให้สีเคลื่อนไหว */
     background-size: 400% 400%; /* ทำให้การเปลี่ยนสีแสดงผลชัดขึ้น */
     font-family: 'Kanit', sans-serif; /* Apply Kanit font globally */
 }
+
+.logo-image {
+    width :14%;
+}
+/* Add this keyframes animation at the beginning of your CSS */
+@keyframes titleAnimation {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply the animation to the navbar title */
+#navbar-title {
+    display: inline-block;
+    font-size: 30px; /* ขนาดตัวอักษร */
+    color: white; /* สีเริ่มต้นของข้อความ */
+    animation: titleAnimation 0.8s ease-in-out; /* Animation applied here */
+}
+
+
 
 .navbar-left {
     display: flex;
     justify-content: center;
     flex: 1;
+    margin-right: 6%;
 }
 
     .navbar-left img {
@@ -42,6 +68,7 @@
     transition: all 0.3s ease; /* เพิ่มเอฟเฟกต์การเคลื่อนไหว */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     font-weight: bold;
+    margin-left:2%;
 }
 
     .navbar-left a.active {
@@ -147,8 +174,44 @@
 
 
 @media only screen and (max-width: 820px) {
-    /* Stack the sections vertically */
+    /* ปรับขนาด navbar-left a */
     .navbar-left a {
-        margin: 0 10px
+        margin: 0 10px; /* ระยะห่างระหว่างลิงก์ */
+        font-size: 10px; /* ลดขนาดตัวอักษรลง */
+        width: 100px; /* กำหนดขนาดปุ่ม */
+        height: 40px; /* ลดขนาดความสูงของปุ่ม */
     }
+    #navbar-title {
+        display: inline-block;
+        font-size: 20px; /* ขนาดตัวอักษร */
+        color: white; /* สีเริ่มต้นของข้อความ */
+    }
+
+    /* ปรับขนาดปุ่ม login และ register */
+    .login-btn, .register-btn {
+        padding: 10px 20px; /* ลด padding ของปุ่ม */
+        font-size: 14px; /* ลดขนาดตัวอักษรของปุ่ม */
+    }
+
+    /* ปรับขนาดโปรไฟล์ */
+    .profile-pic {
+        width: 40px; /* ขนาดรูปโปรไฟล์เล็กลง */
+        height: 40px; /* ขนาดรูปโปรไฟล์เล็กลง */
+    }
+
+    .username {
+        font-size: 16px; /* ลดขนาดตัวอักษรของชื่อผู้ใช้ */
+    }
+
+    /* Dropdown menu */
+    .dropdown {
+        width: 150px; /* กำหนดความกว้างของ dropdown */
+    }
+
+        .dropdown ul li a {
+            font-size: 12px; /* ลดขนาดตัวอักษรใน dropdown */
+        }
+    .logo-image {
+    width :18%;
+}
 }
