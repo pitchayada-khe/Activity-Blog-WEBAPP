@@ -39,22 +39,22 @@
                     var messageHtml;
                     if (message.IsCurrentUser) {
                         messageHtml = `
-                            <div style="text-align: right; margin-right: 5%;">
+                            <div style="text-align: right; margin-right: 4%;">
                                 <span class="username">${message.Username}</span>
                             </div>
                             <div class="sendMessage">
                                 <span class="time">${formatTime(message.Timestamp)}</span>
-                                <span class="message">${message.Message}</span>                                
+                                <span class="message" id="messageUser">${message.Message}</span>                                
                                 <img src="${message.ProfileImg}" alt="${message.Username}" class="user-icon">
                             </div>`;
                     } else {
                         messageHtml = `
-                            <div style="margin-left: 5%;">
+                            <div style="margin-left: 4%;">
                                 <span class="username">${message.Username}</span>
                             </div>
                             <div class="receiveMessage">
                                 <img src="${message.ProfileImg}" alt="${message.Username}" class="user-icon">
-                                <span class="message">${message.Message}</span>
+                                <span class="message" id="messageUser">${message.Message}</span>
                                 <span class="time">${formatTime(message.Timestamp)}</span>
                             </div>`;
                     }
@@ -268,9 +268,6 @@ $(document).on('click', '#new-member-add-btn', function () {
         }
     });
 });
-
-
-
 
 // old code by noey from createGroupModal.js
 document.addEventListener('DOMContentLoaded', function () {

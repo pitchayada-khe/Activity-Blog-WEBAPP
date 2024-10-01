@@ -199,34 +199,6 @@ body {
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
     }
 
-#chatHeader {
-    position: relative; /* หรือ fixed หากคุณต้องการให้มันอยู่ที่มุมมองที่กำหนด */
-    background-color: white; /* หรือสีพื้นหลังอื่น */
-    padding: 10px; /* เพิ่มระยะห่าง */
-    z-index: 10; /* ช่วยให้แน่ใจว่ามันอยู่ด้านหน้า */
-}
-
-#chatFooter {
-    position: fixed; /* หรือ absolute หากต้องการให้มันเคลื่อนไหวตาม scroll */
-    bottom: 0;
-    background-color: white; /* หรือสีพื้นหลังอื่น */
-    padding: 10px; /* เพิ่มระยะห่าง */
-    box-shadow: 0 -2px 5px rgba(0,0,0,0.1); /* เพิ่มเงาเพื่อให้ footer ดูเด่น */
-    z-index: 10; /* ช่วยให้แน่ใจว่ามันอยู่ด้านหน้า */
-}
-
-#messageContainer {
-    overflow-y: auto; /* ทำให้สามารถเลื่อนดูข้อความได้ */
-    max-height: 500px; /* ปรับความสูงตามต้องการ */
-    padding-bottom: 60px; /* เพิ่ม padding เพื่อไม่ให้ข้อความถูกซ่อนใต้ footer */
-}
-
-.chat-container {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-}
-
 .chat .chat-header a {
     display: flex;
     align-items: center;
@@ -271,6 +243,7 @@ body {
     background-color: #F1F8E9; /* Very light shade to provide contrast */
     max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
     overflow-y: auto; /* Add vertical scrollbar if content overflows */
+    margin-bottom :60px;
 }
 
 /* Customizing the scrollbar */
@@ -291,7 +264,6 @@ body {
 .chat .receiveMessage {
     display: flex;
     align-items: flex-end;
-    margin-bottom: 20px;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to received messages */
 }
 
@@ -309,6 +281,14 @@ body {
             padding: 10px;
         }
 
+.receiveMessage .message {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background-color: azure;
+    border-radius: 15px;
+    padding: 5px 15px;
+    margin-right : 0.5%;
+}
+
 /* Sent Message Styling */
 .chat .sendMessage {
     display: flex;
@@ -316,7 +296,10 @@ body {
     margin-bottom: 20px;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to sent messages */
     border-radius: 10px;
-    padding: 10px;
+    align-items : flex-end;
+}
+.chat .time{
+    font-size : 12px;
 }
 
     .chat .sendMessage img {
@@ -324,6 +307,19 @@ body {
         height: 36px;
         margin-left: 10px;
     }
+.sendMessage .message {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background-color: azure;
+    border-radius: 15px;
+    padding: 5px 15px;
+    margin-left: 0.5%;
+}
+.chat .username {
+    color: black;
+    font-size: 14px;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+}
 
 /* Chat Footer Styling */
 .chat .chat-footer {
@@ -336,9 +332,8 @@ body {
     border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
     position: fixed; /* Fixed position */
     bottom: 0; /* Stick to the bottom */
-    width: 75%; /* Make sure it matches the width of the chat */
+    width: 76.5%; /* Make sure it matches the width of the chat */
 }
-
 
     .chat .chat-footer button {
         background-color: transparent;
