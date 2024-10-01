@@ -153,7 +153,9 @@ $(document).on('click', '#create-group-submit-btn', function () {
                         <li>
                             <img src="/img/${user.ProfileImg}" alt="${user.Username}" class="group-icon">
                             <span>${user.Username}</span>
-                            <input type="checkbox" name="user" value="${user.account_id}">
+                            <div class="checkbox-container">
+                                <input type="checkbox" name="user" value="${user.account_id}">
+                            </div>
                         </li>`;
                     userList.append(userItem);
                 });
