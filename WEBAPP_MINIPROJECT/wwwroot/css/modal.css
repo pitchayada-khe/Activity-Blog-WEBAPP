@@ -111,6 +111,19 @@
     overflow-y: auto;
     max-height: 45vh;
 }
+/* Customizing the scrollbar */
+    .comment-container::-webkit-scrollbar {
+        width: 8px; /* Width of the scrollbar */
+    }
+
+    .comment-container::-webkit-scrollbar-thumb {
+        background-color: #ccc; /* Color of the scrollbar */
+        border-radius: 10px; /* Rounded corners */
+    }
+
+        .comment-container::-webkit-scrollbar-thumb:hover {
+            background-color: #ccc; /* Darker color when hovered */
+        }
 
 .post-name-modal-comment {
     margin-top: 0;
@@ -152,6 +165,19 @@
     overflow-y: scroll;
     max-height: 45vh;
 }
+/* Customizing the scrollbar */
+    .notification-box::-webkit-scrollbar {
+        width: 8px; /* Width of the scrollbar */
+    }
+
+    .notification-box::-webkit-scrollbar-thumb {
+        background-color: #ccc; /* Color of the scrollbar */
+        border-radius: 10px; /* Rounded corners */
+    }
+
+        .notification-box::-webkit-scrollbar-thumb:hover {
+            background-color: #ccc; /* Darker color when hovered */
+        }
 
 /* Modal Content */
 .notification-modal-content {

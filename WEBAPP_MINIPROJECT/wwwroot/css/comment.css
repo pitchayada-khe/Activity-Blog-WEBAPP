@@ -420,6 +420,9 @@ body, html {
 }
 
 
+.activity-input-detail {
+    resize: vertical;
+}
 /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/ /*index*/
 /* Show the dropdown toggle only on smaller screens */
 @media only screen and (max-width: 820px) {
@@ -448,7 +451,9 @@ body, html {
         max-height: 0;
         width: 48%;
         transition: max-height 0.5s ease, opacity 0.5s ease, visibility 0.5s ease, width 0.5s ease, margin-top 0.5s ease; /* Smooth transition */
+
     }
+
 
         /* When the activity-left-section becomes active (dropdown expands) */
         .activity-left-section.active {
