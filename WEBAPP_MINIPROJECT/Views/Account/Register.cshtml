@@ -31,17 +31,20 @@
 
             <form asp-controller="Account" method="POST" asp-action="Register">
                 <div class="input-group">
-                    <label> Email</label>
-                    <input type="text" name="Email" value="@ViewBag.Email" required>
+                    <label>Email</label>
+                    <input type="email" id="email" name="Email" value="@ViewBag.Email" required>
+
                     <label>Username</label>
-                    <input type="text" name="Username" value="@ViewBag.Username" required>
+                    <input type="text" id="username" name="Username" value="@ViewBag.Username" required>
+
                     <label>Password</label>
-                    <input type="password" name="Password" value="@ViewBag.Password" required>
+                    <input type="password" id="password" name="Password" value="@ViewBag.Password" required>
+
                     <label>Confirm Password</label>
-                    <input type="password" name="confirmPassword" value="@ViewBag.ConfirmPassword" required>
+                    <input type="password" id="cfpassword" name="confirmPassword" value="@ViewBag.ConfirmPassword" required>
                 </div>
                 <div class="button-container">
-                    <button class="regisBtn" type="submit">Register</button>
+                    <button id="regisBtn" class="regisBtn" type="submit" disabled>Register</button>
                 </div>
             </form>
         </div>
@@ -60,6 +63,29 @@
     }
 
     <script src="~/js/register.js"></script>
+    <script>
+        const passwordInput = document.getElementById('password');
+        const emailInput = document.getElementById('email');
+        const usernameInput = document.getElementById('username');
+        const cfpasswordInput = document.getElementById('cfpassword');
+        const regisBtn = document.getElementById('regisBtn');
 
+
+        function checkFormValidity() {
+            if (passwordInput.value.length >= 4 &&
+                emailInput.value.trim() !== '' &&
+                usernameInput.value.trim() !== '' &&
+                cfpasswordInput.value.trim() !== '') {
+                regisBtn.disabled = false;
+            } else {
+                regisBtn.disabled = true;
+        }
+
+        passwordInput.addEventListener('input', checkFormValidity);
+        emailInput.addEventListener('input', checkFormValidity);
+        usernameInput.addEventListener('input', checkFormValidity);
+        cfpasswordInput.addEventListener('input', checkFormValidity);
+
+    </script>
 </body>
 </html>

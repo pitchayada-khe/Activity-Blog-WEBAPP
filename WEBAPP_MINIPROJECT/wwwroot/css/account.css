@@ -32,6 +32,7 @@ label {
 }
 
 .input-group input[type="text"],
+.input-group input[type="email"],
 .input-group input[type="password"] {
     width: 93%;
     padding: 10px;
@@ -48,16 +49,16 @@ label {
     margin-top: 20px; 
 }
 
-.loginBtn {
-    background-color: #206A5D;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-    border-radius: 8px;
-    width: 60%;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
+    .loginBtn {
+        background-color: #206A5D;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        width: 60%;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
 
 .regisBtn {
     background-color: #206A5D;
@@ -70,6 +71,10 @@ label {
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     margin-bottom: 20px;
 }
+    .regisBtn:disabled {
+        background-color: #A1C4B7;
+        cursor: not-allowed;
+    }
 
 .register-link {
     text-align: center; 
