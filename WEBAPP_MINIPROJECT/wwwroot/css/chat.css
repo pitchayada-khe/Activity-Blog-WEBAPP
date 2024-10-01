@@ -239,7 +239,7 @@ body {
 .chat .chat-header img.user-icon {
     width: 36px; /* Adjust width as needed */
     height: 36px; /* Adjust height as needed */
-    border-radius: 50%; /* Keep circular shape if desired */
+    border-radius: 100%; /* Keep circular shape if desired */
     border: 0px solid #ddd; /* Optional: Add border if needed */
     margin-right: 10px;
 }
@@ -282,6 +282,7 @@ body {
         width: 36px;
         height: 36px;
         margin-right: 10px;
+        border-radius: 100%;
     }
 
         .chat .receiveMessage img.image-receiveMessage {
@@ -317,6 +318,7 @@ body {
         width: 36px;
         height: 36px;
         margin-left: 10px;
+        border-radius: 100%;
     }
 .sendMessage .message {
     border: 2px solid rgba(255, 255, 255, 0.2);
