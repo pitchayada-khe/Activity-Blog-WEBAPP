@@ -22,6 +22,8 @@ body {
     display: flex;
     flex-direction: column;
     height: 98%; /* Ensure the sidebar takes up full height */
+    min-width: 300px; /* เพื่อป้องกันการย่อขนาด */
+    max-width: 300px; /* ป้องกันการขยายขนาด */
 }
 
 /* Header container in Sidebar */
@@ -179,13 +181,16 @@ body {
 
 /* Chat Section Styling */
 .chat {
-    width: 75%;
+    width: 80%;
     display: flex;
     flex-direction: column;
     border-radius: 10px; /* Optional: Add rounded corners to the chat section */
     background-color: #E8F5E9; /* Light teal to match navbar */
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better separation */
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to chat section */
+    position: relative; /* ป้องกันการขยับ */
+    min-width: 80%; /* ป้องกันการย่อขนาด */
+    max-width: 80%;
 }
 
     /* Chat Header Styling */
@@ -197,6 +202,9 @@ body {
         color: white; /* White text for contrast */
         border-bottom: 1px solid #ddd;
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
+        width: 78.5%;
+        min-width: 98.5%; /* ป้องกันการย่อขนาด */
+        max-width: 98.5%; /* ป้องกันการขยายขนาด */
     }
 
 .chat .chat-header a {
@@ -237,14 +245,17 @@ body {
 }
 
 /* Chat Body Styling */
-.chat .chat-body {
-    flex-grow: 1;
-    padding: 20px;
-    background-color: #F1F8E9; /* Very light shade to provide contrast */
-    max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
-    overflow-y: auto; /* Add vertical scrollbar if content overflows */
-    margin-bottom :60px;
-}
+    .chat .chat-body {
+        flex-grow: 1;
+        padding: 20px;
+        background-color: #F1F8E9; /* Very light shade to provide contrast */
+        max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
+        overflow-y: auto; /* Add vertical scrollbar if content overflows */
+        margin-bottom: 60px;
+        width: 94.4%;
+        min-width: 96.8%; /* ป้องกันการย่อขนาด */
+        max-width: 96.8%; /* ป้องกันการขยายขนาด */
+    }
 
 /* Customizing the scrollbar */
 .chat-body::-webkit-scrollbar {
@@ -313,7 +324,16 @@ body {
     border-radius: 15px;
     padding: 5px 15px;
     margin-left: 0.5%;
+    word-wrap: break-word; /* ทำให้ข้อความที่ยาวขึ้นเกินกรอบแยกบรรทัด */
+    overflow: hidden; /* ซ่อนข้อความที่เกิน */
+    white-space: normal; /* ปล่อยให้ข้อความขึ้นบรรทัดใหม่ตามปกติ */
 }
+.multi-line {
+    display: block; /* เปลี่ยนการแสดงผลเป็นบล็อก */
+    white-space: normal; /* ปล่อยให้ข้อความขึ้นบรรทัดใหม่ */
+    overflow-wrap: break-word; /* ทำให้ข้อความที่ยาวถูกตัด */
+}
+
 .chat .username {
     color: black;
     font-size: 14px;
@@ -332,7 +352,8 @@ body {
     border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
     position: fixed; /* Fixed position */
     bottom: 0; /* Stick to the bottom */
-    width: 76.5%; /* Make sure it matches the width of the chat */
+    width: 77%; /* Make sure it matches the width of the chat */
+
 }
 
     .chat .chat-footer button {
@@ -360,7 +381,6 @@ body {
 
 /* Chat Placeholder */
 #chatSection {
-    width: 100%; /* Adjust based on your layout */
     height: 100%;
     display: flex;
     flex-direction: column;
