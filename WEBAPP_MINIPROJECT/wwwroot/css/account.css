@@ -5,6 +5,7 @@
     align-items: center;
     height: 100vh;
     background-color: #5D1D2E;
+    overflow-y:hidden;
 }
 
 h2 {
@@ -49,19 +50,19 @@ label {
     margin-top: 20px; 
 }
 
-    .loginBtn {
-        background-color: #206A5D;
-        color: white;
-        padding: 10px 20px;
-        border: none;
-        cursor: pointer;
-        border-radius: 8px;
-        width: 60%;
-        box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
+.loginBtn {
+    background-color: #fbc300;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 60%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
 
 .regisBtn {
-    background-color: #206A5D;
+    background-color: #fbc300;
     color: white;
     padding: 10px 20px;
     border: none;
@@ -72,7 +73,7 @@ label {
     margin-bottom: 20px;
 }
     .regisBtn:disabled {
-        background-color: #A1C4B7;
+        background-color: #fee9a0;
         cursor: not-allowed;
     }
 
@@ -80,15 +81,16 @@ label {
     text-align: center; 
     margin-top: 10px;
     margin-bottom: 20px;
+    
 }
 
-.register-link a {
-    color: #206A5D; 
-    font-size: 0.8em;
-}
+    .register-link a {
+        color: #C15937;
+        font-size: 0.8em;
+    }
 
 button:hover {
-    background-color: #1b5248;
+    background-color: #eccf6a;
 }
 
 /* error messages */
@@ -146,5 +148,5 @@ button:hover {
 }
 
 .button-link:hover {
-    background-color: #1b5248;
+    background-color: #eccf6a;
 }
