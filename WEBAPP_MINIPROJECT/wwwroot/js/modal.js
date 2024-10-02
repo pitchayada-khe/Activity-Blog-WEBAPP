@@ -3,8 +3,41 @@ var modal = document.getElementById("notification-modal");
 var btn = document.getElementById("notification-btn");
 var closeBtn = document.getElementsByClassName("notification-close")[0];
 
-// Variable to track the modal state
+// Variable to track the modal state and last NotiId for the specific user
 var isModalOpen = false;
+var userId = userId // เปลี่ยนให้เป็น userId ของผู้ใช้ที่ล็อกอินอยู่
+var lastNotiId = localStorage.getItem(`lastNotiId_${userId}`) ? parseInt(localStorage.getItem(`lastNotiId_${userId}`)) : null;
+// Function to fetch notifications and check for new ones
+function fetchNotifications() {
+    fetch('/Notification/UserNotifications')
+        .then(response => response.json())
+        .then(notifications => {
+            if (notifications.length > 0) {
+                // หาค่า NotiId ที่มากที่สุด
+                const latestNotiId = Math.max(...notifications.map(notification => notification.NotiId));
+
+                // Debug: log lastNotiId and latestNotiId
+                console.log('Last NotiId:', lastNotiId);
+                console.log('Latest NotiId:', latestNotiId);
+
+                // Check for new notifications
+                if (lastNotiId === null || latestNotiId > lastNotiId) {
+                    // If there's a new notification, change button color to red
+                    btn.style.backgroundColor = 'red';
+                }
+
+                // Update lastNotiId to the latest one
+                lastNotiId = latestNotiId;
+                localStorage.setItem(`lastNotiId_${userId}`, lastNotiId); // Save to localStorage for the specific user
+            }   
+        })
+        .catch(error => console.error('Error fetching notifications:', error));
+}
+
+// Call the function to check for notifications when the page loads
+window.onload = function () {
+    fetchNotifications();
+};
 
 // Open the modal when the button is clicked
 btn.onclick = function (event) {
@@ -16,42 +49,34 @@ btn.onclick = function (event) {
                 const notificationList = document.querySelector('.notification-list');
                 notificationList.innerHTML = ''; // Clear existing notifications
 
-                if (notifications.length === 0) {
-                    // Show a message when there are no notifications
+                // Display notifications if available
+                notifications.forEach(notification => {
+                    console.log('info', notification.NotiId);
+                                    console.log('Last NotiId:', notification);
+
                     const li = document.createElement('li');
                     li.classList.add('notification-list-item');
                     li.innerHTML = `
+                        <div class="notification-avatar">
+                            <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
+                        </div>
                         <div class="notification-text">
-                            <p><strong>No notifications available</strong></p>
+                            <p><strong>${notification.Message}</strong></p>
+                            <span class="notification-time">${notification.TimeAgo}</span>
                         </div>
                     `;
-                    notificationList.appendChild(li); // Append no notification message
-                } else {
-                    // Display notifications if available
-                    notifications.forEach(notification => {
-                        console.log('info', notification);
-                        const li = document.createElement('li');
-                        li.classList.add('notification-list-item');
-                        li.innerHTML = `
-                            <div class="notification-avatar">
-                                <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
-                            </div>
-                            <div class="notification-text">
-                                <p><strong>${notification.Message}</strong></p>
-                                <span class="notification-time">${notification.TimeAgo}</span>
-                            </div>
-                        `;
-                        notificationList.appendChild(li); // Append new notification
-                    });
-                }
+                    notificationList.appendChild(li); // Append new notification
+                });
 
                 modal.style.display = "flex"; // Show modal with flex to center it
                 isModalOpen = true; // Set the modal state to open
+
+                // Change button color back to normal when opening the modal
+                btn.style.backgroundColor = ''; // Reset to default color
             })
             .catch(error => console.error('Error fetching notifications:', error));
     }
 };
-
 
 // Close the modal when the 'x' is clicked
 closeBtn.onclick = function () {

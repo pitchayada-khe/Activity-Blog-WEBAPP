@@ -161,7 +161,7 @@
 }
 
 
-.notification-box {
+.notification-boxnotification-box {
     overflow-y: scroll;
     max-height: 45vh;
 }
