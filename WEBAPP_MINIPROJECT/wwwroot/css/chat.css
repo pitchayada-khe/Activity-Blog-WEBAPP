@@ -190,7 +190,7 @@ body {
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to chat section */
     position: relative; /* ป้องกันการขยับ */
     min-width: 80%; /* ป้องกันการย่อขนาด */
-    max-width: 80%;
+    max-width: 90%;
 }
 
     /* Chat Header Styling */
@@ -283,6 +283,8 @@ body {
         height: 36px;
         margin-right: 10px;
         border-radius: 100%;
+        align-self: flex-start;
+        margin-top : 5px;
     }
 
         .chat .receiveMessage img.image-receiveMessage {
@@ -298,7 +300,8 @@ body {
     background-color: azure;
     border-radius: 15px;
     padding: 5px 15px;
-    margin-right : 0.5%;
+    margin-right: 0.5%;
+    max-width: 40%;
 }
 
 /* Sent Message Styling */
@@ -314,12 +317,14 @@ body {
     font-size : 12px;
 }
 
-    .chat .sendMessage img {
-        width: 36px;
-        height: 36px;
-        margin-left: 10px;
-        border-radius: 100%;
-    }
+.chat .sendMessage img {
+    width: 36px;
+    height: 36px;
+    margin-left: 10px;
+    border-radius: 100%;
+    align-self: flex-start;
+    margin-top : 5px;
+}
 .sendMessage .message {
     border: 2px solid rgba(255, 255, 255, 0.2);
     background-color: azure;
@@ -329,6 +334,8 @@ body {
     word-wrap: break-word; /* ทำให้ข้อความที่ยาวขึ้นเกินกรอบแยกบรรทัด */
     overflow: hidden; /* ซ่อนข้อความที่เกิน */
     white-space: normal; /* ปล่อยให้ข้อความขึ้นบรรทัดใหม่ตามปกติ */
+    max-width: 40%;
+    
 }
 .multi-line {
     display: block; /* เปลี่ยนการแสดงผลเป็นบล็อก */
@@ -468,5 +475,153 @@ body {
         height: 90vh;
         font-family: 'Kanit', sans-serif; /* Apply Kanit font to container */
         padding: 10px;
+    }
+    .chat .chat-header {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background-color: #206A5D; /* Same color as navbar for consistency */
+        color: white; /* White text for contrast */
+        border-bottom: 1px solid #ddd;
+        border-radius: 10px 10px 0 0; /* Rounded corners at the top */
+        width: 78.5%;
+        min-width: 95.7%; /* ป้องกันการย่อขนาด */
+        max-width: 95.7%; /* ป้องกันการขยายขนาด */
+    }
+    .chat .chat-footer {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background-color: #206A5D; /* Same as the chat header */
+        color: white; /* Text color for the footer */
+        border-top: 1px solid #ddd;
+        border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
+        position: fixed; /* Fixed position */
+        bottom: 0; /* Stick to the bottom */
+        width: 55.5%; /* Make sure it matches the width of the chat */
+/*        max-width: 60%;*/
+    }
+    .chat .chat-body {
+        flex-grow: 1;
+        padding: 20px;
+        background-color: #F1F8E9; /* Very light shade to provide contrast */
+        max-height: calc(100vh - 140px); /* Adjust this value based on your layout */
+        overflow-y: auto; /* Add vertical scrollbar if content overflows */
+        margin-bottom: 50px;
+        width: 94.4%;
+        min-width: 92%; /* ป้องกันการย่อขนาด */
+        max-width: 92%; /* ป้องกันการขยายขนาด */
+    }
+    .chat {
+        width: 80%;
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px; /* Optional: Add rounded corners to the chat section */
+        background-color: #E8F5E9; /* Light teal to match navbar */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better separation */
+        font-family: 'Kanit', sans-serif; /* Apply Kanit font to chat section */
+        position: relative; /* ป้องกันการขยับ */
+        min-width: 60.5%; /* ป้องกันการย่อขนาด */
+        max-width: 60.5%;
+    }
+    .sendMessage .message {
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        background-color: azure;
+        border-radius: 15px;
+        padding: 5px 15px;
+        margin-left: 0.5%;
+        word-wrap: break-word; /* ทำให้ข้อความที่ยาวขึ้นเกินกรอบแยกบรรทัด */
+        overflow: hidden; /* ซ่อนข้อความที่เกิน */
+        white-space: normal; /* ปล่อยให้ข้อความขึ้นบรรทัดใหม่ตามปกติ */
+        max-width: 50%;
+    }
+    .receiveMessage .message {
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        background-color: azure;
+        border-radius: 15px;
+        padding: 5px 15px;
+        margin-right: 0.5%;
+        max-width: 50%;
+    }
+}
+@media (max-width: 1180px) and (max-height: 820px) {
+    .container-chat {
+        display: flex;
+        height: 90vh;
+        font-family: 'Kanit', sans-serif; /* Apply Kanit font to container */
+        padding: 10px;
+    }
+
+    .chat .chat-header {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background-color: #206A5D; /* Same color as navbar for consistency */
+        color: white; /* White text for contrast */
+        border-bottom: 1px solid #ddd;
+        border-radius: 10px 10px 0 0; /* Rounded corners at the top */
+        width: 78.5%;
+        min-width: 97.7%; /* ป้องกันการย่อขนาด */
+        max-width: 95.7%; /* ป้องกันการขยายขนาด */
+    }
+
+    .chat .chat-footer {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background-color: #206A5D; /* Same as the chat header */
+        color: white; /* Text color for the footer */
+        border-top: 1px solid #ddd;
+        border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
+        position: fixed; /* Fixed position */
+        bottom: 0; /* Stick to the bottom */
+        width: 69%; /* Make sure it matches the width of the chat */
+        /*        max-width: 60%;*/
+    }
+
+    .chat .chat-body {
+        flex-grow: 1;
+        padding: 20px;
+        background-color: #F1F8E9; /* Very light shade to provide contrast */
+        max-height: calc(100vh - 70px); /* Adjust this value based on your layout */
+        overflow-y: auto; /* Add vertical scrollbar if content overflows */
+        margin-bottom: 90px;
+        width: 94.4%;
+        min-width: 95.5%; /* ป้องกันการย่อขนาด */
+        max-width: 95.5%; /* ป้องกันการขยายขนาด */
+    }
+
+    .chat {
+        width: 80%;
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px; /* Optional: Add rounded corners to the chat section */
+        background-color: #E8F5E9; /* Light teal to match navbar */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better separation */
+        font-family: 'Kanit', sans-serif; /* Apply Kanit font to chat section */
+        position: relative; /* ป้องกันการขยับ */
+        min-width: 70%; /* ป้องกันการย่อขนาด */
+        max-width: 75%;
+    }
+
+    .sendMessage .message {
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        background-color: azure;
+        border-radius: 15px;
+        padding: 5px 15px;
+        margin-left: 0.5%;
+        word-wrap: break-word; /* ทำให้ข้อความที่ยาวขึ้นเกินกรอบแยกบรรทัด */
+        overflow: hidden; /* ซ่อนข้อความที่เกิน */
+        white-space: normal; /* ปล่อยให้ข้อความขึ้นบรรทัดใหม่ตามปกติ */
+        max-width: 50%;
+    }
+
+    .receiveMessage .message {
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        background-color: azure;
+        border-radius: 15px;
+        padding: 5px 15px;
+        margin-right: 0.5%;
+        max-width: 50%;
     }
 }
