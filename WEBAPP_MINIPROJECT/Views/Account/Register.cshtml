@@ -70,22 +70,22 @@
         const cfpasswordInput = document.getElementById('cfpassword');
         const regisBtn = document.getElementById('regisBtn');
 
-
         function checkFormValidity() {
             if (passwordInput.value.length >= 4 &&
                 emailInput.value.trim() !== '' &&
                 usernameInput.value.trim() !== '' &&
-                cfpasswordInput.value.trim() !== '') {
+                cfpasswordInput.value.trim() !== '' &&
+                passwordInput.value !== '') { // เพิ่มการเช็ค password กับ confirm password
                 regisBtn.disabled = false;
             } else {
                 regisBtn.disabled = true;
+            }
         }
 
         passwordInput.addEventListener('input', checkFormValidity);
         emailInput.addEventListener('input', checkFormValidity);
         usernameInput.addEventListener('input', checkFormValidity);
         cfpasswordInput.addEventListener('input', checkFormValidity);
-
     </script>
 </body>
 </html>
