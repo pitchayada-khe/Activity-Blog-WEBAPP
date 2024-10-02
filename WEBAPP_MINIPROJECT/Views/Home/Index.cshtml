@@ -57,7 +57,7 @@
                 <label for="closing-date">Closing Date</label>
                 <div class="activity-date-time-row">
                     <div class="closing-date-container">
-                        <input type="date" id="closingDate" name="closingDate" class="activity-input-date" required>
+                        <input type="date" id="closingDate" name="closingDate" class="activity-input-date" required onchange="checkClosingDate()">
                         <input type="time" id="closingTime" name="closingTime" class="activity-input-time" required>
                     </div>
                 </div>
@@ -120,6 +120,17 @@
 
         // Ensure "All" button is active by default
         document.querySelector('.activity-filter-button[data-type="All"]').classList.add('active');
+        function checkClosingDate() {
+            const activityDate = new Date(document.getElementById("activityDate").value);
+            const closingDate = new Date(document.getElementById("closingDate").value);
+
+            // ตรวจสอบว่า Closing Date เกิน Activity Day หรือไม่
+            if (closingDate > activityDate) {
+                alert("Closing Date cannot be later than Activity Day.");
+                document.getElementById("closingDate").value = ""; // รีเซ็ตค่า Closing Date
+            }
+        }
+
 
     </script>
 </body>
