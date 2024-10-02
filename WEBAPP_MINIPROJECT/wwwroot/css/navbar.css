@@ -6,7 +6,7 @@
     padding: 20px 40px; /* เพิ่ม padding เพื่อสร้างพื้นที่ระหว่างเนื้อหา */
     border-radius: 15px; /* มุมโค้งมนมากขึ้น */
     font-family: 'Poppins', sans-serif; /* ใช้ฟอนต์ Poppins เพื่อความทันสมัยและดูสะอาด */
-    background-color: #206A5D;
+    background-color: #5D1D2E;
     background-size: 400% 400%; /* ทำให้การเปลี่ยนสีแสดงผลชัดขึ้น */
     font-family: 'Kanit', sans-serif; /* Apply Kanit font globally */
 }

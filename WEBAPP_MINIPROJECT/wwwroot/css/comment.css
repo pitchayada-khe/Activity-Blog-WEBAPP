@@ -214,7 +214,7 @@ body, html {
 
 /* Button Styling */
 .activity-button {
-    background-color: #206A5D;
+    background-color: #951233;
     color: white;
     padding: 10px;
     border: none;
@@ -227,12 +227,12 @@ body, html {
 }
 
     .activity-button:hover {
-        background-color: #1F4068;
+        background-color: #C15937;
         transform: scale(1.05);
     }
 
 .activity-filter-button.active {
-    background-color: #1F4068; /* สีพื้นหลังของปุ่มที่ถูกเลือก */
+    background-color: #C15937; /* สีพื้นหลังของปุ่มที่ถูกเลือก */
     transform: scale(1.05); /* เพิ่มขนาดเมื่อถูกเลือก */
 }
 /* Filters and Post Card */
@@ -244,7 +244,7 @@ body, html {
 }
 
 .activity-filter-button {
-    background-color: #9F8772;
+    background-color: #951233;
     color: white;
     padding: 10px;
     border: none;
@@ -256,7 +256,7 @@ body, html {
 }
 
     .activity-filter-button:hover {
-        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
+        background-color: #C15937; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
         transform: scale(1.05); /* ¢ÂÒÂ¢¹Ò´àÅç¡¹éÍÂà¾×èÍãËé´Ùà´è¹ */
     }
 
@@ -341,7 +341,7 @@ body, html {
 }
 
 .activity-join-button {
-    background-color: #206A5D;
+    background-color: #174D51;
     color: white;
     padding: 8px;
     border: none;
@@ -357,7 +357,7 @@ body, html {
 }
 
     .activity-join-button:hover {
-        background-color: #1F4068; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
+        background-color: #0C2521; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
     }
 
     .activity-join-button:disabled {
@@ -393,7 +393,7 @@ body, html {
 
 
 .activity-comment-section {
-    background-color: #9F8772;
+    background-color: #eccf6a;
     padding: 20px;
     margin-bottom: 5px;
     border-radius: 10px;

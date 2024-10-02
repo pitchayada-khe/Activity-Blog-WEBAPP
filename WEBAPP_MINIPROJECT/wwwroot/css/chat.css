@@ -83,7 +83,7 @@ body {
     align-items: center;
     margin: 20px 0;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to search bar */
-    background: linear-gradient(135deg, #206A5D 0%, #1F4068 100%); /* Gradient similar to navbar */
+    background: linear-gradient(135deg, #C15937 0%, #C15937 100%); /* Gradient similar to navbar */
     padding: 10px;
     border-radius: 25px; /* Rounded corners */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
@@ -143,6 +143,7 @@ body {
 
 .sidebar .group-item.active {
     background-color: lightblue; /* �շ�������¹����� active */
+    color:white;
 }
 
 .sidebar .group-list {
@@ -165,11 +166,11 @@ body {
 }
 
     .sidebar .group-item:hover {
-        background-color: #9CDBA6; /* Use a single lighter color on hover */
+        background-color: #D48931; /* Use a single lighter color on hover */
     }
 
     .sidebar .group-item.active {
-        background-color: #4CAF50; /* Change to a single green color when active */
+        background-color: #FE951C; /* Change to a single green color when active */
     }
 
     .sidebar .group-item img {
@@ -198,7 +199,7 @@ body {
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: #206A5D; /* Same color as navbar for consistency */
+        background-color: #951233; /* Same color as navbar for consistency */
         color: white; /* White text for contrast */
         border-bottom: 1px solid #ddd;
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
@@ -315,6 +316,7 @@ body {
 }
 .chat .time{
     font-size : 12px;
+    color:gray;
 }
 
 .chat .sendMessage img {
@@ -344,7 +346,7 @@ body {
 }
 
 .chat .username {
-    color: black;
+    color: gray;
     font-size: 14px;
     font-family: 'Kanit', sans-serif;
     font-weight: 500;
@@ -355,14 +357,13 @@ body {
     display: flex;
     align-items: center;
     padding: 10px;
-    background-color: #206A5D; /* Same as the chat header */
+    background-color: #951233; /* Same as the chat header */
     color: white; /* Text color for the footer */
     border-top: 1px solid #ddd;
     border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
     position: fixed; /* Fixed position */
     bottom: 0; /* Stick to the bottom */
     width: 77%; /* Make sure it matches the width of the chat */
-
 }
 
     .chat .chat-footer button {
@@ -480,8 +481,6 @@ body {
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: #206A5D; /* Same color as navbar for consistency */
-        color: white; /* White text for contrast */
         border-bottom: 1px solid #ddd;
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
         width: 78.5%;
@@ -492,8 +491,6 @@ body {
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: #206A5D; /* Same as the chat header */
-        color: white; /* Text color for the footer */
         border-top: 1px solid #ddd;
         border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
         position: fixed; /* Fixed position */
@@ -504,7 +501,6 @@ body {
     .chat .chat-body {
         flex-grow: 1;
         padding: 20px;
-        background-color: #F1F8E9; /* Very light shade to provide contrast */
         max-height: calc(100vh - 140px); /* Adjust this value based on your layout */
         overflow-y: auto; /* Add vertical scrollbar if content overflows */
         margin-bottom: 50px;
@@ -517,7 +513,6 @@ body {
         display: flex;
         flex-direction: column;
         border-radius: 10px; /* Optional: Add rounded corners to the chat section */
-        background-color: #E8F5E9; /* Light teal to match navbar */
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better separation */
         font-family: 'Kanit', sans-serif; /* Apply Kanit font to chat section */
         position: relative; /* ป้องกันการขยับ */
@@ -526,7 +521,6 @@ body {
     }
     .sendMessage .message {
         border: 2px solid rgba(255, 255, 255, 0.2);
-        background-color: azure;
         border-radius: 15px;
         padding: 5px 15px;
         margin-left: 0.5%;
@@ -537,7 +531,6 @@ body {
     }
     .receiveMessage .message {
         border: 2px solid rgba(255, 255, 255, 0.2);
-        background-color: azure;
         border-radius: 15px;
         padding: 5px 15px;
         margin-right: 0.5%;
@@ -556,8 +549,6 @@ body {
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: #206A5D; /* Same color as navbar for consistency */
-        color: white; /* White text for contrast */
         border-bottom: 1px solid #ddd;
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
         width: 78.5%;
@@ -569,8 +560,6 @@ body {
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: #206A5D; /* Same as the chat header */
-        color: white; /* Text color for the footer */
         border-top: 1px solid #ddd;
         border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */
         position: fixed; /* Fixed position */
@@ -582,7 +571,7 @@ body {
     .chat .chat-body {
         flex-grow: 1;
         padding: 20px;
-        background-color: #F1F8E9; /* Very light shade to provide contrast */
+
         max-height: calc(100vh - 70px); /* Adjust this value based on your layout */
         overflow-y: auto; /* Add vertical scrollbar if content overflows */
         margin-bottom: 90px;
@@ -596,7 +585,6 @@ body {
         display: flex;
         flex-direction: column;
         border-radius: 10px; /* Optional: Add rounded corners to the chat section */
-        background-color: #E8F5E9; /* Light teal to match navbar */
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Optional: Add shadow for better separation */
         font-family: 'Kanit', sans-serif; /* Apply Kanit font to chat section */
         position: relative; /* ป้องกันการขยับ */
