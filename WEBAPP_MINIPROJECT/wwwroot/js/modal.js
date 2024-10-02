@@ -7,6 +7,8 @@ var closeBtn = document.getElementsByClassName("notification-close")[0];
 var isModalOpen = false;
 var userId = userId // เปลี่ยนให้เป็น userId ของผู้ใช้ที่ล็อกอินอยู่
 var lastNotiId = localStorage.getItem(`lastNotiId_${userId}`) ? parseInt(localStorage.getItem(`lastNotiId_${userId}`)) : null;
+var hasSeenNotifications = localStorage.getItem(`hasSeenNotifications_${userId}`) === 'true'; // ตรวจสอบว่าผู้ใช้เปิด modal ดูแจ้งเตือนแล้วหรือยัง
+
 // Function to fetch notifications and check for new ones
 function fetchNotifications() {
     fetch('/Notification/UserNotifications')
@@ -22,14 +24,18 @@ function fetchNotifications() {
 
                 // Check for new notifications
                 if (lastNotiId === null || latestNotiId > lastNotiId) {
-                    // If there's a new notification, change button color to red
-                    btn.style.backgroundColor = 'red';
+                    // ถ้ามีแจ้งเตือนใหม่, เปลี่ยนสีปุ่มเป็นสีแดง
+                    btn.style.backgroundColor = '#eccf6a';
+                    localStorage.setItem(`hasSeenNotifications_${userId}`, 'false'); // บันทึกว่าแจ้งเตือนยังไม่ได้ถูกเปิดดู
+                } else if (!hasSeenNotifications) {
+                    // ถ้าไม่มีแจ้งเตือนใหม่แต่ยังไม่ได้เปิด modal, ยังคงแสดงปุ่มสีแดง
+                    btn.style.backgroundColor = '#eccf6a';
                 }
 
                 // Update lastNotiId to the latest one
                 lastNotiId = latestNotiId;
                 localStorage.setItem(`lastNotiId_${userId}`, lastNotiId); // Save to localStorage for the specific user
-            }   
+            }
         })
         .catch(error => console.error('Error fetching notifications:', error));
 }
@@ -51,9 +57,6 @@ btn.onclick = function (event) {
 
                 // Display notifications if available
                 notifications.forEach(notification => {
-                    console.log('info', notification.NotiId);
-                                    console.log('Last NotiId:', notification);
-
                     const li = document.createElement('li');
                     li.classList.add('notification-list-item');
                     li.innerHTML = `
@@ -73,6 +76,7 @@ btn.onclick = function (event) {
 
                 // Change button color back to normal when opening the modal
                 btn.style.backgroundColor = ''; // Reset to default color
+                localStorage.setItem(`hasSeenNotifications_${userId}`, 'true'); // บันทึกว่าผู้ใช้เปิด modal ดูแจ้งเตือนแล้ว
             })
             .catch(error => console.error('Error fetching notifications:', error));
     }
@@ -93,11 +97,13 @@ window.onclick = function (event) {
 };
 
 // Profile dropdown functionality
-document.getElementById('profile').addEventListener('click', function () {
+document.getElementById('profile').addEventListener('click', function (event) {
     var dropdown = document.getElementById('dropdown');
     dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    event.stopPropagation(); // ป้องกันการเกิด event bubbling
 });
 
+// ปิด dropdown เมื่อคลิกที่อื่น
 document.addEventListener('click', function (event) {
     var isClickInside = document.getElementById('profile').contains(event.target);
     if (!isClickInside) {
