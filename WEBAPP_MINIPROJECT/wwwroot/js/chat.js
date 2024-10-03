@@ -1,4 +1,10 @@
-﻿$('.group-item').on('click', function () {
+﻿function escapeHTML(html) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(html));
+    return div.innerHTML;
+}
+
+$('.group-item').on('click', function () {
     const groupId = $(this).data('group');
     console.log("Current groupId on click: ", groupId);
     $('#create-group-submit-btn').attr('data-group-id', groupId);
@@ -24,7 +30,7 @@
                     <a>
                         <img src="/img/${response.GroupImg}" alt="GroupImg" class="group-icon">
                         <div class="chat-span">
-                            <span>${response.GroupName}</span>
+                            <span>${escapeHTML(response.GroupName)}</span>
                         </div>
                     </a>
                     <button id="userIconButton" class="user-icon-button" data-group-id="${response.GroupID}">
@@ -40,21 +46,21 @@
                     if (message.IsCurrentUser) {
                         messageHtml = `
                             <div style="text-align: right; margin-right: 4%;">
-                                <span class="username">${message.Username}</span>
+                                <span class="username">${escapeHTML(message.Username)}</span>
                             </div>
                             <div class="sendMessage">
                                 <span class="time">${formatTime(message.Timestamp)}</span>
-                                <span class="message" id="messageUser">${message.Message}</span>                                
-                                <img src="${message.ProfileImg}" alt="${message.Username}" class="user-icon">
+                                <span class="message" id="messageUser">${escapeHTML(message.Message)}</span>                                
+                                <img src="${message.ProfileImg}" alt="${escapeHTML(message.Username)}" class="user-icon">
                             </div>`;
                     } else {
                         messageHtml = `
                             <div style="margin-left: 4%;">
-                                <span class="username">${message.Username}</span>
+                                <span class="username">${escapeHTML(message.Username)}</span>
                             </div>
                             <div class="receiveMessage">
-                                <img src="${message.ProfileImg}" alt="${message.Username}" class="user-icon">
-                                <span class="message" id="messageUser">${message.Message}</span>
+                                <img src="${message.ProfileImg}" alt="${escapeHTML(message.Username)}" class="user-icon">
+                                <span class="message" id="messageUser">${escapeHTML(message.Message)}</span>
                                 <span class="time">${formatTime(message.Timestamp)}</span>
                             </div>`;
                     }
@@ -106,8 +112,8 @@ function loadMembers(groupId) {
                 response.forEach(function (member) {
                     var memberHtml = `
                         <li>
-                            <img src="/img/${member.ProfileImg}" alt="${member.Username}" class="group-icon">
-                            <span>${member.Username}</span>
+                            <img src="/img/${member.ProfileImg}" alt="${escapeHTML(member.Username)}" class="group-icon">
+                            <span>${escapeHTML(member.Username)}</span>
                         </li>`;
                     memberList.append(memberHtml);
                 });
@@ -151,8 +157,8 @@ $(document).on('click', '#create-group-submit-btn', function () {
                     console.log('info', user)
                     var userItem = `
                         <li>
-                            <img src="/img/${user.ProfileImg}" alt="${user.Username}" class="group-icon">
-                            <span>${user.Username}</span>
+                            <img src="/img/${user.ProfileImg}" alt="${escapeHTML(user.Username)}" class="group-icon">
+                            <span>${escapeHTML(user.Username)}</span>
                             <div class="checkbox-container">
                                 <input type="checkbox" name="user" value="${user.account_id}">
                             </div>
@@ -192,12 +198,12 @@ $(document).on('click', '#sendMessageButton', function () {
                     var chatContainer = $('#messageContainer');
                     var messageHtml = `
                         <div style="text-align: right; margin-right: 5%;">
-                            <span class="username">${response.Username}</span>
+                            <span class="username">${escapeHTML(response.Username)}</span>
                         </div>
                         <div class="sendMessage">
                             <span class="time">${formatTime(response.Timestamp)} </span>
-                            <span class="message">${response.Message}</span>
-                            <img src="${response.ProfileImg}" alt="${response.Username}" class="user-icon">
+                            <span class="message">${escapeHTML(response.Message)}</span>
+                            <img src="${response.ProfileImg}" alt="${escapeHTML(response.Username)}" class="user-icon">
                         </div>
                     `;
                     chatContainer.append(messageHtml);

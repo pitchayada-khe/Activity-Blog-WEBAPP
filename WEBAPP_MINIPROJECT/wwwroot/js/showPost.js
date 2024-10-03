@@ -13,6 +13,12 @@
         return `${year}-${month}-${day}`;
     }
 
+    function escapeHTML(html) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(html));
+        return div.innerHTML;
+    }
+
     async function fetchEvents() {
         $.ajax({
             url: '/Home/Myget',
@@ -101,14 +107,14 @@
                                 <div class="activity-post-header">
                                     <div class="profile-info">
                                         <img src="/img/${eventData.ProfileImg}" alt="Profile Picture" class="activity-avatar">
-                                        <div class="activity-username">${eventData.Username || 'No Username'}</div>
+                                        <div class="activity-username">${escapeHTML(eventData.Username || 'No Username')}</div>
                                         <div class="activity-post-minute-ago"> ${isClosedActivity ? 'closed activity' : `${eventData.TimeUntilActivity}`} </div>
                                     </div>
                                     <div class="activity-post-info">
                                         <div class="activity-post-header-row">
-                                            <div class="activity-post-title">${eventData.Title || 'No Title'}</div>
+                                            <div class="activity-post-title">${escapeHTML(eventData.Title || 'No Title')}</div>
                                         </div>
-                                        <div class="activity-post-details">${eventData.Detail || 'No Details'}</div>
+                                        <div class="activity-post-details">${escapeHTML(eventData.Detail || 'No Details')}</div>
                                     </div>
                                     <div class="activity-post-date-time">
                                         <div class="activity-post-date">Activity Date : ${formatDate(eventData.ActivityDate) || 'No Date'}</div>
@@ -398,8 +404,8 @@
                                     <img src="/img/${comment.ProfileImg}" alt="Profile Picture" class="comment-avatar">
                                 </div>
                                 <div class="comment-details">
-                                    <div class="comment-username">${comment.Username || 'Anonymous'}</div>
-                                    <div class="comment-text">${comment.comment_txt}</div>
+                                    <div class="comment-username">${escapeHTML(comment.Username || 'Anonymous')}</div>
+                                    <div class="comment-text">${escapeHTML(comment.comment_txt)}</div>
                                     <div class="comment-time">${timeAgo(comment.create_at)}</div>
                                 </div>
                             </div>
