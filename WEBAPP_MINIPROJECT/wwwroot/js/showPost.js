@@ -471,7 +471,7 @@
                         },
                         error: function (xhr, status, error) {
                             console.error('Error occurred while adding comment:', error);
-                            alert('Error: ' + xhr.responseText);
+                            console.log(xhr.responseText);
                         }
                     });
                 } else {

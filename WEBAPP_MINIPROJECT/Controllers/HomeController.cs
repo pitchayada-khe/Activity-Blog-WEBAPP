@@ -372,24 +372,68 @@ namespace WEBAPP_MINIPROJECT.Controllers
         [HttpPost]
         public IActionResult AddComment([FromBody] CommentRequest request)
         {
-            if (!string.IsNullOrWhiteSpace(request.commentText))
+            try
             {
-                var comment = new CommentModel
+                if (!string.IsNullOrWhiteSpace(request.commentText))
                 {
-                    activity_id = request.activityId,
-                    comment_txt = request.commentText,
-                    create_at = DateTime.Now,
-                    commenter_id = request.commenterId,
-                };
+                    var comment = new CommentModel
+                    {
+                        activity_id = request.activityId,
+                        comment_txt = request.commentText,
+                        create_at = DateTime.Now,
+                        commenter_id = request.commenterId,
+                    };
 
-                _db.Comment.Add(comment);
-                _db.SaveChanges();
+                    _db.Comment.Add(comment);
+                    _db.SaveChanges();
 
-                return Ok(comment);
+                    var activityData = _db.Activity
+                       .Where(a => a.activity_id == request.activityId)
+                       .Select(a => new
+                       {
+                           a.account_id,
+                           a.Title
+                       })
+                       .FirstOrDefault();
+
+                    var commenterUsername = _db.Account
+                        .Where(a => a.account_id == request.commenterId)
+                        .Select(a => a.Username)
+                        .FirstOrDefault();
+
+                    if (activityData != null && commenterUsername != null && activityData.account_id != request.commenterId)
+                    {
+                        var notification = new NotificationModel
+                        {
+                            NotiType = "Comment",
+                            Message = $"{commenterUsername} commented on your {activityData.Title} post.",
+                            CreateAt = DateTime.Now,
+                            ActivityId = request.activityId
+                        };
+
+                        _db.Notification.Add(notification);
+                        _db.SaveChanges();
+
+                        var notiRecipient = new NotiRecipientModel
+                        {
+                            NotiId = notification.NotiId,
+                            AccountId = activityData.account_id
+                        };
+
+                        _db.NotiRecipient.Add(notiRecipient);
+                        _db.SaveChanges();
+                    }
+
+                    return Ok(comment);
+                }
+
+                var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+                return BadRequest(string.Join(", ", errorMessage));
             }
-
-            var errorMessage = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
-            return BadRequest(string.Join(", ", errorMessage));
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
         [HttpPost]
