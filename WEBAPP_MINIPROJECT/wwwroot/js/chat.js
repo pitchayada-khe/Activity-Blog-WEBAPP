@@ -97,6 +97,25 @@ $(document).on('click', '#userIconButton', function () {
     $('#create-group-submit-btn').attr('data-group-id', groupId);
 });
 
+var currentUserId;
+function loadCurrentUserId() {
+    $.ajax({
+        url: '/Home/GetAccountId',
+        type: 'GET',
+        success: function (response) {
+            if (response && response.accountId) {
+                currentUserId = response.accountId;
+            }
+        },
+        error: function () {
+            console.error('Failed to get account ID.');
+        }
+    });
+}
+
+$(document).ready(function () {
+    loadCurrentUserId();
+});
 
 function loadMembers(groupId) {
     $.ajax({
@@ -107,8 +126,11 @@ function loadMembers(groupId) {
             var memberList = $('.modal-group-user-list');
             memberList.empty();
             $('#create-group-submit-btn').attr('data-group-id', groupId);
+            $('#create-group-submit-btn').attr('disabled', false).removeClass('button-disabled');
 
             if (response && response.length > 0) {
+                var owner = response[0];
+                var ownerId = owner.account_id;
                 response.forEach(function (member) {
                     var memberHtml = `
                         <li>
@@ -117,8 +139,16 @@ function loadMembers(groupId) {
                         </li>`;
                     memberList.append(memberHtml);
                 });
+
+                console.log('info_current', currentUserId)
+                console.log('info_owner', ownerId)
+                if (currentUserId !== ownerId) {
+                    $('#create-group-submit-btn').attr('disabled', true).addClass('button-disabled');
+                }
+
             } else {
                 memberList.append('<li>No members found in this group.</li>');
+                $('#create-group-submit-btn').attr('disabled', true).addClass('button-disabled');
             }
             $('#viewMember').show();
         },
@@ -127,6 +157,7 @@ function loadMembers(groupId) {
         }
     });
 }
+
 
 $(document).on('click', '#create-group-close-btn', function (e) {
     e.preventDefault();
@@ -317,12 +348,4 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Add click event listeners to group items
-    document.querySelectorAll('.group-item').forEach(item => {
-        item.addEventListener('click', function () {
-            const group = this.getAttribute('data-group');
-            chatSection.innerHTML = chatContent[group] || ''; // Load chat content for the selected group
-            setupUserIconButton(); // Set up the event listener for the new button
-        });
-    });
 });

@@ -613,3 +613,14 @@ body {
         max-width: 50%;
     }
 }
+
+.button-disabled {
+    pointer-events: none; /* ป้องกันการคลิก */
+    opacity: 0.5; /* ทำให้ปุ่มดูเบาบาง */
+    cursor: not-allowed; /* แสดงว่าปุ่มไม่สามารถใช้งานได้ */
+}
+
+    .button-disabled:hover {
+        background-color: inherit; /* ไม่ให้เปลี่ยนสีพื้นหลังเมื่อ hover */
+        color: inherit; /* ไม่ให้เปลี่ยนสีข้อความเมื่อ hover */
+    }
