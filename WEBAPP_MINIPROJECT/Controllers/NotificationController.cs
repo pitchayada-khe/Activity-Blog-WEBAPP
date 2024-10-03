@@ -57,7 +57,6 @@ namespace WEBAPP_MINIPROJECT.Controllers
             {
                 string profileImg = account.ProfileImg;
 
-                // ตรวจสอบ username เป้าหมายจาก message
                 var messageParts = nr.Notification.Message.Split(' ');
                 if (messageParts.Length > 0)
                 {

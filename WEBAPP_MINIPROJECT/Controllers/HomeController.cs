@@ -279,6 +279,64 @@ namespace WEBAPP_MINIPROJECT.Controllers
                         await _db.SaveChangesAsync();
                     }
 
+                    // if memberJoinedMax -> create chat group                   
+                    if (chatGroup == null && activity.MemberJoinedCount == activity.MemberCount)
+                    {
+                        chatGroup = new ChatGroupModel
+                        {
+                            activity_id = activity.activity_id
+                        };
+
+                        _db.ChatGroup.Add(chatGroup);
+                        await _db.SaveChangesAsync();
+
+                        var ownerChatGroupMember = new ChatGroupMemberModel
+                        {
+                            chatgroup_id = chatGroup.chatgroup_id,
+                            account_id = activity.Account.account_id
+                        };
+                        _db.ChatGroupMember.Add(ownerChatGroupMember);
+
+                        foreach (var participantId in participantIds.Distinct())
+                        {
+                            var chatGroupMember = new ChatGroupMemberModel
+                            {
+                                chatgroup_id = chatGroup.chatgroup_id,
+                                account_id = participantId
+                            };
+
+                            _db.ChatGroupMember.Add(chatGroupMember);
+                        }
+
+                        var notificationCreateGroup = new NotificationModel
+                        {
+                            NotiType = "CreateGroup",
+                            Message = $"The {activity.Title} post is now full with members and a chat group has been created!",
+                            CreateAt = DateTime.Now,
+                            ActivityId = activity.activity_id
+                        };
+
+                        _db.Notification.Add(notificationCreateGroup);
+                        await _db.SaveChangesAsync();
+
+                        var groupParticipantIds = await _db.ChatGroupMember
+                            .Where(c => c.chatgroup_id == chatGroup.chatgroup_id)
+                            .Select(c => c.account_id)
+                            .ToListAsync();
+
+                        foreach (var participantId in groupParticipantIds.Distinct())
+                        {
+                            var notiRecipient = new NotiRecipientModel
+                            {
+                                NotiId = notificationCreateGroup.NotiId,
+                                AccountId = participantId
+                            };
+
+                            _db.NotiRecipient.Add(notiRecipient);
+                        }
+                        await _db.SaveChangesAsync();
+                    }
+
                     participantIds.Add(activity.Account.account_id);
 
                     foreach (var participantId in participantIds.Distinct().Where(id => id != accountId))
