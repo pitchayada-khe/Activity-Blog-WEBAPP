@@ -411,6 +411,10 @@ body, html {
 
     }
 
+.open-modal-button{
+    cursor:pointer;
+}
+
 .number-input {
     padding: 5px;
     border-radius: 5px;
