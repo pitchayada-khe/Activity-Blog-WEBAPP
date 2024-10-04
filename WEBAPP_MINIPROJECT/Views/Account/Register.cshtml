@@ -86,6 +86,15 @@
         emailInput.addEventListener('input', checkFormValidity);
         usernameInput.addEventListener('input', checkFormValidity);
         cfpasswordInput.addEventListener('input', checkFormValidity);
+
+                  document.getElementById('username').addEventListener('input', function (e) {
+                let regex = /^[a-zA-Z0-9]*$/;
+                let input = e.target.value;
+
+                if (!regex.test(input)) {
+                    e.target.value = input.replace(/[^a-zA-Z0-9]/g, '');
+                }
+            });
     </script>
 </body>
 </html>

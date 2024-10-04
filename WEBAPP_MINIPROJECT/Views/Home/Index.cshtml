@@ -57,8 +57,8 @@
                 <label for="closing-date">Closing Date</label>
                 <div class="activity-date-time-row">
                     <div class="closing-date-container">
-                        <input type="date" id="closingDate" name="closingDate" class="activity-input-date" required onchange="checkClosingDate()">
-                        <input type="time" id="closingTime" name="closingTime" class="activity-input-time" required>
+                        <input type="date" id="closingDate" name="closingDate" class="activity-input-date" required disabled>
+                        <input type="time" id="closingTime" name="closingTime" class="activity-input-time" required disabled>
                     </div>
                 </div>
 
@@ -100,36 +100,28 @@
             leftSection.classList.toggle('active');
         });
 
-        //activity date ,close date
+        // กำหนดวันที่ปัจจุบันเป็นค่าขั้นต่ำ (min) สำหรับ Activity Date
         let today = new Date().toISOString().split('T')[0];
-
         document.getElementById("activityDate").setAttribute("min", today);
-        document.getElementById("closingDate").setAttribute("min", today);
 
-        // active fillter
-        document.querySelectorAll('.activity-filter-button').forEach(button => {
-            button.addEventListener('click', function () {
-                // Remove the active class from all buttons
-                document.querySelectorAll('.activity-filter-button').forEach(btn => {
-                    btn.classList.remove('active');
-                });
-                // Add the active class to the clicked button
-                this.classList.add('active');
-            });
-        });
+        // เมื่อมีการเปลี่ยนแปลง Activity Date ให้เปิดการใช้งาน Closing Date และตั้งค่า max
+        document.getElementById("activityDate").addEventListener('change', function () {
+            const activityDate = this.value; // ดึงค่า Activity Date
 
-        // Ensure "All" button is active by default
-        document.querySelector('.activity-filter-button[data-type="All"]').classList.add('active');
-        function checkClosingDate() {
-            const activityDate = new Date(document.getElementById("activityDate").value);
-            const closingDate = new Date(document.getElementById("closingDate").value);
+            if (activityDate) {
+                // เปิดการใช้งาน Closing Date และ Time
+                document.getElementById("closingDate").removeAttribute("disabled");
+                document.getElementById("closingTime").removeAttribute("disabled");
 
-            // ตรวจสอบว่า Closing Date เกิน Activity Day หรือไม่
-            if (closingDate > activityDate) {
-                alert("Closing Date cannot be later than Activity Day.");
-                document.getElementById("closingDate").value = ""; // รีเซ็ตค่า Closing Date
+                // ตั้งค่า max ของ Closing Date ให้เป็น Activity Date
+                document.getElementById("closingDate").setAttribute("max", activityDate);
+                document.getElementById("closingDate").setAttribute("min", today); // ยังคง min เป็นวันนี้
+            } else {
+                // ถ้า Activity Date ถูกลบ ให้ปิดการใช้งาน Closing Date
+                document.getElementById("closingDate").setAttribute("disabled", true);
+                document.getElementById("closingTime").setAttribute("disabled", true);
             }
-        }
+        });
 
 
     </script>

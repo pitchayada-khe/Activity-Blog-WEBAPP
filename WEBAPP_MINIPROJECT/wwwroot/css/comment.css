@@ -172,8 +172,8 @@ body, html {
 
 /* Activity Day and Closing Date Section */
 .activity-date-time-row {
-    display: flex;
     align-items: center;
+    width:40%;
     margin-bottom: 0px;
 }
 
