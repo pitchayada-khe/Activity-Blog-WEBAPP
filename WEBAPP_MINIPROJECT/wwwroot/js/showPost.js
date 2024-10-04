@@ -61,25 +61,42 @@
                             data: JSON.stringify({ activity_id: eventData.ActivityId }),
                         });
 
+                        const checkOwnerResponse = await $.ajax({
+                            url: '/Home/CheckOwner',
+                            type: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify({ activity_id: eventData.ActivityId, account_id: accountId }),
+                        });
+
+                        checkJoinedActivities(activityIds);
+                        checkJoinedMaximum(activityIds);
+                        checkStatusClosedPost(activityIds);
+                        checkOwner(activityIds);
+
                         eventData.hasJoined = joinedResponse.hasJoined;
                         eventData.statusClosed = statusClosedResponse.StatusClosed;
                         eventData.JoinedMax = joinedMaxResponse.JoinedMax;
+                        eventData.checkOwner = checkOwnerResponse.checkOwner;
 
                         return eventData;
                     }));
 
                     activitiesWithStatus.sort((a, b) => {
-                        if (!a.hasJoined && b.hasJoined) return -1;
-                        if (a.hasJoined && !b.hasJoined) return 1;
 
+                        if (a.checkOwner) return -1;
+                        if (b.checkOwner) return 1;
 
-                        if (a.JoinedMax && b.JoinedMax) return 1;
-                        if (!a.JoinedMax && b.JoinedMax) return -1;
+                        if (!a.hasJoined && b.hasJoined) return 1;
+                        if (a.hasJoined && !b.hasJoined) return -1;
 
-                        if (a.statusClosed && b.statusClosed) return 1;
-                        if (!a.statusClosed && b.statusClosed) return -1;
+                        if (a.JoinedMax && a.statusClosed && !(b.JoinedMax && b.statusClosed)) return -1;
+                        if (!(a.JoinedMax && a.statusClosed) && (b.JoinedMax && b.statusClosed)) return 1;
 
-                        return 0;
+                        if (a.statusClosed && !b.statusClosed) return -1;
+                        if (!a.statusClosed && b.statusClosed) return 1;
+
+                        return b.ActivityId - a.ActivityId;
+
                     });
                     activitiesWithStatus.forEach(function (eventData, index) {
 
@@ -153,7 +170,7 @@
                                 </div>
                             </div>
                         `;
-                        eventsContainer.append(cardHtml);
+                        eventsContainer.prepend(cardHtml);
 
                         //Check Post Owner
                         checkOwner(activityIds);
@@ -189,7 +206,7 @@
                             }
 
                             const visibleCards = $(`.activity-post-card:visible`);
-                            if (visibleCards.length === 0) {
+                            if (filterType === 'All' || visibleCards.length === 0) {
                                 if ($('#no-post-message').length === 0) {
                                     $('#event-post-card').append('<div id="no-post-message" class="no-post-message">No posts available for this category</div>');
                                 }
@@ -492,7 +509,8 @@
     }
 
     async function submitForm() {
-        getAccountId().then(accountId => {
+        try {
+            const accountId = await getAccountId();
             const formData = {
                 account_id: accountId || null,
                 Title: $('#title').val(),
@@ -509,23 +527,27 @@
                 StatusClosing: false
             };
 
-            $.ajax({
+            const response = await $.ajax({
                 url: '/Home/Myposts',
                 type: 'POST',
                 contentType: 'application/json',
                 data: JSON.stringify(formData),
-                success: function (response) {
-                    console.log('Post saved successfully', response);
-                    fetchEvents();
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error occurred:', error);
-                    alert('Error: ' + xhr.responseText);
-                }
             });
-        }).catch(error => {
-            console.error('Unable to get Account ID:', error);
-        });
+
+            console.log('Post saved successfully', response);
+
+            $('#title').val('');
+            $('#detail').val('');
+            $('#activityDate').val('');
+            $('#activityTime').val('');
+            $('#closingDate').val('');
+            $('#closingTime').val('');
+            $('#memberCount').val(1);
+            $('#ActivityType').val('Study');
+
+        } catch (error) {
+            console.error('Error occurred:', error);
+        }
     }
 
     function timeAgo(date) {
