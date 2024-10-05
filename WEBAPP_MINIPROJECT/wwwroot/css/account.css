@@ -122,16 +122,20 @@ button:hover {
 }
 
 .modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     background-color: #fefefe;
-    margin: 15% auto;
     padding: 20px;
     border: 1px solid #888;
-    width: 10%;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: 70%; /* คุณสามารถปรับขนาดนี้ตามที่ต้องการ */
+    max-width: 300px; /* หรือใช้ max-width เพื่อจำกัดขนาด */
 }
 
 .button-link {
@@ -149,4 +153,18 @@ button:hover {
 
 .button-link:hover {
     background-color: #eccf6a;
+}
+
+@media (max-width: 820px) and (max-height: 1180px) {
+    .modal-content {
+        width: 90%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 1180px) and (max-height: 820px) {
+    .modal-content {
+        width: 90%;
+        max-width: 300px;
+    }
 }
