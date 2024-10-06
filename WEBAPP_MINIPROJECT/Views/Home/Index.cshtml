@@ -106,7 +106,7 @@
 
         // เมื่อมีการเปลี่ยนแปลง Activity Date ให้เปิดการใช้งาน Closing Date และตั้งค่า max
         document.getElementById("activityDate").addEventListener('change', function () {
-            const activityDate = this.value; // ดึงค่า Activity Date
+            const activityDate = new Date(this.value); // ดึงค่า Activity Date
 
             if (activityDate) {
                 // เปิดการใช้งาน Closing Date และ Time
@@ -114,7 +114,11 @@
                 document.getElementById("closingTime").removeAttribute("disabled");
 
                 // ตั้งค่า max ของ Closing Date ให้เป็น Activity Date
-                document.getElementById("closingDate").setAttribute("max", activityDate);
+                let dayBeforeActivityDate = new Date(activityDate.getTime());
+                dayBeforeActivityDate.setDate(activityDate.getDate() - 1);
+                let dayBeforeISO = dayBeforeActivityDate.toISOString().split('T')[0];
+
+                document.getElementById("closingDate").setAttribute("max", dayBeforeISO);
                 document.getElementById("closingDate").setAttribute("min", today); // ยังคง min เป็นวันนี้
             } else {
                 // ถ้า Activity Date ถูกลบ ให้ปิดการใช้งาน Closing Date

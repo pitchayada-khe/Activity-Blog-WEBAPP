@@ -80,13 +80,6 @@ $('.group-item').on('click', function () {
                     <button id="sendMessageButton"><img src="https://img5.pic.in.th/file/secure-sv1/send_7091803.png" alt="send 7091803" border="0"></button>
                 </div>
             `);
-            // เพิ่ม event listener สำหรับการกดปุ่ม Enter
-            $(document).on('keydown', '#messageInput', function (event) {
-                if (event.key === 'Enter') {
-                    event.preventDefault(); // ป้องกันการทำงานดีฟอลต์ของ Enter
-                    $('#sendMessageButton').click(); // เรียกฟังก์ชันส่งข้อความโดยการคลิกที่ปุ่มส่ง
-                }
-            });
 
             chatContainer.scrollTop(chatContainer[0].scrollHeight);
             chatContainer.animate({ scrollTop: chatContainer[0].scrollHeight }, 500);
