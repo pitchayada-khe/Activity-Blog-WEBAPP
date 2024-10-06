@@ -175,6 +175,16 @@
                         //Check Post Owner
                         checkOwner(activityIds);
 
+                        // เพิ่มโค้ดตรวจสอบการกด Enter หลังจากที่สร้าง HTML ของ comment modal
+                        $(`.comment-input`).on('keypress', function (e) {
+                            if (e.which === 13) { // ตรวจสอบว่าปุ่มที่กดคือ Enter
+                                const index = $(this).attr('id').replace('commentInput', '');
+                                const activityId = eventData.ActivityId; // หาค่า activityId
+                                submitComment(activityId, index); // เรียกใช้งานฟังก์ชัน submitComment
+                                e.preventDefault(); // ป้องกันไม่ให้เกิดการส่งฟอร์ม
+                            }
+                        });
+
                         // Attach click event for opening modals inside the loop
                         $(`.open-modal-button[data-modal-id="commentModal${index}"]`).on('click', function () {
                             const activityId = eventData.ActivityId;
