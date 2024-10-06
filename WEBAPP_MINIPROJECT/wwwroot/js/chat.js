@@ -265,7 +265,7 @@ function sendMessage() {
                 console.log('info', response);
                 if (response.success) {
                     $('#messageInput').val('');
-
+                    $('.no-messages').remove();
                     var chatContainer = $('#messageContainer');
                     var messageHtml = `
                         <div style="text-align: right; margin-right: 5%;">

@@ -24,7 +24,10 @@
             url: '/Home/Myget',
             type: 'GET',
             contentType: 'application/json',
+            cache: false,
             success: async function (response) {
+                console.log('info', response);
+
                 var eventsContainer = $('#event-post-card');
                 eventsContainer.empty();
 
@@ -105,16 +108,9 @@
                         let memberCount = eventData.MemberCount;
                         let memberJoinedCount = eventData.MemberJoinedCount || 0;
 
-                        let buttonText = '';
-                        if (eventData.statusClosed) {
-                            buttonText = 'Closed';
-                        } else if (eventData.JoinedMax) {
-                            buttonText = 'Max';
-                        } else if (eventData.hasJoined) {
-                            buttonText = 'Joined';
-                        } else {
-                            buttonText = 'Join';
-                        }
+                        const buttonText = eventData.statusClosed ? 'Closed' :
+                                        eventData.JoinedMax ? 'Max' :
+                                        eventData.hasJoined ? 'Joined' : 'Join';
 
                         const isClosedActivity = eventData.JoinedMax || eventData.StatusClosed;
 
@@ -206,7 +202,7 @@
                             }
 
                             const visibleCards = $(`.activity-post-card:visible`);
-                            if (filterType === 'All' || visibleCards.length === 0) {
+                            if (visibleCards.length === 0) {
                                 if ($('#no-post-message').length === 0) {
                                     $('#event-post-card').append('<div id="no-post-message" class="no-post-message">No posts available for this category</div>');
                                 }
@@ -547,6 +543,7 @@
             });
 
             console.log('Post saved successfully', response);
+            alert('Post saved successfully!');
 
             $('#title').val('');
             $('#detail').val('');
@@ -556,6 +553,8 @@
             $('#closingTime').val('');
             $('#memberCount').val(1);
             $('#ActivityType').val('Study');
+
+            fetchEvents();
 
         } catch (error) {
             console.error('Error occurred:', error);
@@ -583,11 +582,6 @@
     $('#what-the-form').on('submit', function (e) {
         e.preventDefault();
         submitForm();
-    });
-
-    $('.activity-form').on('submit', function (e) {
-        e.preventDefault();
-        fetchEvents();
     });
 
     fetchEvents();

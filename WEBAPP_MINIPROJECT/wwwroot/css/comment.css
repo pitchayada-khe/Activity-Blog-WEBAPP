@@ -372,18 +372,17 @@ body, html {
 .activity-post-footer {
     display: flex;
 }
-    .activity-comments {
+.activity-comments {
     display: inline-block; /* ãËé¡ÅèÍ§¾Í´Õ¡Ñº¢éÍ¤ÇÒÁ */
     width: max-content; /* ·ÓãËé¤ÇÒÁ¡ÇéÒ§¢Í§¡ÅèÍ§¾Í´Õ¡Ñº¢éÍ¤ÇÒÁ */
     font-size: 14px;
-    color: gray;
+    color: white;
     padding: 2px 15px; /* à¾ÔèÁ padding à¾×èÍãËé¢éÍ¤ÇÒÁÍÂÙèËèÒ§¨Ò¡¢Íº */
     border: 1px solid #ccc; /* à¾ÔèÁ¡ÃÍº¢ÍºÊÕà·ÒÍèÍ¹ */
     border-radius: 8px; /* à¾ÔèÁ¤ÇÒÁâ¤é§Á¹ãËé¢Íº */
-    background-color: #ffffff; /* ·ÓãËéÁÕ¾×é¹ËÅÑ§ÊÕ¢ÒÇ */
+    background-color: #997929; /* ·ÓãËéÁÕ¾×é¹ËÅÑ§ÊÕ¢ÒÇ */
     box-sizing: border-box;
     float: right; /* ทำให้ชิดขวา */
-
 }
     /* Style when the condition is 2/2 */
     .activity-comments.full {

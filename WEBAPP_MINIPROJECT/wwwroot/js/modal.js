@@ -56,20 +56,32 @@ btn.onclick = function (event) {
                 notificationList.innerHTML = ''; // Clear existing notifications
 
                 // Display notifications if available
-                notifications.forEach(notification => {
-                    const li = document.createElement('li');
-                    li.classList.add('notification-list-item');
-                    li.innerHTML = `
-                        <div class="notification-avatar">
-                            <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
-                        </div>
+                if (notifications.length === 0) {
+                    const noNotificationMessage = document.createElement('li');
+                    noNotificationMessage.classList.add('notification-list-item');
+                    noNotificationMessage.innerHTML = `
                         <div class="notification-text">
-                            <p><strong>${notification.Message}</strong></p>
-                            <span class="notification-time">${notification.TimeAgo}</span>
+                            <p>No notifications available.</p>
                         </div>
                     `;
-                    notificationList.appendChild(li); // Append new notification
-                });
+                    notificationList.appendChild(noNotificationMessage); // Append the no notifications message
+                } else {
+                    // Display notifications if available
+                    notifications.forEach(notification => {
+                        const li = document.createElement('li');
+                        li.classList.add('notification-list-item');
+                        li.innerHTML = `
+                            <div class="notification-avatar">
+                                <img src="/img/${notification.ProfileImg}" alt="Profile Picture" class="notification-avatar">
+                            </div>
+                            <div class="notification-text">
+                                <p><strong>${notification.Message}</strong></p>
+                                <span class="notification-time">${notification.TimeAgo}</span>
+                            </div>
+                        `;
+                        notificationList.appendChild(li); // Append new notification
+                    });
+                }
 
                 modal.style.display = "flex"; // Show modal with flex to center it
                 isModalOpen = true; // Set the modal state to open
