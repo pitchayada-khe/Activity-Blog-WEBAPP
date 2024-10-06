@@ -43,7 +43,7 @@ body {
 /* Create Group Button Styling */
 .create-group-btn-close {
     padding: 8px 15px;
-    background-color: #A91D3A;
+    background-color: #5D1D2E;
     color: white;
     border: 2px solid #ccc;
     border-radius: 10px;
@@ -54,14 +54,14 @@ body {
 }
 
     .create-group-btn-close:hover {
-        background-color: #CD1818;
+        background-color: #951233;
         color: white;
         transform: scale(1.05);
     }
 
 .create-group-btn-add {
     padding: 8px 15px;
-    background-color: #206A5D;
+    background-color: #174D51;
     color: white;
     border: 2px solid #ccc;
     border-radius: 10px;
@@ -83,7 +83,7 @@ body {
     align-items: center;
     margin: 20px 0;
     font-family: 'Kanit', sans-serif; /* Apply Kanit font to search bar */
-    background: linear-gradient(135deg, #C15937 0%, #C15937 100%); /* Gradient similar to navbar */
+    background-color: #C15937;
     padding: 10px;
     border-radius: 25px; /* Rounded corners */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
@@ -166,11 +166,12 @@ body {
 }
 
     .sidebar .group-item:hover {
-        background-color: #D48931; /* Use a single lighter color on hover */
+        background-color: #997929; /* Use a single lighter color on hover */
+        color: white;
     }
 
     .sidebar .group-item.active {
-        background-color: #FE951C; /* Change to a single green color when active */
+        background-color: #951233; /* Change to a single green color when active */
     }
 
     .sidebar .group-item img {
@@ -199,7 +200,7 @@ body {
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: #951233; /* Same color as navbar for consistency */
+        background-color: #5D1D2E; /* Same color as navbar for consistency */
         color: white; /* White text for contrast */
         border-bottom: 1px solid #ddd;
         border-radius: 10px 10px 0 0; /* Rounded corners at the top */
@@ -252,7 +253,7 @@ body {
         background-color: #F1F8E9; /* Very light shade to provide contrast */
         max-height: calc(100vh - 130px); /* Adjust this value based on your layout */
         overflow-y: auto; /* Add vertical scrollbar if content overflows */
-        margin-bottom: 85px;
+        margin-bottom: 60px;
         width: 94.4%;
         min-width: 96.8%; /* ป้องกันการย่อขนาด */
         max-width: 96.8%; /* ป้องกันการขยายขนาด */
@@ -357,7 +358,7 @@ body {
     display: flex;
     align-items: center;
     padding: 10px;
-    background-color: #951233; /* Same as the chat header */
+    background-color: #5D1D2E; /* Same as the chat header */
     color: white; /* Text color for the footer */
     border-top: 1px solid #ddd;
     border-radius: 0 0 10px 10px; /* Rounded corners at the bottom */

@@ -12,8 +12,12 @@ h2 {
     text-align: center;
 }
 
+a{
+    font-size: 12px;
+}
+
 .form-container {
-    background: #EBECF1;
+    background: rgba(235, 236, 241, 0.8);
     padding: 20px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     width: 350px;
@@ -51,7 +55,7 @@ label {
 }
 
 .loginBtn {
-    background-color: #fbc300;
+    background-color: #997929;
     color: white;
     padding: 10px 20px;
     border: none;
@@ -62,7 +66,7 @@ label {
 }
 
 .regisBtn {
-    background-color: #fbc300;
+    background-color: #997929;
     color: white;
     padding: 10px 20px;
     border: none;
@@ -73,7 +77,7 @@ label {
     margin-bottom: 20px;
 }
     .regisBtn:disabled {
-        background-color: #fee9a0;
+        background-color: gray;
         cursor: not-allowed;
     }
 
@@ -85,12 +89,12 @@ label {
 }
 
     .register-link a {
-        color: #C15937;
+        color: #5D1D2E;
         font-size: 0.8em;
     }
 
 button:hover {
-    background-color: #eccf6a;
+    background-color: #C15937;
 }
 
 /* error messages */
@@ -141,7 +145,7 @@ button:hover {
 .button-link {
     margin-top: 20px;
     padding: 10px 15px;
-    background-color: #206A5D;
+    background-color: #997929;
     color: white;
     text-align: center;
     text-decoration: none;
@@ -152,7 +156,7 @@ button:hover {
 }
 
 .button-link:hover {
-    background-color: #eccf6a;
+    background-color: #C15937;
 }
 
 @media (max-width: 820px) and (max-height: 1180px) {

@@ -145,7 +145,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="activity-comment-section" data-type="${eventData.ActivityType}">
+                            <div class="activity-comment-section" data-type="${eventData.ActivityType}" data-activity-id="${eventData.ActivityId}" data-modal-id="commentModal${index}">
                                 <label class="open-modal-button" data-activity-id="${eventData.ActivityId}" data-modal-id="commentModal${index}">Comment</label>
                             </div>
 
@@ -160,7 +160,7 @@
 
                                     <!-- Input comments here -->
                                     <div class="comment-input-container">
-                                        <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput${index}">
+                                        <input type="text" placeholder="Add a comment..." class="comment-input" data-activity-id="${eventData.ActivityId}" id="commentInput${index}">
                                         <div class="send-comment-button" data-activity-id="${eventData.ActivityId}" id="sendCommentButton${index}">
                                         <div class="send-comment-button-box">
                                             <img src="https://img2.pic.in.th/pic/send.png" alt="send" border="0">
@@ -176,7 +176,7 @@
                         checkOwner(activityIds);
 
                         // Attach click event for opening modals inside the loop
-                        $(`.open-modal-button[data-modal-id="commentModal${index}"]`).on('click', function () {
+                        $(`.activity-comment-section[data-modal-id="commentModal${index}"]`).on('click', function () {
                             const activityId = eventData.ActivityId;
                             const modalId = $(this).data('modal-id');
                             loadComments(activityId, index);
@@ -222,6 +222,15 @@
                             const activityId = $(this).data('activity-id');
                             const index = $(this).attr('id').replace('sendCommentButton', '');
                             submitComment(activityId, index);
+                        });
+
+                        $(document).off('keypress', '.comment-input').on('keypress', '.comment-input', function (event) {
+                            if (event.which === 13) {
+                                event.preventDefault();
+                                const index = $(this).attr('id').replace('commentInput', '');
+                                const activityId = $(this).data('activity-id');
+                                submitComment(activityId, index);
+                            }
                         });
 
                         // Attach click event for closing modals

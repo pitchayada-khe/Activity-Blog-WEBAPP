@@ -215,7 +215,7 @@ body, html {
 
 /* Button Styling */
 .activity-button {
-    background-color: #951233;
+    background-color: #5D1D2E;
     color: white;
     padding: 10px;
     border: none;
@@ -228,12 +228,12 @@ body, html {
 }
 
     .activity-button:hover {
-        background-color: #C15937;
+        background-color: #951233;
         transform: scale(1.05);
     }
 
 .activity-filter-button.active {
-    background-color: #C15937; /* สีพื้นหลังของปุ่มที่ถูกเลือก */
+    background-color: #997929; /* สีพื้นหลังของปุ่มที่ถูกเลือก */
     transform: scale(1.05); /* เพิ่มขนาดเมื่อถูกเลือก */
 }
 /* Filters and Post Card */
@@ -245,7 +245,7 @@ body, html {
 }
 
 .activity-filter-button {
-    background-color: #951233;
+    background-color: #5D1D2E;
     color: white;
     padding: 10px;
     border: none;
@@ -257,7 +257,7 @@ body, html {
 }
 
     .activity-filter-button:hover {
-        background-color: #C15937; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
+        background-color: #951233; /* ÊÕ¾×é¹ËÅÑ§àÁ×èÍ hover */
         transform: scale(1.05); /* ¢ÂÒÂ¢¹Ò´àÅç¡¹éÍÂà¾×èÍãËé´Ùà´è¹ */
     }
 
@@ -394,7 +394,7 @@ body, html {
 
 
 .activity-comment-section {
-    background-color: #eccf6a;
+    background-color: #C15937;
     padding: 20px;
     margin-bottom: 5px;
     border-radius: 10px;
@@ -409,7 +409,7 @@ body, html {
     /* Hover effect for comment button */
     .activity-comment-section:hover {
         text-decoration: underline; /* Underline text on hover */
-
+        background-color: #951233;
     }
 
 .open-modal-button{

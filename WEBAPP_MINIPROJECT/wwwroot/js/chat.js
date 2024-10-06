@@ -4,6 +4,8 @@
     return div.innerHTML;
 }
 
+let chatInterval;
+
 $('.group-item').on('click', function () {
     const groupId = $(this).data('group');
     console.log("Current groupId on click: ", groupId);
@@ -14,6 +16,14 @@ $('.group-item').on('click', function () {
     $('#messageContainer').show();
     $('#chatFooter').show();
 
+    loadMessages(groupId);
+
+    chatInterval = setInterval(function () {
+        loadMessages(groupId);
+    }, 1000);
+});
+
+function loadMessages(groupId) {
     $.ajax({
         url: '/Home/getMessage',
         type: 'GET',
@@ -23,7 +33,6 @@ $('.group-item').on('click', function () {
             $('#placeholder').remove();
             $('.message-input').remove();
             chatContainer.empty();
-            console.log(chatContainer.html());
 
             $('#chatHeader').html(`
                 <div class="chat-header">
@@ -88,6 +97,10 @@ $('.group-item').on('click', function () {
             alert('Failed to load chat messages.');
         }
     });
+}
+
+$('.group-item').on('click', function () {
+    clearInterval(chatInterval);
 });
 
 $(document).on('click', '#userIconButton', function () {
@@ -164,6 +177,7 @@ $(document).on('click', '#create-group-close-btn', function (e) {
     $('#viewMember').hide();
 });
 
+// Get AvailableMembers
 $(document).on('click', '#create-group-submit-btn', function () {
 
     var groupId = $(this).attr('data-group-id');
@@ -186,7 +200,7 @@ $(document).on('click', '#create-group-submit-btn', function () {
                 response.forEach(function (user) {
                     console.log('info', user)
                     var userItem = `
-                        <li>
+                        <li class="user-item">
                             <img src="/img/${user.ProfileImg}" alt="${escapeHTML(user.Username)}" class="group-icon">
                             <span>${escapeHTML(user.Username)}</span>
                             <div class="checkbox-container">
@@ -207,8 +221,35 @@ $(document).on('click', '#create-group-submit-btn', function () {
     });
 });
 
+function filterUserList() {
+    const searchInput = document.getElementById('searchUserInput').value.toLowerCase();
+    const userItems = document.querySelectorAll('.user-item');
+
+    userItems.forEach(item => {
+        const userName = item.querySelector('span').textContent.toLowerCase();
+
+        if (userName.includes(searchInput)) {
+            item.style.display = '';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+document.getElementById('searchUserInput').addEventListener('input', filterUserList);
+
 // send new message
 $(document).on('click', '#sendMessageButton', function () {
+    sendMessage();
+});
+
+$(document).on('keypress', '#messageInput', function (event) {
+    if (event.which === 13) { 
+        event.preventDefault(); 
+        sendMessage();
+    }
+});
+
+function sendMessage() {
     var messageInput = $('#messageInput').val().trim();
     var groupId = $('#create-group-submit-btn').attr('data-group-id');
 
@@ -221,7 +262,7 @@ $(document).on('click', '#sendMessageButton', function () {
                 message: messageInput
             },
             success: function (response) {
-                console.log('info', response)
+                console.log('info', response);
                 if (response.success) {
                     $('#messageInput').val('');
 
@@ -239,7 +280,6 @@ $(document).on('click', '#sendMessageButton', function () {
                     chatContainer.append(messageHtml);
                     chatContainer.scrollTop(chatContainer[0].scrollHeight);
                     chatContainer.animate({ scrollTop: chatContainer[0].scrollHeight }, 500);
-
                 } else {
                     alert('Failed to send message.');
                 }
@@ -251,7 +291,7 @@ $(document).on('click', '#sendMessageButton', function () {
     } else {
         alert('Please enter a message.');
     }
-});
+}
 
 function formatTime(timestamp) {
     const time = new Date(timestamp);

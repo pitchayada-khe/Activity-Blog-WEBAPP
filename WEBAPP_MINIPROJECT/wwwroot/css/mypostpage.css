@@ -137,7 +137,7 @@ body, html {
     text-align: center;
     border: 1px solid #ccc;
     border-radius: 20px;
-    background-color: #FE951C;
+    background-color: #997929;
     color: white;
 }
 
@@ -198,7 +198,7 @@ body, html {
 
 
 .un-joined-button {
-    background-color: #294c80;
+    background-color: #5D1D2E;
     color: white;
     border: none;
     padding: 8px 8px;
@@ -209,7 +209,7 @@ body, html {
 }
 
 .un-joined-button:hover {
-        background-color: #CD1818;
+        background-color: #951233;
         color: white;
         transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
     }
@@ -249,7 +249,7 @@ body, html {
 }
 
 .closePostButton {
-    background-color: #206A5D; /* Green */
+    background-color: #174D51; /* Green */
     color: white;
     padding: 8px 8px;
     border: none;
@@ -274,7 +274,7 @@ body, html {
 
 
 .button-delete {
-    background-color: #A91D3A;
+    background-color: #5D1D2E;
     color: white;
     padding: 8px 8px;
     border: none;
@@ -286,7 +286,7 @@ body, html {
 }
 
     .button-delete:hover {
-        background-color: #CD1818;
+        background-color: #951233;
         color: white;
         transform: scale(1.05); /* ขยายปุ่มเล็กน้อยเมื่อ hover */
     }

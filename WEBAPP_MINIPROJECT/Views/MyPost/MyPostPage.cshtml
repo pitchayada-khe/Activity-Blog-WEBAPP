@@ -76,7 +76,7 @@
                                             }
                                             else
                                             {
-                                                <form method="post" action="@Url.Action("ClosePost", "MyPost")" onsubmit="disableButton(this)">
+                                            <form method="post" action="@Url.Action("ClosePost", "MyPost")" onsubmit="return handleSubmit(this);">
                                                     <input type="hidden" name="id" value="@post.ActivityId" />
                                                     <button type="submit" class="closePostButton"
                                                             style="margin-right: 10px;">
@@ -84,7 +84,7 @@
                                                     </button>
                                                 </form>
                                             }
-                                            <form method="post" action="@Url.Action("DeletePost", "MyPost")" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                        <form method="post" action="@Url.Action("DeletePost", "MyPost")" onsubmit="return confirm('The post and chat group will be automatically deleted, Are you sure you want to delete this post?');">
                                                 <input type="hidden" name="id" value="@post.ActivityId" />
                                                 <button type="submit" class="button-delete">Delete Post</button>
                                             </form>
@@ -139,7 +139,7 @@
                                                 </div>
                                             </div>
                                             <div class="button-post-card-join" style="position: relative; margin-top: 40px; margin-left: 64%; display: flex; gap: 10px; justify-content: flex-end;">
-                                                <form method="post" action="@Url.Action("UnJoin", "MyPost")" onsubmit="return confirm('Are you sure you want to unjoin this activity?');">
+                                        <form method="post" action="@Url.Action("UnJoin", "MyPost")" onsubmit="return confirm('If this activity already has a group chat, you will be removed from the group chat, Are you sure you want to unjoin this activity?');">
                                                     <input type="hidden" name="activityId" value="@activity.ActivityId" />
                                                     <button type="submit" class="un-joined-button">UnJoin</button>
                                                 </form>
@@ -155,7 +155,21 @@
 
     <script src="~/js/checkButton.js"></script>
     <script>
-       
+        function handleSubmit(form) {
+            var confirmed = confirm('It will automatically close the join and create the chat group. Are you sure you want to delete this post?');
+            if (confirmed) {
+                disableButton(form); 
+                return true; 
+            }
+            return false;
+        }
+
+        function disableButton(form) {
+
+            const button = form.querySelector('.closePostButton');
+            button.disabled = true;
+            button.style.opacity = 0.5;
+        }
     </script>
 </body>
 </html>
